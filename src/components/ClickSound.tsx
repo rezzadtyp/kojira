@@ -21,7 +21,8 @@ export function ClickSound() {
 		const onClick = async (event: MouseEvent) => {
 			const target = event.target as Element | null;
 			const button = target?.closest?.(BUTTON_SELECTOR);
-			if (!button || button.matches(":disabled, [aria-disabled='true']")) return;
+			if (!button || button.matches(":disabled, [aria-disabled='true']"))
+				return;
 
 			ctx ??= new AudioContext();
 			buffer ??= load(ctx);

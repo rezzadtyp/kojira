@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CardsRouteImport } from './routes/cards'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BrowseIndexRouteImport } from './routes/browse/index'
 import { Route as BrowseLevelRouteImport } from './routes/browse/$level'
 import { Route as KanjiCharRouteImport } from './routes/kanji/$char'
@@ -29,6 +31,16 @@ const CardsRoute = CardsRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrowseIndexRoute = BrowseIndexRouteImport.update({
@@ -51,6 +63,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/me': typeof MeRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse/': typeof BrowseIndexRoute
@@ -59,6 +73,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/me': typeof MeRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse': typeof BrowseIndexRoute
@@ -68,6 +84,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/me': typeof MeRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse/': typeof BrowseIndexRoute
@@ -75,14 +93,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/cards' | '/me' | '/browse/$level' | '/kanji/$char' | '/browse/'
+    | '/'
+    | '/cards'
+    | '/me'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/browse/$level'
+    | '/kanji/$char'
+    | '/browse/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cards' | '/me' | '/browse/$level' | '/kanji/$char' | '/browse'
+  to:
+    | '/'
+    | '/cards'
+    | '/me'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/browse/$level'
+    | '/kanji/$char'
+    | '/browse'
   id:
     | '__root__'
     | '/'
     | '/cards'
     | '/me'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/browse/$level'
     | '/kanji/$char'
     | '/browse/'
@@ -92,6 +127,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CardsRoute: typeof CardsRoute
   MeRoute: typeof MeRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BrowseLevelRoute: typeof BrowseLevelRoute
   KanjiCharRoute: typeof KanjiCharRoute
   BrowseIndexRoute: typeof BrowseIndexRoute
@@ -118,6 +155,20 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/browse/': {
@@ -148,6 +199,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CardsRoute: CardsRoute,
   MeRoute: MeRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   BrowseLevelRoute: BrowseLevelRoute,
   KanjiCharRoute: KanjiCharRoute,
   BrowseIndexRoute: BrowseIndexRoute,

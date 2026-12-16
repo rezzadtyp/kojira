@@ -4,7 +4,11 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { AppNav } from "#/components/AppNav";
 import { ClickSound } from "#/components/ClickSound";
 import { Prefetch } from "#/components/Prefetch";
+import { SITE_DESCRIPTION, SITE_NAME } from "#/lib/site";
 import appCss from "#/styles.css?url";
+
+// Google Search Console HTML-tag verification, if that method is used instead of DNS.
+const GSC_VERIFICATION = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION;
 
 // Runs before first paint so dark mode never flashes. Mirrors applyTheme() in ThemeToggle.
 const THEME_INIT_SCRIPT = `(function(){try{var p=JSON.parse(localStorage.getItem('kojira.theme')||'"system"');var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
@@ -18,11 +22,15 @@ export const Route = createRootRoute({
 				content: "width=device-width, initial-scale=1, viewport-fit=cover",
 			},
 			{ name: "theme-color", content: "#ececec" },
-			{
-				name: "description",
-				content:
-					"Kamus kanji Jepang untuk pelajar Indonesia: arti, on-yomi, kun-yomi, goresan.",
-			},
+			{ name: "description", content: SITE_DESCRIPTION },
+			{ name: "robots", content: "index, follow" },
+			{ property: "og:site_name", content: SITE_NAME },
+			{ property: "og:type", content: "website" },
+			{ property: "og:locale", content: "id_ID" },
+			{ name: "twitter:card", content: "summary" },
+			...(GSC_VERIFICATION
+				? [{ name: "google-site-verification", content: GSC_VERIFICATION }]
+				: []),
 			{ title: "Kojira · Kamus Kanji" },
 		],
 		links: [

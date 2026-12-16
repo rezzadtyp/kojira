@@ -15,6 +15,7 @@ import {
 import { prefs } from "#/lib/prefs";
 import { proverbsWith } from "#/lib/proverbs";
 import { kanaToRomaji } from "#/lib/romaji";
+import { pageHead } from "#/lib/site";
 import { useKanji } from "#/lib/use-kanji";
 
 type Search = { from?: JlptKey };
@@ -27,7 +28,16 @@ export const Route = createFileRoute("/kanji/$char")({
 				: undefined;
 		return d ? { from: d } : {};
 	},
-	head: ({ params }) => ({ meta: [{ title: `${params.char} · Kojira` }] }),
+	head: ({ params }) => {
+		const meaning = idMeaning(params.char)?.slice(0, 3).join(", ");
+		return pageHead({
+			title: meaning
+				? `${params.char} (${meaning}) · Kojira`
+				: `${params.char} · Kojira`,
+			path: `/kanji/${encodeURIComponent(params.char)}`,
+			description: `Arti kanji ${params.char}${meaning ? `: ${meaning}` : ""}. Cara baca on-yomi dan kun-yomi, urutan goresan, dan contoh kata dalam bahasa Indonesia.`,
+		});
+	},
 	component: KanjiDetail,
 });
 
@@ -124,9 +134,13 @@ function KanjiView({
 							<span className="badge bg-sunken !text-ink">Kelas {k.g}</span>
 						)}
 					</div>
-					<h1 className="t-title text-ink">{meanings.slice(0, 4).join(", ") || "—"}</h1>
+					<h1 className="t-title text-ink">
+						{meanings.slice(0, 4).join(", ") || "—"}
+					</h1>
 					<p className="t-meta">
-						{id ? "Arti dalam bahasa Indonesia" : "Arti dalam bahasa Inggris, terjemahan Indonesia belum ada"}
+						{id
+							? "Arti dalam bahasa Indonesia"
+							: "Arti dalam bahasa Inggris, terjemahan Indonesia belum ada"}
 					</p>
 					{k.pr && (
 						<p className="font-kanji text-lg font-bold text-ink-soft">
@@ -188,7 +202,10 @@ function KanjiView({
 					<Meta label="Peringkat frekuensi" value={k.f ?? "—"} />
 					<Meta label="Kelas sekolah" value={k.g ?? "—"} />
 					<Meta label="Radikal" value={k.rad ?? "—"} />
-					<Meta label="Kode Unicode" value={k.cp ? `U+${k.cp.toUpperCase()}` : "—"} />
+					<Meta
+						label="Kode Unicode"
+						value={k.cp ? `U+${k.cp.toUpperCase()}` : "—"}
+					/>
 				</dl>
 			</Section>
 
@@ -196,8 +213,13 @@ function KanjiView({
 				<Section title="Peribahasa">
 					<ul className="flex flex-col gap-3">
 						{proverbs.map((p) => (
-							<li key={p.id} className="rounded-[var(--radius-tile)] bg-sunken p-4">
-								<p className="font-kanji text-xl font-bold text-ink">{p.japanese}</p>
+							<li
+								key={p.id}
+								className="rounded-[var(--radius-tile)] bg-sunken p-4"
+							>
+								<p className="font-kanji text-xl font-bold text-ink">
+									{p.japanese}
+								</p>
 								<p className="t-meta mt-0.5">{p.romaji}</p>
 								<p className="mt-2 font-bold text-ink">{p.meaning.id}</p>
 							</li>

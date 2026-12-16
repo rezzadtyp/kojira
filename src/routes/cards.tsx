@@ -2,19 +2,21 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
-import {
-	idMeaning,
-	type JlptKey,
-	type Kanji,
-	levelList,
-} from "#/lib/kanji";
+import { Loader } from "#/components/Loader";
+import { idMeaning, type JlptKey, type Kanji, levelList } from "#/lib/kanji";
 import { allProverbs, type Proverb } from "#/lib/proverbs";
 import { kanaToRomaji } from "#/lib/romaji";
+import { pageHead } from "#/lib/site";
 import { useKanji } from "#/lib/use-kanji";
-import { Loader } from "#/components/Loader";
 
 export const Route = createFileRoute("/cards")({
-	head: () => ({ meta: [{ title: "Kartu · Kojira" }] }),
+	head: () =>
+		pageHead({
+			title: "Kartu · Kojira",
+			path: "/cards",
+			description:
+				"Latihan kartu hafalan kanji JLPT N5 sampai N1: tebak arti dan cara baca kanji.",
+		}),
 	component: KartuPage,
 });
 
@@ -75,7 +77,11 @@ function KartuPage() {
 
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
-			if (e.target instanceof HTMLElement && e.target.closest("input, textarea, a")) return;
+			if (
+				e.target instanceof HTMLElement &&
+				e.target.closest("input, textarea, a")
+			)
+				return;
 			if (e.key === " ") {
 				e.preventDefault();
 				setFlipped((f) => !f);
@@ -101,12 +107,17 @@ function KartuPage() {
 			<header>
 				<h1 className="t-title text-ink">Kartu</h1>
 				<p className="t-meta mt-1">
-					Ketuk kartu atau tekan spasi untuk membalik. Panah kiri dan kanan untuk pindah.
+					Ketuk kartu atau tekan spasi untuk membalik. Panah kiri dan kanan
+					untuk pindah.
 				</p>
 			</header>
 
 			<div className="flex flex-col gap-3">
-				<div className="grid grid-cols-2 gap-2" role="group" aria-label="Jenis kartu">
+				<div
+					className="grid grid-cols-2 gap-2"
+					role="group"
+					aria-label="Jenis kartu"
+				>
 					{(["kanji", "peribahasa"] as Mode[]).map((m) => (
 						<button
 							key={m}
@@ -177,7 +188,11 @@ function KartuPage() {
 						>
 							<ChevronLeft className="h-6 w-6" strokeWidth={3} />
 						</button>
-						<button type="button" onClick={() => setSeed((s) => s + 1)} className="btn press">
+						<button
+							type="button"
+							onClick={() => setSeed((s) => s + 1)}
+							className="btn press"
+						>
 							<Shuffle className="h-4 w-4" strokeWidth={3} /> Acak ulang
 						</button>
 						<button
@@ -224,7 +239,9 @@ function kanjiCard(k: Kanji): Card {
 					{meanings.slice(0, 3).join(", ") || "—"}
 				</span>
 				<span className="t-meta">
-					{id ? "Arti bahasa Indonesia" : "Arti bahasa Inggris (belum ada terjemahan Indonesia)"}
+					{id
+						? "Arti bahasa Indonesia"
+						: "Arti bahasa Inggris (belum ada terjemahan Indonesia)"}
 				</span>
 				{k.jl != null && <LevelBadge level={lvKey} />}
 			</>
@@ -234,7 +251,9 @@ function kanjiCard(k: Kanji): Card {
 				<span className="font-kanji text-[7rem] leading-none">{k.c}</span>
 				{k.onK.length > 0 && (
 					<span className="flex flex-col items-center">
-						<span className="font-kanji text-lg font-bold">On: {k.onK.slice(0, 3).join("、")}</span>
+						<span className="font-kanji text-lg font-bold">
+							On: {k.onK.slice(0, 3).join("、")}
+						</span>
 						<span className="text-sm font-bold text-white/85">
 							{k.onK.slice(0, 3).map(kanaToRomaji).join(", ")}
 						</span>
@@ -242,7 +261,9 @@ function kanjiCard(k: Kanji): Card {
 				)}
 				{k.kun.length > 0 && (
 					<span className="flex flex-col items-center">
-						<span className="font-kanji text-lg font-bold">Kun: {k.kun.slice(0, 3).join("、")}</span>
+						<span className="font-kanji text-lg font-bold">
+							Kun: {k.kun.slice(0, 3).join("、")}
+						</span>
 						<span className="text-sm font-bold text-white/85">
 							{k.kun.slice(0, 3).map(kanaToRomaji).join(", ")}
 						</span>
@@ -261,21 +282,27 @@ function proverbCard(p: Proverb): Card {
 		id: p.id,
 		front: (
 			<>
-				<span className="font-kanji text-[2rem] font-bold leading-snug text-ink">{p.japanese}</span>
+				<span className="font-kanji text-[2rem] font-bold leading-snug text-ink">
+					{p.japanese}
+				</span>
 				<span className="font-bold text-ink-soft">{p.romaji}</span>
 				<span className="font-kanji text-ink-soft">{p.reading}</span>
-				<span className="badge mt-2 bg-sunken !text-ink">
-					{p.jlpt}
-				</span>
+				<span className="badge mt-2 bg-sunken !text-ink">{p.jlpt}</span>
 			</>
 		),
 		back: (
 			<>
-				<span className="text-xl font-extrabold leading-snug">{p.meaning.id}</span>
+				<span className="text-xl font-extrabold leading-snug">
+					{p.meaning.id}
+				</span>
 				<span className="text-sm font-bold text-white/85">{p.meaning.en}</span>
-				<span className="mt-2 text-sm font-bold text-white/85">Harfiah: {p.literal}</span>
+				<span className="mt-2 text-sm font-bold text-white/85">
+					Harfiah: {p.literal}
+				</span>
 				{p.equivalent.id && (
-					<span className="text-sm font-bold text-white/85">Padanan: {p.equivalent.id}</span>
+					<span className="text-sm font-bold text-white/85">
+						Padanan: {p.equivalent.id}
+					</span>
 				)}
 			</>
 		),
