@@ -1,0 +1,60 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Indonesian speakers learning Japanese kanji, in two groups weighted equally:
+
+- Students preparing for the JLPT (N5–N1), studying in short sessions on their phones.
+- Casual self-learners (anime, manga, culture fans) who learn kanji without an exam goal.
+
+Both use phones and laptops.
+
+## Product Purpose
+
+Kojira is a kanji dictionary and study aid built for Indonesian speakers. It shows each kanji's meaning in Indonesian first, its on-yomi and kun-yomi readings, stroke count, and an animated stroke order. Kanji are browsable by JLPT level, searchable by kanji, kana, rōmaji, Indonesian or English meaning, and drillable as flashcards. Success is a learner finding a kanji, understanding it, and coming back to study the next one.
+
+## Positioning
+
+Most kanji tools are built for English speakers. Kojira gives Indonesian meanings first (10,384 kanji translated), an Indonesian interface, and Japanese proverbs with Indonesian explanations.
+
+## Operating Context
+
+- Browse: JLPT level tabs (N5, N4, N3, N2, N1, outside JLPT) with a kanji tile grid. This is the home page.
+- Search: in the top navigation bar; results open in a dropdown.
+- Kanji detail: meaning, readings, stroke-order animation (KanjiVG), JLPT level, grade, frequency, proverbs containing the kanji, prev/next within a level.
+- Kartu: flip flashcards for kanji (translation on the front, kanji on the back) and for proverbs, filterable by JLPT level.
+- Saya: theme, progress reset, data credits.
+
+## Capabilities and Constraints
+
+- Stack: TanStack Start (React), Tailwind CSS v4. Kanji data is a static `public/data/kanji.json` (about 2.9 MB) loaded in the browser.
+- Interface language is Bahasa Indonesia.
+- Data licences require visible credits: KANJIDIC2 (CC BY-SA 4.0), KanjiVG (CC BY-SA 3.0), kotowaza (MIT), JLPT lists (Jonathan Waller).
+- No accounts; progress is stored in the browser.
+- Light and dark mode are both supported today.
+
+## Brand Commitments
+
+- Name: Kojira.
+- Logo: the red kaiju head (`public/Red.svg`, `public/Rounded.svg` favicon, `public/loader-1.svg` and `public/loader-2.svg` for the loader). Must stay.
+- Red is the main accent colour. Must stay.
+- Must not feel plain or corporate.
+- Must not use Japanese clichés: cherry blossoms, torii gates, rising-sun rays, fake brush strokes.
+
+## Evidence on Hand
+
+- Kanji data, Indonesian meanings (`src/data/curated/id-meanings.json`), 70 proverbs with Indonesian meanings.
+- No testimonials, user counts, or press. Do not invent any.
+
+## Product Principles
+
+1. Indonesian first: meaning in Indonesian before anything else.
+2. Fast to the kanji: browsing and search reach a kanji in one or two taps.
+3. Study, not just lookup: every kanji leads to the next one or into a flashcard.
+4. Honest data: label English fallbacks and credit every source.
