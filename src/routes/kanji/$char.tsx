@@ -14,6 +14,7 @@ import {
 } from "#/lib/kanji";
 import { prefs } from "#/lib/prefs";
 import { proverbsWith } from "#/lib/proverbs";
+import { kanaToRomaji } from "#/lib/romaji";
 import { useKanji } from "#/lib/use-kanji";
 
 type Search = { from?: JlptKey };
@@ -129,7 +130,8 @@ function KanjiView({
 					</p>
 					{k.pr && (
 						<p className="font-kanji text-lg font-bold text-ink-soft">
-							Bacaan utama: <span className="text-ink">{k.pr}</span>
+							Bacaan utama: <span className="text-ink">{k.pr}</span>{" "}
+							<span className="font-sans">({kanaToRomaji(k.pr)})</span>
 						</p>
 					)}
 				</div>
@@ -236,9 +238,10 @@ function ReadingCard({
 					{items.map((r) => (
 						<li
 							key={r}
-							className="rounded-xl border-2 border-line bg-sunken px-3 py-1 font-kanji text-lg font-bold text-ink"
+							className="flex flex-col rounded-xl border-2 border-line bg-sunken px-3 py-1 text-ink"
 						>
-							{r}
+							<span className="font-kanji text-lg font-bold">{r}</span>
+							<span className="t-meta -mt-0.5">{kanaToRomaji(r)}</span>
 						</li>
 					))}
 				</ul>

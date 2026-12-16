@@ -3,6 +3,7 @@ import { Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LevelBadge, levelKeyOf, meaningLine } from "#/components/KanjiTile";
 import { type Hit, search } from "#/lib/kanji";
+import { kanaToRomaji } from "#/lib/romaji";
 import { useKanji } from "#/lib/use-kanji";
 
 const MAX_HITS = 8;
@@ -106,7 +107,8 @@ export function SearchBox() {
 														{m.text}
 													</span>
 													<span className="t-meta font-kanji">
-														{reading} · {k.s ?? "?"} goresan
+														{reading}
+														{reading !== "—" && <span className="font-sans"> ({kanaToRomaji(reading)})</span>} · {k.s ?? "?"} goresan
 													</span>
 												</span>
 												{k.jl != null && <LevelBadge level={levelKeyOf(k)} />}

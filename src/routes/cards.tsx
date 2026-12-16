@@ -9,6 +9,7 @@ import {
 	levelList,
 } from "#/lib/kanji";
 import { allProverbs, type Proverb } from "#/lib/proverbs";
+import { kanaToRomaji } from "#/lib/romaji";
 import { useKanji } from "#/lib/use-kanji";
 import { Loader } from "#/components/Loader";
 
@@ -232,10 +233,20 @@ function kanjiCard(k: Kanji): Card {
 			<>
 				<span className="font-kanji text-[7rem] leading-none">{k.c}</span>
 				{k.onK.length > 0 && (
-					<span className="font-kanji text-lg font-bold">On: {k.onK.slice(0, 3).join("、")}</span>
+					<span className="flex flex-col items-center">
+						<span className="font-kanji text-lg font-bold">On: {k.onK.slice(0, 3).join("、")}</span>
+						<span className="text-sm font-bold text-white/85">
+							{k.onK.slice(0, 3).map(kanaToRomaji).join(", ")}
+						</span>
+					</span>
 				)}
 				{k.kun.length > 0 && (
-					<span className="font-kanji text-lg font-bold">Kun: {k.kun.slice(0, 3).join("、")}</span>
+					<span className="flex flex-col items-center">
+						<span className="font-kanji text-lg font-bold">Kun: {k.kun.slice(0, 3).join("、")}</span>
+						<span className="text-sm font-bold text-white/85">
+							{k.kun.slice(0, 3).map(kanaToRomaji).join(", ")}
+						</span>
+					</span>
 				)}
 				{k.s != null && (
 					<span className="text-sm font-bold text-white/85">{k.s} goresan</span>

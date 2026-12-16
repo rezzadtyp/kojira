@@ -86,7 +86,7 @@ export function LevelView({
 					Kamus gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
 				</p>
 			)}
-			{!list && !error && <Loader label="Memuat kanji…" />}
+			{!list && !error && <Loader label="Firing up…" />}
 
 			{list && (
 				<>
