@@ -2,6 +2,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { AppNav } from "#/components/AppNav";
+import { ClickSound } from "#/components/ClickSound";
 import { Prefetch } from "#/components/Prefetch";
 import appCss from "#/styles.css?url";
 
@@ -42,6 +43,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<body className="pb-24 font-sans antialiased md:pb-0">
 				<AppNav />
 				<Prefetch />
+				<ClickSound />
 				<main className="page-wrap pb-12 pt-5 md:pt-8">{children}</main>
 				<TanStackDevtools
 					config={{ position: "bottom-right" }}

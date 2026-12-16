@@ -30,7 +30,7 @@ export function AppNav() {
 				<div className="page-wrap flex h-16 items-center gap-3">
 					<Link to="/" className="flex shrink-0 items-center gap-2" aria-label="Kojira, beranda">
 						<img src="/Red.svg" alt="" aria-hidden className="h-9 w-9" />
-						<span className="hidden text-2xl font-black tracking-tight text-brand sm:inline font-kojira">
+						<span className="hidden text-2xl font-black tracking-tight text-display sm:inline font-kojira">
 							コジラ
 						</span>
 					</Link>
