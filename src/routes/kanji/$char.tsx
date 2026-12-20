@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
 import { Loader } from "#/components/Loader";
+import { PlayButton } from "#/components/PlayButton";
 import { StrokeAnimation } from "#/components/StrokeAnimation";
 import {
 	idMeaning,
@@ -14,7 +15,7 @@ import {
 } from "#/lib/kanji";
 import { prefs } from "#/lib/prefs";
 import { proverbsWith } from "#/lib/proverbs";
-import { kanaToRomaji } from "#/lib/romaji";
+import { kanaToRomaji, katakanaToHiragana } from "#/lib/romaji";
 import { pageHead } from "#/lib/site";
 import { useKanji } from "#/lib/use-kanji";
 
@@ -143,10 +144,17 @@ function KanjiView({
 							: "Arti dalam bahasa Inggris, terjemahan Indonesia belum ada"}
 					</p>
 					{k.pr && (
-						<p className="font-kanji text-lg font-bold text-ink-soft">
-							Bacaan utama: <span className="text-ink">{k.pr}</span>{" "}
-							<span className="font-sans">({kanaToRomaji(k.pr)})</span>
-						</p>
+						<div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+							<p className="font-kanji text-lg font-bold text-ink-soft">
+								Bacaan utama: <span className="text-ink">{k.pr}</span>{" "}
+								<span className="font-sans">({kanaToRomaji(k.pr)})</span>
+							</p>
+							<PlayButton
+								key={k.pr}
+								reading={k.pr}
+								className="btn btn-icon shrink-0"
+							/>
+						</div>
 					)}
 				</div>
 			</header>
@@ -184,7 +192,12 @@ function KanjiView({
 			)}
 
 			<div className="grid gap-5 md:grid-cols-2">
-				<ReadingCard title="On-yomi" note="Bacaan Tionghoa" items={k.onK} />
+				<ReadingCard
+					title="On-yomi"
+					note="Bacaan Tionghoa"
+					items={k.onK}
+					audioName={katakanaToHiragana}
+				/>
 				<ReadingCard title="Kun-yomi" note="Bacaan Jepang" items={k.kun} />
 			</div>
 
@@ -244,10 +257,13 @@ function ReadingCard({
 	title,
 	note,
 	items,
+	audioName = (r) => r,
 }: {
 	title: string;
 	note: string;
 	items: string[];
+	/** Audio file name of a reading; on-yomi are shown in katakana but stored in hiragana. */
+	audioName?: (reading: string) => string;
 }) {
 	return (
 		<section className="tile p-5">
@@ -258,12 +274,16 @@ function ReadingCard({
 			) : (
 				<ul className="mt-3 flex flex-wrap gap-2">
 					{items.map((r) => (
-						<li
-							key={r}
-							className="flex flex-col rounded-xl border-2 border-line bg-sunken px-3 py-1 text-ink"
-						>
-							<span className="font-kanji text-lg font-bold">{r}</span>
-							<span className="t-meta -mt-0.5">{kanaToRomaji(r)}</span>
+						<li key={r}>
+							<PlayButton
+								reading={audioName(r)}
+								className="flex items-center gap-2.5 rounded-xl border-2 border-b-4 border-line bg-sunken px-3 py-1 text-ink"
+							>
+								<span className="flex flex-col text-left">
+									<span className="font-kanji text-lg font-bold">{r}</span>
+									<span className="t-meta -mt-0.5">{kanaToRomaji(r)}</span>
+								</span>
+							</PlayButton>
 						</li>
 					))}
 				</ul>

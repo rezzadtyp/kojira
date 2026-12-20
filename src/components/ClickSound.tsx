@@ -4,7 +4,7 @@ const SOUND_URL = "/button-click.wav";
 // Anything that looks or behaves like a button, including links styled with .btn.
 const BUTTON_SELECTOR = 'button, [role="button"], .btn';
 
-/** Plays a click sound for every button press anywhere in the app. */
+/** Plays a click sound for every button press in the app, except buttons marked data-no-click-sound. */
 export function ClickSound() {
 	useEffect(() => {
 		let ctx: AudioContext | null = null;
@@ -21,7 +21,12 @@ export function ClickSound() {
 		const onClick = async (event: MouseEvent) => {
 			const target = event.target as Element | null;
 			const button = target?.closest?.(BUTTON_SELECTOR);
-			if (!button || button.matches(":disabled, [aria-disabled='true']"))
+			if (
+				!button ||
+				button.matches(
+					":disabled, [aria-disabled='true'], [data-no-click-sound]",
+				)
+			)
 				return;
 
 			ctx ??= new AudioContext();
