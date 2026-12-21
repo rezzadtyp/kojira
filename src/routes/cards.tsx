@@ -13,7 +13,7 @@ import { useKanji } from "#/lib/use-kanji";
 export const Route = createFileRoute("/cards")({
 	head: () =>
 		pageHead({
-			title: "Kartu · Kojira",
+			title: "Flash Cards · Kojira",
 			path: "/cards",
 			description:
 				"Latihan kartu hafalan kanji JLPT N5 sampai N1: tebak arti dan cara baca kanji.",
@@ -106,7 +106,7 @@ function KartuPage() {
 	return (
 		<div className="mx-auto flex w-full max-w-xl flex-col gap-5">
 			<header>
-				<h1 className="t-title text-ink">Kartu</h1>
+				<h1 className="t-title text-ink">Flash Cards</h1>
 				<p className="t-meta mt-1">
 					Ketuk kartu atau tekan spasi untuk membalik. Panah kiri dan kanan
 					untuk pindah.

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { LevelBadge, levelKeyOf, meaningLine } from "#/components/KanjiTile";
 import { Loader } from "#/components/Loader";
 import { PlayButton } from "#/components/PlayButton";
+import { QuizTabs } from "#/components/QuizTabs";
 import {
 	type HandwritingHistory,
 	type QuizMode,
@@ -188,6 +189,7 @@ function QuizPage() {
 
 	return (
 		<div className="mx-auto flex w-full max-w-xl flex-col gap-5">
+			{!session && <QuizTabs current="menulis" />}
 			<header>
 				<h1 className="t-title text-ink">Kuis menulis</h1>
 				<p className="t-meta mt-1">

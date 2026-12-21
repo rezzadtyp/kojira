@@ -1,0 +1,568 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, X } from "lucide-react";
+import {
+	type ReactNode,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
+import { LevelBadge, levelKeyOf, meaningLine } from "#/components/KanjiTile";
+import { Loader } from "#/components/Loader";
+import { PlayButton } from "#/components/PlayButton";
+import { QuizTabs } from "#/components/QuizTabs";
+import {
+	buildQuiz,
+	CHOICE_LEVELS,
+	CHOICE_TYPES,
+	type ChoiceQuestion,
+	type ChoiceType,
+	choicePool,
+	type LevelKey,
+	makeQuestion,
+	shuffled,
+} from "#/lib/choice-quiz";
+import { type Kanji, LEVEL_LABEL } from "#/lib/kanji";
+import { kanaToRomaji } from "#/lib/romaji";
+import { playSfx, preloadSfx } from "#/lib/sfx";
+import { useKanji } from "#/lib/use-kanji";
+
+export const Route = createFileRoute("/quiz_/pilihan-ganda")({
+	head: () => ({
+		meta: [
+			{ title: "Kuis pilihan ganda · Kojira" },
+			{ name: "robots", content: "noindex, follow" },
+		],
+	}),
+	component: ChoicePage,
+});
+
+const LENGTHS = [10, 20, 30] as const;
+type Length = (typeof LENGTHS)[number];
+
+type Kind = ChoiceType | "campur";
+const KINDS: { value: Kind; label: string; note: string }[] = [
+	{ value: "campur", label: "Campur", note: "Arti, kanji, dan bacaan diacak." },
+	{ value: "arti", label: "Arti", note: "Lihat kanjinya, pilih artinya." },
+	{ value: "kanji", label: "Kanji", note: "Lihat artinya, pilih kanjinya." },
+	{
+		value: "bacaan",
+		label: "Bacaan",
+		note: "Lihat kanjinya, pilih cara bacanya.",
+	},
+];
+
+type Settings = { levels: LevelKey[]; length: Length; kind: Kind };
+const SETTINGS_KEY = "kojira.choice.settings";
+const DEFAULT_SETTINGS: Settings = {
+	levels: ["n5"],
+	length: 10,
+	kind: "campur",
+};
+
+function readSettings(): Settings {
+	try {
+		const v = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null");
+		const levels = Array.isArray(v?.levels)
+			? CHOICE_LEVELS.filter((l) => v.levels.includes(l))
+			: [];
+		return {
+			levels: levels.length ? levels : DEFAULT_SETTINGS.levels,
+			length: LENGTHS.includes(v?.length) ? v.length : DEFAULT_SETTINGS.length,
+			kind: KINDS.some((k) => k.value === v?.kind)
+				? v.kind
+				: DEFAULT_SETTINGS.kind,
+		};
+	} catch {
+		return DEFAULT_SETTINGS;
+	}
+}
+
+const typesOf = (kind: Kind): ChoiceType[] =>
+	kind === "campur" ? CHOICE_TYPES : [kind];
+
+type Session = { questions: ChoiceQuestion[]; picks: number[] };
+
+function ChoicePage() {
+	const { list, error } = useKanji();
+	const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+	const [session, setSession] = useState<Session | null>(null);
+
+	useEffect(() => setSettings(readSettings()), []);
+	const changeSettings = (s: Settings) => {
+		setSettings(s);
+		try {
+			localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+		} catch {
+			/* not saved; still used for this visit */
+		}
+	};
+
+	const pool = useMemo(
+		() => (list ? choicePool(list, settings.levels) : null),
+		[list, settings.levels],
+	);
+
+	if (error)
+		return (
+			<p className="rounded-[var(--radius-tile)] bg-brand-soft p-4 font-bold text-brand-text">
+				Kamus gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
+			</p>
+		);
+	if (!pool) return <Loader label="Menyiapkan kuis…" />;
+
+	const startNew = () =>
+		setSession({
+			questions: buildQuiz(pool, settings.length, typesOf(settings.kind)),
+			picks: [],
+		});
+	// Wrong ones again, with fresh wrong options, in a new order.
+	const retry = (qs: ChoiceQuestion[]) => {
+		const full = list ? choicePool(list, CHOICE_LEVELS) : pool;
+		const questions = shuffled(qs).flatMap(
+			(q) => makeQuestion(q.k, q.type, full) ?? [],
+		);
+		setSession({ questions, picks: [] });
+	};
+
+	const current = session?.questions[session.picks.length];
+
+	return (
+		<div className="mx-auto flex w-full max-w-xl flex-col gap-5">
+			{!session && <QuizTabs current="pilihan" />}
+			<header>
+				<h1 className="t-title text-ink">Kuis pilihan ganda</h1>
+				<p className="t-meta mt-1">
+					Kanji diacak dari level JLPT yang kamu pilih. Pilih satu dari empat
+					jawaban.
+				</p>
+			</header>
+
+			{!session ? (
+				<Setup
+					settings={settings}
+					onChange={changeSettings}
+					poolSize={pool.length}
+					onStart={startNew}
+				/>
+			) : current ? (
+				<Run
+					key={session.picks.length}
+					session={session}
+					q={current}
+					onPick={(i) =>
+						setSession({ ...session, picks: [...session.picks, i] })
+					}
+					onQuit={() => setSession(null)}
+				/>
+			) : (
+				<Summary
+					session={session}
+					onRetry={retry}
+					onNew={() => setSession(null)}
+				/>
+			)}
+		</div>
+	);
+}
+
+function Setup({
+	settings,
+	onChange,
+	poolSize,
+	onStart,
+}: {
+	settings: Settings;
+	onChange: (s: Settings) => void;
+	poolSize: number;
+	onStart: () => void;
+}) {
+	const note = KINDS.find((k) => k.value === settings.kind)?.note;
+	const toggleLevel = (l: LevelKey) => {
+		const on = settings.levels.includes(l);
+		// At least one level stays on.
+		if (on && settings.levels.length === 1) return;
+		const levels = CHOICE_LEVELS.filter((x) =>
+			x === l ? !on : settings.levels.includes(x),
+		);
+		onChange({ ...settings, levels });
+	};
+	return (
+		<section className="tile flex flex-col gap-5 p-5 sm:p-6">
+			<div>
+				<h2 className="t-section text-ink">Level JLPT</h2>
+				<div
+					className="mt-3 grid grid-cols-5 gap-2"
+					role="group"
+					aria-label="Level JLPT"
+				>
+					{CHOICE_LEVELS.map((l) => (
+						<button
+							key={l}
+							type="button"
+							aria-pressed={settings.levels.includes(l)}
+							onClick={() => toggleLevel(l)}
+							className="chip press w-full !px-0"
+						>
+							{LEVEL_LABEL[l]}
+						</button>
+					))}
+				</div>
+				<p className="t-meta mt-2">
+					Bisa pilih lebih dari satu. {poolSize} kanji dalam pilihan ini.
+				</p>
+			</div>
+			<div>
+				<h2 className="t-section text-ink">Jumlah soal</h2>
+				<div
+					className="mt-3 grid grid-cols-3 gap-2"
+					role="group"
+					aria-label="Jumlah soal"
+				>
+					{LENGTHS.map((n) => (
+						<button
+							key={n}
+							type="button"
+							aria-pressed={settings.length === n}
+							onClick={() => onChange({ ...settings, length: n })}
+							className="chip press w-full tabular-nums"
+						>
+							{n}
+						</button>
+					))}
+				</div>
+			</div>
+			<div>
+				<h2 className="t-section text-ink">Jenis soal</h2>
+				<div
+					className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
+					role="group"
+					aria-label="Jenis soal"
+				>
+					{KINDS.map((k) => (
+						<button
+							key={k.value}
+							type="button"
+							aria-pressed={settings.kind === k.value}
+							onClick={() => onChange({ ...settings, kind: k.value })}
+							className="chip press w-full"
+						>
+							{k.label}
+						</button>
+					))}
+				</div>
+				<p className="t-meta mt-2">{note}</p>
+			</div>
+			<button type="button" className="btn btn-primary press" onClick={onStart}>
+				Mulai
+			</button>
+		</section>
+	);
+}
+
+function Run({
+	session,
+	q,
+	onPick,
+	onQuit,
+}: {
+	session: Session;
+	q: ChoiceQuestion;
+	onPick: (i: number) => void;
+	onQuit: () => void;
+}) {
+	const i = session.picks.length;
+	const total = session.questions.length;
+	const [picked, setPicked] = useState<number | null>(null);
+	const next = useRef<HTMLButtonElement>(null);
+	const done = picked != null;
+	const choose = useCallback(
+		(j: number) => {
+			setPicked(j);
+			void playSfx(j === q.answer ? "correct" : "wrong");
+		},
+		[q.answer],
+	);
+	useEffect(() => preloadSfx("correct", "wrong"), []);
+
+	// Keys 1–4 pick an option.
+	useEffect(() => {
+		if (done) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.ctrlKey || e.metaKey || e.altKey) return;
+			const n = Number(e.key);
+			if (n >= 1 && n <= q.options.length) choose(n - 1);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [done, q.options.length, choose]);
+	// After answering, Enter or Space goes on.
+	useEffect(() => {
+		if (done) next.current?.focus();
+	}, [done]);
+
+	return (
+		<>
+			<div className="flex items-center gap-3">
+				<div
+					className="progress flex-1 text-ink-soft"
+					role="progressbar"
+					aria-label="Kemajuan sesi"
+					aria-valuemin={0}
+					aria-valuemax={total}
+					aria-valuenow={i}
+				>
+					<i style={{ width: `${Math.round((i / total) * 100)}%` }} />
+				</div>
+				<span className="t-meta tabular-nums">
+					{i + 1}/{total}
+				</span>
+				<button
+					type="button"
+					className="t-meta underline-offset-4 hover:underline"
+					onClick={onQuit}
+				>
+					Berhenti
+				</button>
+			</div>
+
+			<Prompt q={q} />
+
+			<div
+				className={`grid gap-2 ${q.type === "arti" ? "grid-cols-1" : "grid-cols-2"}`}
+				role="group"
+				aria-label="Pilihan jawaban"
+			>
+				{q.options.map((o, j) => {
+					const right = j === q.answer;
+					const state = !done
+						? ""
+						: right
+							? "!border-n5-edge !bg-[color-mix(in_srgb,var(--color-n5)_20%,var(--surface))] !text-ink"
+							: j === picked
+								? "!border-brand-line !bg-brand-soft !text-brand-text"
+								: "opacity-50";
+					return (
+						<button
+							key={o.c}
+							type="button"
+							disabled={done}
+							onClick={() => choose(j)}
+							data-no-click-sound
+							className={`tile press flex items-center gap-3 p-3 text-left text-ink disabled:cursor-default ${state}`}
+							aria-label={`${j + 1}. ${optionLabel(o, q.type)}${done && right ? ", jawaban benar" : ""}`}
+						>
+							<span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-sunken text-sm font-black text-ink-soft">
+								{done && right ? (
+									<Check className="h-4 w-4 text-n5-edge" strokeWidth={3.5} />
+								) : done && j === picked ? (
+									<X className="h-4 w-4" strokeWidth={3.5} />
+								) : (
+									j + 1
+								)}
+							</span>
+							<OptionText k={o} type={q.type} />
+						</button>
+					);
+				})}
+			</div>
+
+			{done && (
+				<Feedback q={q} correct={picked === q.answer}>
+					<button
+						ref={next}
+						type="button"
+						className="btn btn-primary press"
+						onClick={() => onPick(picked)}
+					>
+						{i === total - 1 ? "Lihat hasil" : "Lanjut"}
+						<ArrowRight className="h-4 w-4" strokeWidth={3} />
+					</button>
+				</Feedback>
+			)}
+		</>
+	);
+}
+
+function Prompt({ q }: { q: ChoiceQuestion }) {
+	const { k, type } = q;
+	return (
+		<div className="tile flex flex-col items-center gap-2 p-5 text-center">
+			<span className="t-meta">
+				{type === "arti"
+					? "Apa arti kanji ini?"
+					: type === "bacaan"
+						? "Bagaimana cara baca kanji ini?"
+						: "Kanji mana yang artinya"}
+			</span>
+			{type === "kanji" ? (
+				<span className="text-[1.75rem] font-black leading-tight text-ink">
+					{meaningLine(k).text}
+				</span>
+			) : (
+				<span className="font-kanji text-[5rem] leading-none text-ink">
+					{k.c}
+				</span>
+			)}
+			<LevelBadge level={levelKeyOf(k)} />
+		</div>
+	);
+}
+
+function optionLabel(k: Kanji, type: ChoiceType): string {
+	if (type === "kanji") return k.c;
+	if (type === "bacaan") return `${k.pr} (${kanaToRomaji(k.pr ?? "")})`;
+	return meaningLine(k).text;
+}
+
+function OptionText({ k, type }: { k: Kanji; type: ChoiceType }) {
+	if (type === "kanji")
+		return (
+			<span className="flex-1 text-center font-kanji text-[2.5rem] leading-none">
+				{k.c}
+			</span>
+		);
+	if (type === "bacaan")
+		return (
+			<span className="flex min-w-0 flex-1 flex-col items-center">
+				<span className="font-kanji text-2xl font-bold leading-tight">
+					{k.pr}
+				</span>
+				<span className="t-meta">{kanaToRomaji(k.pr ?? "")}</span>
+			</span>
+		);
+	return (
+		<span className="min-w-0 flex-1 font-extrabold">{meaningLine(k).text}</span>
+	);
+}
+
+function Feedback({
+	q,
+	correct,
+	children,
+}: {
+	q: ChoiceQuestion;
+	correct: boolean;
+	children: ReactNode;
+}) {
+	const { k } = q;
+	return (
+		<div className="tile flex flex-col gap-3 p-4" aria-live="polite">
+			<div className="flex items-center gap-3">
+				<span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-sunken font-kanji text-[2rem] leading-none text-ink">
+					{k.c}
+				</span>
+				<span className="min-w-0 flex-1">
+					<span
+						className={`block font-black ${correct ? "text-n5-edge" : "text-brand-text"}`}
+					>
+						{correct ? "Benar!" : "Kurang tepat"}
+					</span>
+					<span className="block truncate font-extrabold text-ink">
+						{meaningLine(k).text}
+					</span>
+					<span className="t-meta">
+						<span className="font-kanji">{k.pr}</span> ·{" "}
+						{kanaToRomaji(k.pr ?? "")}
+					</span>
+				</span>
+				{k.pr && (
+					<PlayButton key={k.pr} reading={k.pr} className="btn !h-9 !px-3">
+						Dengar
+					</PlayButton>
+				)}
+			</div>
+			<div className="flex justify-end">{children}</div>
+		</div>
+	);
+}
+
+function Summary({
+	session,
+	onRetry,
+	onNew,
+}: {
+	session: Session;
+	onRetry: (qs: ChoiceQuestion[]) => void;
+	onNew: () => void;
+}) {
+	const { questions, picks } = session;
+	const wrong = questions.filter((q, i) => picks[i] !== q.answer);
+	const right = questions.length - wrong.length;
+	return (
+		<section className="flex flex-col gap-4">
+			<div className="tile flex flex-col items-center gap-1 p-6 text-center">
+				<span className="text-[2.5rem] font-black leading-none tabular-nums text-brand">
+					{right}/{questions.length}
+				</span>
+				<span className="font-extrabold text-ink">jawaban benar</span>
+				<span className="t-meta">
+					{Math.round((right / Math.max(1, questions.length)) * 100)}%
+				</span>
+			</div>
+
+			<ul className="flex flex-col gap-2">
+				{questions.map((q, i) => {
+					const ok = picks[i] === q.answer;
+					const pick = q.options[picks[i] ?? -1];
+					return (
+						<li key={q.k.c}>
+							<Link
+								to="/kanji/$char"
+								params={{ char: q.k.c }}
+								className="tile press flex items-center gap-3 p-3"
+							>
+								<span
+									className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl font-kanji text-[1.75rem] leading-none ${ok ? "bg-sunken text-ink" : "bg-brand-soft text-brand-text"}`}
+								>
+									{q.k.c}
+								</span>
+								<span className="min-w-0 flex-1">
+									<span className="block truncate font-extrabold text-ink">
+										{meaningLine(q.k).text}
+									</span>
+									<span className="t-meta block truncate">
+										<span className="font-kanji">{q.k.pr}</span> ·{" "}
+										{kanaToRomaji(q.k.pr ?? "")}
+										{!ok && pick && (
+											<> · kamu pilih {optionLabel(pick, q.type)}</>
+										)}
+									</span>
+								</span>
+								{ok ? (
+									<Check
+										className="h-6 w-6 shrink-0 text-n5-edge"
+										strokeWidth={3.5}
+										aria-label="Benar"
+									/>
+								) : (
+									<X
+										className="h-6 w-6 shrink-0 text-brand-text"
+										strokeWidth={3.5}
+										aria-label="Salah"
+									/>
+								)}
+							</Link>
+						</li>
+					);
+				})}
+			</ul>
+
+			<div className="flex flex-wrap justify-center gap-2">
+				<button type="button" className="btn press" onClick={onNew}>
+					Sesi baru
+				</button>
+				{wrong.length > 0 && (
+					<button
+						type="button"
+						className="btn btn-primary press"
+						onClick={() => onRetry(wrong)}
+					>
+						Ulangi yang salah ({wrong.length})
+					</button>
+				)}
+			</div>
+		</section>
+	);
+}
