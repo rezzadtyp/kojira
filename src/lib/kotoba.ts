@@ -12,7 +12,7 @@ export type KotobaRecord =
 	| { kanji: string; contoh: Sentence[] }
 	| ({ kanji: string } & Sentence);
 
-const FILES = ["/data/n5_kotoba.json"];
+const FILES = ["/data/n5_kotoba.json", "/data/n4_kotoba.json"];
 
 let loading: Promise<Map<string, Sentence[]>> | null = null;
 
@@ -47,7 +47,8 @@ export function loadKotoba(): Promise<Map<string, Sentence[]>> {
 	if (!loading) {
 		loading = Promise.all(
 			FILES.map((f) =>
-				fetch(f).then((r) => {
+				// no-cache: revalidate (cheap 304) so edited JSON shows up, not a stale copy
+				fetch(f, { cache: "no-cache" }).then((r) => {
 					if (!r.ok) throw new Error(`${f} ${r.status}`);
 					return r.json() as Promise<KotobaRecord[]>;
 				}),
@@ -258,24 +259,75 @@ export function sentenceFurigana(
 	if (hit !== undefined) return hit;
 	const valid = (segs: RubySegment[]) =>
 		!segs.some((g) => g.ruby && NOT_FIRST.test(g.ruby));
+	const plausible = (g: RubySegment) =>
+		!!readingsOf && !!g.ruby && plausibleReading(g.text, g.ruby, readingsOf);
 	const fits = (segs: RubySegment[]) =>
-		!!readingsOf &&
-		segs.every((g) => !g.ruby || plausibleReading(g.text, g.ruby, readingsOf));
+		segs.every((g) => !g.ruby || plausible(g));
+	const score = (segs: RubySegment[]) => segs.filter(plausible).length;
+
+	// Each reading of the romaji may give one certain split; the one whose readings match
+	// the dictionary best wins, the earliest on a tie.
 	let out: RubySegment[] | null = null;
+	let best = -1;
 	for (const reading of readingsFromRomaji(s.romaji)) {
 		const a = alignFurigana(s.kalimat, reading, { bySound: true });
 		if (!a) continue;
-		if (!a.ambiguous) {
-			if (!valid(a.segments)) continue;
-			out = a.segments;
-			break;
+		let segs: RubySegment[] | null = null;
+		if (!a.ambiguous) segs = valid(a.segments) ? a.segments : null;
+		else if (readingsOf) {
+			const ok = [a.segments, a.longest]
+				.map((x) => fixVoicing(x, plausible))
+				.filter((x) => valid(x) && fits(x));
+			if (ok.length === 1) segs = ok[0] ?? null;
 		}
-		const ok = [a.segments, a.longest].filter((x) => valid(x) && fits(x));
-		if (ok.length === 1) {
-			out = ok[0] ?? null;
-			break;
+		if (!segs) continue;
+		segs = fixVoicing(segs, plausible);
+		const sc = score(segs);
+		if (sc > best) {
+			out = segs;
+			best = sc;
+		}
+		if (!readingsOf) break;
+	}
+	// Loanwords spelled differently in the romaji (Saratiga, DVD) or left out of it: match them
+	// loosely, and keep the result only if every reading matches the dictionary.
+	if (!out && readingsOf) {
+		for (const reading of readingsFromRomaji(s.romaji)) {
+			const a = alignFurigana(s.kalimat, reading, {
+				bySound: true,
+				loose: true,
+			});
+			if (!a || a.ambiguous) continue;
+			const segs = fixVoicing(a.segments, plausible);
+			if (valid(segs) && fits(segs)) {
+				out = segs;
+				break;
+			}
 		}
 	}
 	cache.set(key, out);
 	return out;
+}
+
+const VOICED_TWIN: Record<string, string> = { ず: "づ", じ: "ぢ" };
+
+/**
+ * Romaji writes づ and ぢ as zu and ji, so a reading made from it has ず/じ where the word has
+ * づ/ぢ (手続き: てつづき, not てつずき). Swap them where that makes the reading match the dictionary.
+ */
+function fixVoicing(
+	segs: RubySegment[],
+	plausible: (g: RubySegment) => boolean,
+): RubySegment[] {
+	return segs.map((g) => {
+		if (!g.ruby || plausible(g) || !/[ずじ]/.test(g.ruby)) return g;
+		let forms = [g.ruby];
+		for (const [i, c] of [...g.ruby].entries()) {
+			const twin = VOICED_TWIN[c];
+			if (!twin) continue;
+			forms = forms.flatMap((f) => [f, f.slice(0, i) + twin + f.slice(i + 1)]);
+		}
+		const fixed = forms.find((r) => plausible({ text: g.text, ruby: r }));
+		return fixed ? { text: g.text, ruby: fixed } : g;
+	});
 }

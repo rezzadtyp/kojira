@@ -1,0 +1,3502 @@
+[
+  {
+    "kanji": "家",
+    "contoh": [
+      {
+        "kalimat": "週末は家にいます。",
+        "romaji": "Shuumatsu wa ie ni imasu.",
+        "arti": "Akhir pekan saya ada di rumah."
+      },
+      {
+        "kalimat": "家族と一緒に旅行しました。",
+        "romaji": "Kazoku to issho ni ryokou shimashita.",
+        "arti": "Saya berwisata bersama keluarga."
+      },
+      {
+        "kalimat": "家賃を払いました。",
+        "romaji": "Yachin o haraimashita.",
+        "arti": "Saya sudah membayar uang sewa rumah."
+      }
+    ]
+  },
+  {
+    "kanji": "族",
+    "contoh": [
+      {
+        "kalimat": "私の家族は四人です。",
+        "romaji": "Watashi no kazoku wa yonin desu.",
+        "arti": "Keluarga saya terdiri dari empat orang."
+      },
+      {
+        "kalimat": "水族館へ遊びに行きました。",
+        "romaji": "Suizokukan e asobi ni ikimashita.",
+        "arti": "Saya pergi bermain ke akuarium."
+      },
+      {
+        "kalimat": "民族音楽を聴いています。",
+        "romaji": "Minzoku ongaku o kiite imasu.",
+        "arti": "Saya sedang mendengarkan musik tradisional."
+      }
+    ]
+  },
+  {
+    "kanji": "兄",
+    "contoh": [
+      {
+        "kalimat": "兄は東京に住んでいます。",
+        "romaji": "Ani wa Toukyou ni sunde imasu.",
+        "arti": "Kakak laki-laki saya tinggal di Tokyo."
+      },
+      {
+        "kalimat": "お兄さんは学生ですか。",
+        "romaji": "Oniisan wa gakusei desu ka.",
+        "arti": "Apakah kakak laki-laki Anda seorang siswa?"
+      },
+      {
+        "kalimat": "兄弟が三人います。",
+        "romaji": "Kyoudai ga sannin imasu.",
+        "arti": "Saya punya tiga orang saudara kandung."
+      }
+    ]
+  },
+  {
+    "kanji": "姉",
+    "contoh": [
+      {
+        "kalimat": "姉は料理が上手です。",
+        "romaji": "Ane wa ryouri ga jouzu desu.",
+        "arti": "Kakak perempuan saya pandai memasak."
+      },
+      {
+        "kalimat": "お姉さんに会いました。",
+        "romaji": "Oneesan ni aimashita.",
+        "arti": "Saya bertemu kakak perempuan Anda."
+      },
+      {
+        "kalimat": "姉妹はとても仲がいいです。",
+        "romaji": "Shimai wa totemo naka ga ii desu.",
+        "arti": "Kakak beradik perempuan itu sangat akrab."
+      }
+    ]
+  },
+  {
+    "kanji": "弟",
+    "contoh": [
+      {
+        "kalimat": "弟はサッカーが好きです。",
+        "romaji": "Otouto wa sakkaa ga suki desu.",
+        "arti": "Adik laki-laki saya suka sepak bola."
+      },
+      {
+        "kalimat": "弟は高校二年生です。",
+        "romaji": "Otouto wa koukou ninensei desu.",
+        "arti": "Adik laki-laki saya kelas dua SMA."
+      },
+      {
+        "kalimat": "兄弟で映画を見ました。",
+        "romaji": "Kyoudai de eiga o mimashita.",
+        "arti": "Kami menonton film bersama saudara."
+      }
+    ]
+  },
+  {
+    "kanji": "妹",
+    "contoh": [
+      {
+        "kalimat": "妹はピアノを弾きます。",
+        "romaji": "Imouto wa piano o hikimasu.",
+        "arti": "Adik perempuan saya bermain piano."
+      },
+      {
+        "kalimat": "妹の誕生日にケーキを買いました。",
+        "romaji": "Imouto no tanjoubi ni keeki o kaimashita.",
+        "arti": "Saya membeli kue di hari ulang tahun adik perempuan."
+      },
+      {
+        "kalimat": "姉妹で買い物に行きます。",
+        "romaji": "Shimai de kaimono ni ikimasu.",
+        "arti": "Pergi berbelanja bersama saudara perempuan."
+      }
+    ]
+  },
+  {
+    "kanji": "親",
+    "contoh": [
+      {
+        "kalimat": "あの人はとても親切です。",
+        "romaji": "Ano hito wa totemo shinsetsu desu.",
+        "arti": "Orang itu sangat ramah."
+      },
+      {
+        "kalimat": "両親は元気です。",
+        "romaji": "Ryoushin wa genki desu.",
+        "arti": "Kedua orang tua saya sehat."
+      },
+      {
+        "kalimat": "親友に手紙を書きました。",
+        "romaji": "Shinyuu ni tegami o kakimashita.",
+        "arti": "Saya menulis surat untuk sahabat."
+      }
+    ]
+  },
+  {
+    "kanji": "主",
+    "contoh": [
+      {
+        "kalimat": "主人は会社員です。",
+        "romaji": "Shujin wa kaishain desu.",
+        "arti": "Suami saya seorang karyawan perusahaan."
+      },
+      {
+        "kalimat": "ご主人は何時に帰りますか。",
+        "romaji": "Goshujin wa nanji ni kaerimasu ka.",
+        "arti": "Jam berapa suami Anda pulang?"
+      },
+      {
+        "kalimat": "主な理由は時間です。",
+        "romaji": "Omo na riyuu wa jikan desu.",
+        "arti": "Alasan utamanya adalah waktu."
+      }
+    ]
+  },
+  {
+    "kanji": "私",
+    "contoh": [
+      {
+        "kalimat": "私はインドネシア人です。",
+        "romaji": "Watashi wa Indoneshiajin desu.",
+        "arti": "Saya adalah orang Indonesia."
+      },
+      {
+        "kalimat": "私立大学に通っています。",
+        "romaji": "Shiritsu daigaku ni kayotte imasu.",
+        "arti": "Saya berkuliah di universitas swasta."
+      },
+      {
+        "kalimat": "それは私のかばんです。",
+        "romaji": "Sore wa watashi no kaban desu.",
+        "arti": "Itu adalah tas saya."
+      }
+    ]
+  },
+  {
+    "kanji": "自",
+    "contoh": [
+      {
+        "kalimat": "自分の部屋を掃除します。",
+        "romaji": "Jibun no heya o souji shimasu.",
+        "arti": "Saya membersihkan kamar saya sendiri."
+      },
+      {
+        "kalimat": "自転車で駅へ行きます。",
+        "romaji": "Jitensha de eki e ikimasu.",
+        "arti": "Saya pergi ke stasiun naik sepeda."
+      },
+      {
+        "kalimat": "自然が大好きです。",
+        "romaji": "Shizen ga daisuki desu.",
+        "arti": "Saya sangat suka alam."
+      }
+    ]
+  },
+  {
+    "kanji": "方",
+    "contoh": [
+      {
+        "kalimat": "この漢字の読み方が分かりません。",
+        "romaji": "Kono kanji no yomikata ga wakarimasen.",
+        "arti": "Saya tidak tahu cara baca kanji ini."
+      },
+      {
+        "kalimat": "あの方は先生です。",
+        "romaji": "Ano kata wa sensei desu.",
+        "arti": "Orang itu (sopan) adalah guru."
+      },
+      {
+        "kalimat": "夕方に会いましょう。",
+        "romaji": "Yuugata ni aimashou.",
+        "arti": "Mari bertemu di sore hari."
+      }
+    ]
+  },
+  {
+    "kanji": "代",
+    "contoh": [
+      {
+        "kalimat": "学生時代に日本へ行きました。",
+        "romaji": "Gakusei jidai ni Nihon e ikimashita.",
+        "arti": "Waktu zaman sekolah saya pergi ke Jepang."
+      },
+      {
+        "kalimat": "ご飯代を払います。",
+        "romaji": "Gohandai o haraimasu.",
+        "arti": "Saya membayar biaya makan."
+      },
+      {
+        "kalimat": "代わりに会議に出ます。",
+        "romaji": "Kawari ni kaigi ni demasu.",
+        "arti": "Saya menghadiri rapat sebagai pengganti."
+      }
+    ]
+  },
+  {
+    "kanji": "員",
+    "contoh": [
+      {
+        "kalimat": "兄は会社員です。",
+        "romaji": "Ani wa kaishain desu.",
+        "arti": "Kakak laki-laki saya karyawan perusahaan."
+      },
+      {
+        "kalimat": "店員さんに道を聞きました。",
+        "romaji": "Ten'in-san ni michi o kikimashita.",
+        "arti": "Saya bertanya jalan kepada pegawai toko."
+      },
+      {
+        "kalimat": "銀行員として働いています。",
+        "romaji": "Ginkouin toshite hataraite imasu.",
+        "arti": "Saya bekerja sebagai pegawai bank."
+      }
+    ]
+  },
+  {
+    "kanji": "者",
+    "contoh": [
+      {
+        "kalimat": "医者になりたいです。",
+        "romaji": "Isha ni naritai desu.",
+        "arti": "Saya ingin menjadi dokter."
+      },
+      {
+        "kalimat": "若者がたくさんいます。",
+        "romaji": "Wakamono ga takusan imasu.",
+        "arti": "Ada banyak anak muda."
+      },
+      {
+        "kalimat": "科学者の話を聞きました。",
+        "romaji": "Kagakusha no hanashi o kikimashita.",
+        "arti": "Saya mendengarkan cerita ilmuwan."
+      }
+    ]
+  },
+  {
+    "kanji": "医",
+    "contoh": [
+      {
+        "kalimat": "歯医者へ行きます。",
+        "romaji": "Haisha e ikimasu.",
+        "arti": "Saya pergi ke dokter gigi."
+      },
+      {
+        "kalimat": "医者に薬をもらいました。",
+        "romaji": "Isha ni kusuri o moraimashita.",
+        "arti": "Saya mendapat obat dari dokter."
+      },
+      {
+        "kalimat": "医学を勉強しています。",
+        "romaji": "Igaku o benkyou shite imasu.",
+        "arti": "Saya sedang belajar ilmu kedokteran."
+      }
+    ]
+  },
+  {
+    "kanji": "世",
+    "contoh": [
+      {
+        "kalimat": "世界中を旅行したいです。",
+        "romaji": "Sekaijuu o ryokou shitai desu.",
+        "arti": "Saya ingin berwisata ke seluruh dunia."
+      },
+      {
+        "kalimat": "いつもお世話になっています。",
+        "romaji": "Itsumo osewa ni natte imasu.",
+        "arti": "Terima kasih atas bantuan Anda selama ini."
+      },
+      {
+        "kalimat": "二十一世紀に生まれました。",
+        "romaji": "Nijuu-isseiki ni umaremashita.",
+        "arti": "Lahir di abad ke-21."
+      }
+    ]
+  },
+  {
+    "kanji": "界",
+    "contoh": [
+      {
+        "kalimat": "日本のアニメは世界で人気です。",
+        "romaji": "Nihon no anime wa sekai de ninki desu.",
+        "arti": "Anime Jepang populer di dunia."
+      },
+      {
+        "kalimat": "世界地図を見ています。",
+        "romaji": "Sekai chizu o mite imasu.",
+        "arti": "Saya sedang melihat peta dunia."
+      },
+      {
+        "kalimat": "限界まで頑張ります。",
+        "romaji": "Genkai made ganbarimasu.",
+        "arti": "Saya akan berusaha sampai batas maksimal."
+      }
+    ]
+  },
+  {
+    "kanji": "朝",
+    "contoh": [
+      {
+        "kalimat": "毎朝六時に起きます。",
+        "romaji": "Maiasa rokuji ni okimasu.",
+        "arti": "Setiap pagi saya bangun jam enam."
+      },
+      {
+        "kalimat": "朝ごはんを食べましたか。",
+        "romaji": "Asagohan o tabemashita ka.",
+        "arti": "Apakah kamu sudah makan sarapan?"
+      },
+      {
+        "kalimat": "今朝は少し寒かったです。",
+        "romaji": "Kesa wa sukoshi samukatta desu.",
+        "arti": "Tadi pagi sedikit dingin."
+      }
+    ]
+  },
+  {
+    "kanji": "昼",
+    "contoh": [
+      {
+        "kalimat": "昼休みにランチを食べます。",
+        "romaji": "Hiruyasumi ni ranchi o tabemasu.",
+        "arti": "Saya makan siang saat istirahat siang."
+      },
+      {
+        "kalimat": "昼間はとても暑いです。",
+        "romaji": "Hiruma wa totemo atsui desu.",
+        "arti": "Pada siang hari sangat panas."
+      },
+      {
+        "kalimat": "昼ごはんを作りましょう。",
+        "romaji": "Hirugohan o tsukurimashou.",
+        "arti": "Mari membuat makan siang."
+      }
+    ]
+  },
+  {
+    "kanji": "夕",
+    "contoh": [
+      {
+        "kalimat": "夕方に雨が降り始めました。",
+        "romaji": "Yuugata ni ame ga furihajimemashita.",
+        "arti": "Sore hari hujan mulai turun."
+      },
+      {
+        "kalimat": "夕食の準備をしています。",
+        "romaji": "Yuushoku no junbi o shite imasu.",
+        "arti": "Saya sedang menyiapkan makan malam."
+      },
+      {
+        "kalimat": "今日の夕日はきれいです。",
+        "romaji": "Kyou no yuuhi wa kirei desu.",
+        "arti": "Matahari terbenam hari ini indah."
+      }
+    ]
+  },
+  {
+    "kanji": "夜",
+    "contoh": [
+      {
+        "kalimat": "夜は静かになります。",
+        "romaji": "Yoru wa shizuka ni narimasu.",
+        "arti": "Malam hari menjadi tenang."
+      },
+      {
+        "kalimat": "今夜は映画を見ます。",
+        "romaji": "Kon'ya wa eiga o mimasu.",
+        "arti": "Malam ini saya menonton film."
+      },
+      {
+        "kalimat": "夜遅くまで起きていました。",
+        "romaji": "Yoru osoku made okite imashita.",
+        "arti": "Saya terjaga sampai larut malam."
+      }
+    ]
+  },
+  {
+    "kanji": "春",
+    "contoh": [
+      {
+        "kalimat": "春は桜がきれいです。",
+        "romaji": "Haru wa sakura ga kirei desu.",
+        "arti": "Di musim semi bunga sakura indah."
+      },
+      {
+        "kalimat": "春休みに旅行へ行きます。",
+        "romaji": "Haruyasumi ni ryokou e ikimasu.",
+        "arti": "Saat libur musim semi saya pergi berwisata."
+      },
+      {
+        "kalimat": "春になると暖かくなります。",
+        "romaji": "Haru ni naru to atatakaku narimasu.",
+        "arti": "Saat tiba musim semi, cuaca menjadi hangat."
+      }
+    ]
+  },
+  {
+    "kanji": "夏",
+    "contoh": [
+      {
+        "kalimat": "夏は海へ行きたいです。",
+        "romaji": "Natsu wa umi e ikitai desu.",
+        "arti": "Musim panas saya ingin pergi ke laut."
+      },
+      {
+        "kalimat": "夏休みは一ヶ月あります。",
+        "romaji": "Natsuyasumi wa ikkagetsu arimasu.",
+        "arti": "Libur musim panas ada satu bulan."
+      },
+      {
+        "kalimat": "今年の夏はとても暑いです。",
+        "romaji": "Kotoshi no natsu wa totemo atsui desu.",
+        "arti": "Musim panas tahun ini sangat panas."
+      }
+    ]
+  },
+  {
+    "kanji": "秋",
+    "contoh": [
+      {
+        "kalimat": "秋は涼しくて好きです。",
+        "romaji": "Aki wa suzushikute suki desu.",
+        "arti": "Saya suka musim gugur karena sejuk."
+      },
+      {
+        "kalimat": "秋の紅葉が美しいです。",
+        "romaji": "Aki no kouyou ga utsukushii desu.",
+        "arti": "Dedaunan musim gugur sangat indah."
+      },
+      {
+        "kalimat": "秋になると日が短くなります。",
+        "romaji": "Aki ni naru to hi ga mijikaku narimasu.",
+        "arti": "Saat musim gugur tiba, siang hari menjadi lebih pendek."
+      }
+    ]
+  },
+  {
+    "kanji": "冬",
+    "contoh": [
+      {
+        "kalimat": "冬は雪がたくさん降ります。",
+        "romaji": "Fuyu wa yuki ga takusan furimasu.",
+        "arti": "Musim dingin turun banyak salju."
+      },
+      {
+        "kalimat": "冬休みにスキーをします。",
+        "romaji": "Fuyuyasumi ni sukii o shimasu.",
+        "arti": "Saat libur musim dingin saya bermain ski."
+      },
+      {
+        "kalimat": "冬の朝は起きるのが大変です。",
+        "romaji": "Fuyu no asa wa okiru no ga taihen desu.",
+        "arti": "Pagi musim dingin sulit untuk bangun."
+      }
+    ]
+  },
+  {
+    "kanji": "曜",
+    "contoh": [
+      {
+        "kalimat": "今日は何曜日ですか。",
+        "romaji": "Kyou wa nanyoubi desu ka.",
+        "arti": "Hari ini hari apa?"
+      },
+      {
+        "kalimat": "土曜日は友達と会います。",
+        "romaji": "Doyoubi wa tomodachi to aimasu.",
+        "arti": "Hari Sabtu saya bertemu teman."
+      },
+      {
+        "kalimat": "毎週月曜日に会議があります。",
+        "romaji": "Maishuu getsuyoubi ni kaigi ga arimasu.",
+        "arti": "Setiap hari Senin ada rapat."
+      }
+    ]
+  },
+  {
+    "kanji": "度",
+    "contoh": [
+      {
+        "kalimat": "もう一度お願いします。",
+        "romaji": "Mou ichido onegai shimasu.",
+        "arti": "Tolong sekali lagi."
+      },
+      {
+        "kalimat": "今度は負けません。",
+        "romaji": "Kondo wa makemasen.",
+        "arti": "Kali ini saya tidak akan kalah."
+      },
+      {
+        "kalimat": "今日は三十度あります。",
+        "romaji": "Kyou wa sanjuudo arimasu.",
+        "arti": "Hari ini suhunya tiga puluh derajat."
+      }
+    ]
+  },
+  {
+    "kanji": "回",
+    "contoh": [
+      {
+        "kalimat": "一週間に二回運動します。",
+        "romaji": "Isshuukan ni nikai undou shimasu.",
+        "arti": "Saya berolahraga dua kali seminggu."
+      },
+      {
+        "kalimat": "今回は参加できません。",
+        "romaji": "Konkai wa sanka dekimasen.",
+        "arti": "Kali ini saya tidak bisa ikut berpartisipasi."
+      },
+      {
+        "kalimat": "右に回してください。",
+        "romaji": "Migi ni mawashite kudasai.",
+        "arti": "Tolong putar ke kanan."
+      }
+    ]
+  },
+  {
+    "kanji": "去",
+    "contoh": [
+      {
+        "kalimat": "去年、この町に来ました。",
+        "romaji": "Kyonen, kono machi ni kimashita.",
+        "arti": "Tahun lalu saya datang ke kota ini."
+      },
+      {
+        "kalimat": "過去のことは忘れましょう。",
+        "romaji": "Kako no koto wa wasuremashou.",
+        "arti": "Mari lupakan masa lalu."
+      },
+      {
+        "kalimat": "夏が過ぎ去りました。",
+        "romaji": "Natsu ga sugisarimashita.",
+        "arti": "Musim panas telah berlalu."
+      }
+    ]
+  },
+  {
+    "kanji": "体",
+    "contoh": [
+      {
+        "kalimat": "体に気をつけてください。",
+        "romaji": "Karada ni ki o tsukete kudasai.",
+        "arti": "Tolong jaga kesehatan tubuh."
+      },
+      {
+        "kalimat": "体育館でバスケをしました。",
+        "romaji": "Taiikukan de basuke o shimashita.",
+        "arti": "Saya bermain basket di gedung olahraga."
+      },
+      {
+        "kalimat": "全体を見てください。",
+        "romaji": "Zentai o mite kudasai.",
+        "arti": "Tolong lihat keseluruhannya."
+      }
+    ]
+  },
+  {
+    "kanji": "頭",
+    "contoh": [
+      {
+        "kalimat": "今日は頭が痛いです。",
+        "romaji": "Kyou wa atama ga itai desu.",
+        "arti": "Hari ini kepala saya sakit."
+      },
+      {
+        "kalimat": "彼は頭がいいです。",
+        "romaji": "Kare wa atama ga ii desu.",
+        "arti": "Dia pintar."
+      },
+      {
+        "kalimat": "先頭を歩いています。",
+        "romaji": "Sentou o aruite imasu.",
+        "arti": "Saya berjalan di paling depan."
+      }
+    ]
+  },
+  {
+    "kanji": "顔",
+    "contoh": [
+      {
+        "kalimat": "朝起きて顔を洗います。",
+        "romaji": "Asa okite kao o araimasu.",
+        "arti": "Bangun pagi saya mencuci muka."
+      },
+      {
+        "kalimat": "笑顔がとても素敵です。",
+        "romaji": "Egao ga totemo suteki desu.",
+        "arti": "Senyumnya sangat manis."
+      },
+      {
+        "kalimat": "顔色が悪いですね。",
+        "romaji": "Kaoiro ga warui desu ne.",
+        "arti": "Wajahmu terlihat pucat, ya."
+      }
+    ]
+  },
+  {
+    "kanji": "首",
+    "contoh": [
+      {
+        "kalimat": "寝違えて首が痛いです。",
+        "romaji": "Nechigaete kubi ga itai desu.",
+        "arti": "Salah tidur jadi leher saya sakit."
+      },
+      {
+        "kalimat": "首都はジャカルタです。",
+        "romaji": "Shuto wa Jakaruta desu.",
+        "arti": "Ibu kotanya adalah Jakarta."
+      },
+      {
+        "kalimat": "手首に時計をしています。",
+        "romaji": "Tekubi ni tokei o shite imasu.",
+        "arti": "Saya memakai jam tangan di pergelangan tangan."
+      }
+    ]
+  },
+  {
+    "kanji": "心",
+    "contoh": [
+      {
+        "kalimat": "心配しないでください。",
+        "romaji": "Shinpai shinaide kudasai.",
+        "arti": "Tolong jangan khawatir."
+      },
+      {
+        "kalimat": "安心しました。",
+        "romaji": "Anshin shimashita.",
+        "arti": "Saya merasa lega."
+      },
+      {
+        "kalimat": "町の中心に駅があります。",
+        "romaji": "Machi no chuushin ni eki ga arimasu.",
+        "arti": "Di pusat kota ada stasiun."
+      }
+    ]
+  },
+  {
+    "kanji": "声",
+    "contoh": [
+      {
+        "kalimat": "大きい声で話してください。",
+        "romaji": "Ookii koe de hanashite kudasai.",
+        "arti": "Tolong bicara dengan suara keras."
+      },
+      {
+        "kalimat": "声がとてもきれいですね。",
+        "romaji": "Koe ga totemo kirei desu ne.",
+        "arti": "Suaranya sangat merdu, ya."
+      },
+      {
+        "kalimat": "小さな声で歌っています。",
+        "romaji": "Chiisana koe de utatte imasu.",
+        "arti": "Menyanyi dengan suara pelan."
+      }
+    ]
+  },
+  {
+    "kanji": "力",
+    "contoh": [
+      {
+        "kalimat": "力を合わせて頑張りましょう。",
+        "romaji": "Chikara o awasete ganbarimashou.",
+        "arti": "Mari satukan tenaga dan berusaha."
+      },
+      {
+        "kalimat": "日本語の能力が上がりました。",
+        "romaji": "Nihongo no nouryoku ga agarimashita.",
+        "arti": "Kemampuan bahasa Jepang meningkat."
+      },
+      {
+        "kalimat": "電力が足りません。",
+        "romaji": "Denryoku ga tarimasen.",
+        "arti": "Daya listriknya tidak cukup."
+      }
+    ]
+  },
+  {
+    "kanji": "海",
+    "contoh": [
+      {
+        "kalimat": "夏休みに海で泳ぎました。",
+        "romaji": "Natsuyasumi ni umi de oyogimashita.",
+        "arti": "Libur musim panas saya berenang di laut."
+      },
+      {
+        "kalimat": "海外へ出張に行きます。",
+        "romaji": "Kaigai e shucchou ni ikimasu.",
+        "arti": "Saya pergi dinas ke luar negeri."
+      },
+      {
+        "kalimat": "北海道の魚はおいしいです。",
+        "romaji": "Hokkaidou no sakana wa oishii desu.",
+        "arti": "Ikan dari Hokkaido enak."
+      }
+    ]
+  },
+  {
+    "kanji": "池",
+    "contoh": [
+      {
+        "kalimat": "公園の池に魚がいます。",
+        "romaji": "Kouen no ike ni sakana ga imasu.",
+        "arti": "Di kolam taman ada ikan."
+      },
+      {
+        "kalimat": "電池を買ってきてください。",
+        "romaji": "Denchi o katte kite kudasai.",
+        "arti": "Tolong belikan baterai."
+      },
+      {
+        "kalimat": "この池はとても静かです。",
+        "romaji": "Kono ike wa totemo shizuka desu.",
+        "arti": "Kolam ini sangat tenang."
+      }
+    ]
+  },
+  {
+    "kanji": "風",
+    "contoh": [
+      {
+        "kalimat": "今日は風が強いですね。",
+        "romaji": "Kyou wa kaze ga tsuyoi desu ne.",
+        "arti": "Hari ini anginnya kencang, ya."
+      },
+      {
+        "kalimat": "風邪を引いてしまいました。",
+        "romaji": "Kaze o hiite shimaimashita.",
+        "arti": "Saya terkena masuk angin / flu."
+      },
+      {
+        "kalimat": "お風呂に入ってきます。",
+        "romaji": "Ofuro ni haitte kimasu.",
+        "arti": "Saya mau mandi berendam dulu."
+      }
+    ]
+  },
+  {
+    "kanji": "森",
+    "contoh": [
+      {
+        "kalimat": "森の中を散歩しました。",
+        "romaji": "Mori no naka o sanpo shimashita.",
+        "arti": "Saya berjalan-jalan di dalam hutan."
+      },
+      {
+        "kalimat": "森林が空気をきれいにします。",
+        "romaji": "Shinrin ga kuuki o kirei ni shimasu.",
+        "arti": "Hutan membersihkan udara."
+      },
+      {
+        "kalimat": "森さんは優しい人です。",
+        "romaji": "Mori-san wa yasashii hito desu.",
+        "arti": "Saudara Mori orang yang ramah."
+      }
+    ]
+  },
+  {
+    "kanji": "林",
+    "contoh": [
+      {
+        "kalimat": "家の近くに小さな林があります。",
+        "romaji": "Ie no chikaku ni chiisana hayashi ga arimasu.",
+        "arti": "Di dekat rumah ada hutan kecil."
+      },
+      {
+        "kalimat": "林さんは日本語の先生です。",
+        "romaji": "Hayashi-san wa Nihongo no sensei desu.",
+        "arti": "Saudara Hayashi adalah guru bahasa Jepang."
+      },
+      {
+        "kalimat": "林の道はとても涼しいです。",
+        "romaji": "Hayashi no michi wa totemo suzushii desu.",
+        "arti": "Jalan di hutan kecil sangat sejuk."
+      }
+    ]
+  },
+  {
+    "kanji": "地",
+    "contoh": [
+      {
+        "kalimat": "地下鉄で会社へ行きます。",
+        "romaji": "Chikatetsu de kaisha e ikimasu.",
+        "arti": "Saya pergi ke kantor naik kereta bawah tanah."
+      },
+      {
+        "kalimat": "地図を見ながら歩きます。",
+        "romaji": "Chizu o minagara arukimasu.",
+        "arti": "Saya berjalan sambil melihat peta."
+      },
+      {
+        "kalimat": "昨日、地震がありました。",
+        "romaji": "Kinou, jishin ga arimashita.",
+        "arti": "Kemarin terjadi gempa bumi."
+      }
+    ]
+  },
+  {
+    "kanji": "光",
+    "contoh": [
+      {
+        "kalimat": "太陽の光がまぶしいです。",
+        "romaji": "Taiyou no hikari ga mabushii desu.",
+        "arti": "Cahaya matahari menyilaukan."
+      },
+      {
+        "kalimat": "観光地へ遊びに行きました。",
+        "romaji": "Kankouchi e asobi ni ikimashita.",
+        "arti": "Saya pergi bermain ke tempat wisata."
+      },
+      {
+        "kalimat": "星が光っています。",
+        "romaji": "Hoshi ga hikatte imasu.",
+        "arti": "Bintang sedang bersinar."
+      }
+    ]
+  },
+  {
+    "kanji": "色",
+    "contoh": [
+      {
+        "kalimat": "どんな色が好きですか。",
+        "romaji": "Donna iro ga suki desu ka.",
+        "arti": "Warna apa yang kamu suka?"
+      },
+      {
+        "kalimat": "色々な料理を食べました。",
+        "romaji": "Iroiro na ryouri o tabemashita.",
+        "arti": "Saya makan berbagai macam masakan."
+      },
+      {
+        "kalimat": "顔色がよくなりましたね。",
+        "romaji": "Kaoiro ga yoku narimashita ne.",
+        "arti": "Wajahmu sudah terlihat lebih segar, ya."
+      }
+    ]
+  },
+  {
+    "kanji": "赤",
+    "contoh": [
+      {
+        "kalimat": "赤いりんごを買いました。",
+        "romaji": "Akai ringo o kaimashita.",
+        "arti": "Saya membeli apel merah."
+      },
+      {
+        "kalimat": "信号が赤になりました。",
+        "romaji": "Shingou ga aka ni narimashita.",
+        "arti": "Lampu lalu lintas berubah merah."
+      },
+      {
+        "kalimat": "赤ちゃんが笑っています。",
+        "romaji": "Akachan ga waratte imasu.",
+        "arti": "Bayi itu sedang tertawa."
+      }
+    ]
+  },
+  {
+    "kanji": "青",
+    "contoh": [
+      {
+        "kalimat": "今日は空が青いですね。",
+        "romaji": "Kyou wa sora ga aoi desu ne.",
+        "arti": "Hari ini langitnya biru, ya."
+      },
+      {
+        "kalimat": "青信号になったら渡ります。",
+        "romaji": "Aoshingou ni nattara watarimasu.",
+        "arti": "Kalau lampu hijau menyala, kita menyeberang."
+      },
+      {
+        "kalimat": "青いシャツを着ています。",
+        "romaji": "Aoi shatsu o kite imasu.",
+        "arti": "Memakai kemeja biru."
+      }
+    ]
+  },
+  {
+    "kanji": "黒",
+    "contoh": [
+      {
+        "kalimat": "黒いかばんを持っています。",
+        "romaji": "Kuroi kaban o motte imasu.",
+        "arti": "Saya membawa tas hitam."
+      },
+      {
+        "kalimat": "黒い猫が庭にいます。",
+        "romaji": "Kuroi neko ga niwa ni imasu.",
+        "arti": "Ada kucing hitam di halaman."
+      },
+      {
+        "kalimat": "黒板を見てください。",
+        "romaji": "Kokuban o mite kudasai.",
+        "arti": "Tolong lihat papan tulis."
+      }
+    ]
+  },
+  {
+    "kanji": "茶",
+    "contoh": [
+      {
+        "kalimat": "熱いお茶を飲みましょう。",
+        "romaji": "Atsui ocha o nomimashou.",
+        "arti": "Mari minum teh panas."
+      },
+      {
+        "kalimat": "喫茶店でコーヒーを飲みます。",
+        "romaji": "Kissaten de koohii o nomimasu.",
+        "arti": "Minum kopi di kedai kopi."
+      },
+      {
+        "kalimat": "茶色の犬が走っています。",
+        "romaji": "Chairo no inu ga hashitte imasu.",
+        "arti": "Anjing berwarna cokelat sedang berlari."
+      }
+    ]
+  },
+  {
+    "kanji": "町",
+    "contoh": [
+      {
+        "kalimat": "ここは静かな町です。",
+        "romaji": "Koko wa shizuka na machi desu.",
+        "arti": "Ini adalah kota yang tenang."
+      },
+      {
+        "kalimat": "町の中心に銀行があります。",
+        "romaji": "Machi no chuushin ni ginkou ga arimasu.",
+        "arti": "Di pusat kota ada bank."
+      },
+      {
+        "kalimat": "町中がにぎやかです。",
+        "romaji": "Machijuu ga nigiyaka desu.",
+        "arti": "Seluruh kota ramai."
+      }
+    ]
+  },
+  {
+    "kanji": "市",
+    "contoh": [
+      {
+        "kalimat": "サラティガ市に住んでいます。",
+        "romaji": "Saratiga-shi ni sunde imasu.",
+        "arti": "Saya tinggal di Kota Salatiga."
+      },
+      {
+        "kalimat": "市場で野菜を買いました。",
+        "romaji": "Ichiba de yasai o kaimashita.",
+        "arti": "Saya membeli sayuran di pasar."
+      },
+      {
+        "kalimat": "市役所へ手続きに行きます。",
+        "romaji": "Shiyakusho e tetsuzuki ni ikimasu.",
+        "arti": "Pergi ke balai kota untuk mengurus dokumen."
+      }
+    ]
+  },
+  {
+    "kanji": "都",
+    "contoh": [
+      {
+        "kalimat": "京都へ旅行に行きたいです。",
+        "romaji": "Kyouto e ryokou ni ikitai desu.",
+        "arti": "Saya ingin berwisata ke Kyoto."
+      },
+      {
+        "kalimat": "東京都はとても大きいです。",
+        "romaji": "Toukyou-to wa totemo ookii desu.",
+        "arti": "Prefektur Tokyo sangat besar."
+      },
+      {
+        "kalimat": "都合がいい日に会いましょう。",
+        "romaji": "Tsugou ga ii hi ni aimashou.",
+        "arti": "Mari bertemu di hari yang luang."
+      }
+    ]
+  },
+  {
+    "kanji": "京",
+    "contoh": [
+      {
+        "kalimat": "東京で働いています。",
+        "romaji": "Toukyou de hataraite imasu.",
+        "arti": "Saya bekerja di Tokyo."
+      },
+      {
+        "kalimat": "京都のお寺を見に行きました。",
+        "romaji": "Kyouto no otera o mi ni ikimashita.",
+        "arti": "Saya pergi melihat kuil di Kyoto."
+      },
+      {
+        "kalimat": "上京してから三年経ちます。",
+        "romaji": "Joukyou shite kara sannen tachimasu.",
+        "arti": "Sudah tiga tahun sejak pindah ke Tokyo."
+      }
+    ]
+  },
+  {
+    "kanji": "県",
+    "contoh": [
+      {
+        "kalimat": "隣の県までドライブしました。",
+        "romaji": "Tonari no ken made doraibu shimashita.",
+        "arti": "Berkendara sampai prefektur sebelah."
+      },
+      {
+        "kalimat": "静岡県はお茶が有名です。",
+        "romaji": "Shizuoka-ken wa ocha ga yuumei desu.",
+        "arti": "Prefektur Shizuoka terkenal dengan tehnya."
+      },
+      {
+        "kalimat": "県庁の近くに公園があります。",
+        "romaji": "Kenchou no chikaku ni kouen ga arimasu.",
+        "arti": "Di dekat kantor prefektur ada taman."
+      }
+    ]
+  },
+  {
+    "kanji": "村",
+    "contoh": [
+      {
+        "kalimat": "小さな村に住んでいます。",
+        "romaji": "Chiisana mura ni sunde imasu.",
+        "arti": "Saya tinggal di desa kecil."
+      },
+      {
+        "kalimat": "村の人はみんな親切です。",
+        "romaji": "Mura no hito wa minna shinsetsu desu.",
+        "arti": "Orang-orang desa semuanya ramah."
+      },
+      {
+        "kalimat": "山の中にある村です。",
+        "romaji": "Yama no naka ni aru mura desu.",
+        "arti": "Itu adalah desa di tengah gunung."
+      }
+    ]
+  },
+  {
+    "kanji": "場",
+    "contoh": [
+      {
+        "kalimat": "工場で働いています。",
+        "romaji": "Koujou de hataraite imasu.",
+        "arti": "Saya bekerja di pabrik."
+      },
+      {
+        "kalimat": "集合場所は駅の前です。",
+        "romaji": "Shuugou basho wa eki no mae desu.",
+        "arti": "Tempat berkumpul ada di depan stasiun."
+      },
+      {
+        "kalimat": "駐車場はあそこです。",
+        "romaji": "Chuushajou wa asoko desu.",
+        "arti": "Tempat parkir ada di sana."
+      }
+    ]
+  },
+  {
+    "kanji": "所",
+    "contoh": [
+      {
+        "kalimat": "住所を書いてください。",
+        "romaji": "Juusho o kaite kudasai.",
+        "arti": "Tolong tulis alamatnya."
+      },
+      {
+        "kalimat": "ここはきれいな所ですね。",
+        "romaji": "Koko wa kirei na tokoro desu ne.",
+        "arti": "Tempat ini indah, ya."
+      },
+      {
+        "kalimat": "台所を掃除しました。",
+        "romaji": "Daidokoro o souji shimashita.",
+        "arti": "Saya sudah membersihkan dapur."
+      }
+    ]
+  },
+  {
+    "kanji": "館",
+    "contoh": [
+      {
+        "kalimat": "図書館で本を借りました。",
+        "romaji": "Toshokan de hon o karimashita.",
+        "arti": "Saya meminjam buku di perpustakaan."
+      },
+      {
+        "kalimat": "美術館へ絵を見に行きます。",
+        "romaji": "Bijutsukan e e o mi ni ikimasu.",
+        "arti": "Pergi ke museum seni untuk melihat lukisan."
+      },
+      {
+        "kalimat": "映画館で映画を見ました。",
+        "romaji": "Eigakan de eiga o mimashita.",
+        "arti": "Saya menonton film di bioskop."
+      }
+    ]
+  },
+  {
+    "kanji": "堂",
+    "contoh": [
+      {
+        "kalimat": "食堂で昼ごはんを食べます。",
+        "romaji": "Shokudou de hirugohan o tabemasu.",
+        "arti": "Saya makan siang di kantin."
+      },
+      {
+        "kalimat": "堂々と話してください。",
+        "romaji": "Doudou to hanashite kudasai.",
+        "arti": "Tolong bicara dengan percaya diri."
+      },
+      {
+        "kalimat": "講堂に集まりました。",
+        "romaji": "Koudou ni atsumarimashita.",
+        "arti": "Berkumpul di auditorium."
+      }
+    ]
+  },
+  {
+    "kanji": "室",
+    "contoh": [
+      {
+        "kalimat": "教室で授業を受けます。",
+        "romaji": "Kyoushitsu de jugyou o ukemasu.",
+        "arti": "Mengikuti pelajaran di ruang kelas."
+      },
+      {
+        "kalimat": "会議室を予約しました。",
+        "romaji": "Kaigishitsu o yoyaku shimashita.",
+        "arti": "Saya sudah memesan ruang rapat."
+      },
+      {
+        "kalimat": "研究室に先生がいらっしゃいます。",
+        "romaji": "Kenkyuushitsu ni sensei ga irasshaimasu.",
+        "arti": "Guru ada di ruang penelitian."
+      }
+    ]
+  },
+  {
+    "kanji": "屋",
+    "contoh": [
+      {
+        "kalimat": "パン屋でパンを買いました。",
+        "romaji": "Pan'ya de pan o kaimashita.",
+        "arti": "Saya membeli roti di toko roti."
+      },
+      {
+        "kalimat": "部屋を掃除しています。",
+        "romaji": "Heya o souji shite imasu.",
+        "arti": "Saya sedang membersihkan kamar."
+      },
+      {
+        "kalimat": "屋上から町が見えます。",
+        "romaji": "Okujou kara machi ga miemasu.",
+        "arti": "Kota terlihat dari atap gedung."
+      }
+    ]
+  },
+  {
+    "kanji": "院",
+    "contoh": [
+      {
+        "kalimat": "病院で薬をもらいました。",
+        "romaji": "Byouin de kusuri o moraimashita.",
+        "arti": "Saya mendapat obat di rumah sakit."
+      },
+      {
+        "kalimat": "美容院で髪を切りました。",
+        "romaji": "Biyouin de kami o kirimashita.",
+        "arti": "Saya memotong rambut di salon."
+      },
+      {
+        "kalimat": "大学院で研究しています。",
+        "romaji": "Daigakuin de kenkyuu shite imasu.",
+        "arti": "Meneliti di sekolah pascasarjana."
+      }
+    ]
+  },
+  {
+    "kanji": "銀",
+    "contoh": [
+      {
+        "kalimat": "銀行でお金をおろします。",
+        "romaji": "Ginkou de okane o oroshimasu.",
+        "arti": "Saya mengambil uang di bank."
+      },
+      {
+        "kalimat": "銀座へ買い物に行きました。",
+        "romaji": "Ginza e kaimono ni ikimashita.",
+        "arti": "Saya pergi berbelanja ke Ginza."
+      },
+      {
+        "kalimat": "銀の指輪を持っています。",
+        "romaji": "Gin no yubiwa o motte imasu.",
+        "arti": "Saya punya cincin perak."
+      }
+    ]
+  },
+  {
+    "kanji": "図",
+    "contoh": [
+      {
+        "kalimat": "地図を見て道を探します。",
+        "romaji": "Chizu o mite michi o sagashimasu.",
+        "arti": "Mencari jalan sambil melihat peta."
+      },
+      {
+        "kalimat": "図書館で勉強します。",
+        "romaji": "Toshokan de benkyou shimasu.",
+        "arti": "Saya belajar di perpustakaan."
+      },
+      {
+        "kalimat": "合図があったら始めてください。",
+        "romaji": "Aizu ga attara hajimete kudasai.",
+        "arti": "Kalau ada tanda, silakan mulai."
+      }
+    ]
+  },
+  {
+    "kanji": "物",
+    "contoh": [
+      {
+        "kalimat": "買い物に行きましょう。",
+        "romaji": "Kaimono ni ikimashou.",
+        "arti": "Mari pergi berbelanja."
+      },
+      {
+        "kalimat": "何か飲み物がほしいです。",
+        "romaji": "Nanika nomimono ga hoshii desu.",
+        "arti": "Saya ingin suatu minuman."
+      },
+      {
+        "kalimat": "動物が大好きです。",
+        "romaji": "Doubutsu ga daisuki desu.",
+        "arti": "Saya sangat suka hewan."
+      }
+    ]
+  },
+  {
+    "kanji": "料",
+    "contoh": [
+      {
+        "kalimat": "日本料理がおいしいです。",
+        "romaji": "Nihon ryouri ga oishii desu.",
+        "arti": "Masakan Jepang enak."
+      },
+      {
+        "kalimat": "入場料は無料です。",
+        "romaji": "Nyuujouryou wa muryou desu.",
+        "arti": "Biaya masuknya gratis."
+      },
+      {
+        "kalimat": "材料を買ってきました。",
+        "romaji": "Zairyou o katte kimashita.",
+        "arti": "Saya sudah membeli bahan-bahannya."
+      }
+    ]
+  },
+  {
+    "kanji": "理",
+    "contoh": [
+      {
+        "kalimat": "料理を作るのが好きです。",
+        "romaji": "Ryouri o tsukuru no ga suki desu.",
+        "arti": "Saya suka memasak."
+      },
+      {
+        "kalimat": "理由を教えてください。",
+        "romaji": "Riyuu o oshiete kudasai.",
+        "arti": "Tolong beri tahu alasannya."
+      },
+      {
+        "kalimat": "無理をしないでください。",
+        "romaji": "Muri o shinaide kudasai.",
+        "arti": "Tolong jangan memaksakan diri."
+      }
+    ]
+  },
+  {
+    "kanji": "飯",
+    "contoh": [
+      {
+        "kalimat": "朝ご飯を食べました。",
+        "romaji": "Asagohan o tabemashita.",
+        "arti": "Saya sudah makan sarapan."
+      },
+      {
+        "kalimat": "ご飯を炊いています。",
+        "romaji": "Gohan o taite imasu.",
+        "arti": "Sedang menanak nasi."
+      },
+      {
+        "kalimat": "夕飯は何ですか。",
+        "romaji": "Yuuhan wa nan desu ka.",
+        "arti": "Makan malamnya apa?"
+      }
+    ]
+  },
+  {
+    "kanji": "肉",
+    "contoh": [
+      {
+        "kalimat": "スーパーで鶏肉を買いました。",
+        "romaji": "Suupaa de toriniku o kaimashita.",
+        "arti": "Saya membeli daging ayam di supermarket."
+      },
+      {
+        "kalimat": "牛肉と豚肉、どちらが好きですか。",
+        "romaji": "Gyuuniku to butaniku, dochira ga suki desu ka.",
+        "arti": "Daging sapi atau daging babi, mana yang lebih Anda suka?"
+      },
+      {
+        "kalimat": "焼き肉を食べに行きました。",
+        "romaji": "Yakiniku o tabe ni ikimashita.",
+        "arti": "Pergi makan yakiniku."
+      }
+    ]
+  },
+  {
+    "kanji": "牛",
+    "contoh": [
+      {
+        "kalimat": "毎朝、牛乳を飲みます。",
+        "romaji": "Maiasa, gyuunyuu o nomimasu.",
+        "arti": "Setiap pagi saya minum susu sapi."
+      },
+      {
+        "kalimat": "牧場に牛がたくさんいます。",
+        "romaji": "Bokujou ni ushi ga takusan imasu.",
+        "arti": "Di peternakan ada banyak sapi."
+      },
+      {
+        "kalimat": "牛肉のカレーを作りました。",
+        "romaji": "Gyuuniku no karee o tsukurimashita.",
+        "arti": "Saya membuat kari daging sapi."
+      }
+    ]
+  },
+  {
+    "kanji": "鳥",
+    "contoh": [
+      {
+        "kalimat": "空を鳥が飛んでいます。",
+        "romaji": "Sora o tori ga tonde imasu.",
+        "arti": "Burung sedang terbang di langit."
+      },
+      {
+        "kalimat": "焼き鳥がおいしいです。",
+        "romaji": "Yakitori ga oishii desu.",
+        "arti": "Yakitori itu enak."
+      },
+      {
+        "kalimat": "白鳥を見に行きました。",
+        "romaji": "Hakuchou o mi ni ikimashita.",
+        "arti": "Pergi melihat angsa putih."
+      }
+    ]
+  },
+  {
+    "kanji": "犬",
+    "contoh": [
+      {
+        "kalimat": "家で犬を飼っています。",
+        "romaji": "Ie de inu o katte imasu.",
+        "arti": "Di rumah saya memelihara anjing."
+      },
+      {
+        "kalimat": "子犬が走っています。",
+        "romaji": "Koinu ga hashitte imasu.",
+        "arti": "Anak anjing sedang berlari."
+      },
+      {
+        "kalimat": "犬の散歩に行きました。",
+        "romaji": "Inu no sanpo ni ikimashita.",
+        "arti": "Pergi mengajak anjing jalan-jalan."
+      }
+    ]
+  },
+  {
+    "kanji": "味",
+    "contoh": [
+      {
+        "kalimat": "このラーメンはとてもいい味です。",
+        "romaji": "Kono raamen wa totemo ii aji desu.",
+        "arti": "Ramen ini rasanya sangat enak."
+      },
+      {
+        "kalimat": "意味が分かりました。",
+        "romaji": "Imi ga wakarimashita.",
+        "arti": "Saya mengerti artinya."
+      },
+      {
+        "kalimat": "趣味は音楽を聴くことです。",
+        "romaji": "Shumi wa ongaku o kiku koto desu.",
+        "arti": "Hobi saya mendengarkan musik."
+      }
+    ]
+  },
+  {
+    "kanji": "勉",
+    "contoh": [
+      {
+        "kalimat": "毎日、日本語を勉強します。",
+        "romaji": "Mainichi, Nihongo o benkyou shimasu.",
+        "arti": "Setiap hari saya belajar bahasa Jepang."
+      },
+      {
+        "kalimat": "試験のために勉強しています。",
+        "romaji": "Shiken no tame ni benkyou shite imasu.",
+        "arti": "Sedang belajar untuk ujian."
+      },
+      {
+        "kalimat": "勤勉な学生です。",
+        "romaji": "Kinben na gakusei desu.",
+        "arti": "Dia siswa yang rajin."
+      }
+    ]
+  },
+  {
+    "kanji": "強",
+    "contoh": [
+      {
+        "kalimat": "今日は風が強いです。",
+        "romaji": "Kyou wa kaze ga tsuyoi desu.",
+        "arti": "Hari ini anginnya kencang."
+      },
+      {
+        "kalimat": "図書館で勉強しました。",
+        "romaji": "Toshokan de benkyou shimashita.",
+        "arti": "Saya belajar di perpustakaan."
+      },
+      {
+        "kalimat": "体が強くなりました。",
+        "romaji": "Karada ga tsuyoku narimashita.",
+        "arti": "Tubuh menjadi lebih kuat."
+      }
+    ]
+  },
+  {
+    "kanji": "教",
+    "contoh": [
+      {
+        "kalimat": "日本語を教えてください。",
+        "romaji": "Nihongo o oshiete kudasai.",
+        "arti": "Tolong ajari saya bahasa Jepang."
+      },
+      {
+        "kalimat": "教室は二階にあります。",
+        "romaji": "Kyoushitsu wa nikai ni arimasu.",
+        "arti": "Ruang kelas ada di lantai dua."
+      },
+      {
+        "kalimat": "英語の教師をしています。",
+        "romaji": "Eigo no kyoushi o shite imasu.",
+        "arti": "Saya berprofesi sebagai guru bahasa Inggris."
+      }
+    ]
+  },
+  {
+    "kanji": "習",
+    "contoh": [
+      {
+        "kalimat": "友達に漢字を習いました。",
+        "romaji": "Tomodachi ni kanji o naraimashita.",
+        "arti": "Saya belajar kanji dari teman."
+      },
+      {
+        "kalimat": "毎日、復習しています。",
+        "romaji": "Mainichi, fukushuu shite imasu.",
+        "arti": "Setiap hari saya mengulang pelajaran."
+      },
+      {
+        "kalimat": "明日、練習があります。",
+        "romaji": "Ashita, renshuu ga arimasu.",
+        "arti": "Besok ada latihan."
+      }
+    ]
+  },
+  {
+    "kanji": "漢",
+    "contoh": [
+      {
+        "kalimat": "漢字の練習をしています。",
+        "romaji": "Kanji no renshuu o shite imasu.",
+        "arti": "Saya sedang berlatih kanji."
+      },
+      {
+        "kalimat": "この漢字は難しいです。",
+        "romaji": "Kono kanji wa muzukashii desu.",
+        "arti": "Kanji ini sulit."
+      },
+      {
+        "kalimat": "漢和辞典を使います。",
+        "romaji": "Kanwa jiten o tsukaimasu.",
+        "arti": "Menggunakan kamus kanji."
+      }
+    ]
+  },
+  {
+    "kanji": "字",
+    "contoh": [
+      {
+        "kalimat": "文字をきれいに書いてください。",
+        "romaji": "Moji o kirei ni kaite kudasai.",
+        "arti": "Tolong tulis hurufnya dengan rapi."
+      },
+      {
+        "kalimat": "ローマ字で入力しました。",
+        "romaji": "Roomaji de nyuuryoku shimashita.",
+        "arti": "Saya mengetik menggunakan romaji."
+      },
+      {
+        "kalimat": "数字をよく確認してください。",
+        "romaji": "Suuji o yoku kakunin shite kudasai.",
+        "arti": "Tolong periksa angkanya baik-baik."
+      }
+    ]
+  },
+  {
+    "kanji": "文",
+    "contoh": [
+      {
+        "kalimat": "日本の文化に興味があります。",
+        "romaji": "Nihon no bunka ni kyoumi ga arimasu.",
+        "arti": "Saya tertarik dengan budaya Jepang."
+      },
+      {
+        "kalimat": "作文を書きました。",
+        "romaji": "Sakubun o kakimashita.",
+        "arti": "Saya menulis karangan."
+      },
+      {
+        "kalimat": "注文をお願いします。",
+        "romaji": "Chuumon o onegai shimasu.",
+        "arti": "Tolong pesanannya."
+      }
+    ]
+  },
+  {
+    "kanji": "英",
+    "contoh": [
+      {
+        "kalimat": "英語を話せますか。",
+        "romaji": "Eigo o hanasemasu ka.",
+        "arti": "Apakah Anda bisa berbahasa Inggris?"
+      },
+      {
+        "kalimat": "英会話のクラスに通っています。",
+        "romaji": "Eikaiwa no kurasu ni kayotte imasu.",
+        "arti": "Saya mengikuti kelas percakapan bahasa Inggris."
+      },
+      {
+        "kalimat": "英語のニュースを読みます。",
+        "romaji": "Eigo no nyuusu o yomimasu.",
+        "arti": "Saya membaca berita berbahasa Inggris."
+      }
+    ]
+  },
+  {
+    "kanji": "考",
+    "contoh": [
+      {
+        "kalimat": "もう少し考えてみます。",
+        "romaji": "Mou sukoshi kangaete mimasu.",
+        "arti": "Saya akan coba pikirkan sedikit lagi."
+      },
+      {
+        "kalimat": "いい考えがあります。",
+        "romaji": "Ii kangae ga arimasu.",
+        "arti": "Saya punya ide bagus."
+      },
+      {
+        "kalimat": "将来のことを考えています。",
+        "romaji": "Shourai no koto o kangaete imasu.",
+        "arti": "Memikirkan tentang masa depan."
+      }
+    ]
+  },
+  {
+    "kanji": "知",
+    "contoh": [
+      {
+        "kalimat": "田中さんを知っていますか。",
+        "romaji": "Tanaka-san o shitte imasu ka.",
+        "arti": "Apakah Anda kenal saudara Tanaka?"
+      },
+      {
+        "kalimat": "分かりません、知りませんでした。",
+        "romaji": "Wakarimasen, shirimasen deshita.",
+        "arti": "Tidak tahu, saya tidak mengetahuinya."
+      },
+      {
+        "kalimat": "お知らせがあります。",
+        "romaji": "Oshirase ga arimasu.",
+        "arti": "Ada pengumuman."
+      }
+    ]
+  },
+  {
+    "kanji": "意",
+    "contoh": [
+      {
+        "kalimat": "この言葉の意味は何ですか。",
+        "romaji": "Kono kotoba no imi wa nan desu ka.",
+        "arti": "Apa arti kata ini?"
+      },
+      {
+        "kalimat": "注意してください。",
+        "romaji": "Chuui shite kudasai.",
+        "arti": "Tolong berhati-hati."
+      },
+      {
+        "kalimat": "意見を聞かせてください。",
+        "romaji": "Iken o kikasete kudasai.",
+        "arti": "Tolong sampaikan pendapat Anda."
+      }
+    ]
+  },
+  {
+    "kanji": "思",
+    "contoh": [
+      {
+        "kalimat": "私もそう思います。",
+        "romaji": "Watashi mo sou omoimasu.",
+        "arti": "Saya juga berpikir begitu."
+      },
+      {
+        "kalimat": "思い出の写真を見ました。",
+        "romaji": "Omoide no shashin o mimashita.",
+        "arti": "Melihat foto kenangan."
+      },
+      {
+        "kalimat": "いい映画だと思います。",
+        "romaji": "Ii eiga da to omoimasu.",
+        "arti": "Saya rasa itu film yang bagus."
+      }
+    ]
+  },
+  {
+    "kanji": "試",
+    "contoh": [
+      {
+        "kalimat": "来週、試験があります。",
+        "romaji": "Raishuu, shiken ga arimasu.",
+        "arti": "Minggu depan ada ujian."
+      },
+      {
+        "kalimat": "新しいアプリを試してみました。",
+        "romaji": "Atarashii apuri o tameshite mimashita.",
+        "arti": "Saya mencoba aplikasi baru."
+      },
+      {
+        "kalimat": "試合を見に行きました。",
+        "romaji": "Shiai o mi ni ikimashita.",
+        "arti": "Pergi menonton pertandingan."
+      }
+    ]
+  },
+  {
+    "kanji": "験",
+    "contoh": [
+      {
+        "kalimat": "試験に合格しました。",
+        "romaji": "Shiken ni goukaku shimashita.",
+        "arti": "Saya lulus ujian."
+      },
+      {
+        "kalimat": "いい経験になりました。",
+        "romaji": "Ii keiken ni narimashita.",
+        "arti": "Menjadi pengalaman yang baik."
+      },
+      {
+        "kalimat": "実験の結果をまとめました。",
+        "romaji": "Jikken no kekka o matomemashita.",
+        "arti": "Merangkum hasil eksperimen."
+      }
+    ]
+  },
+  {
+    "kanji": "質",
+    "contoh": [
+      {
+        "kalimat": "質問があります。",
+        "romaji": "Shitsumon ga arimasu.",
+        "arti": "Saya punya pertanyaan."
+      },
+      {
+        "kalimat": "このシャツは質がいいです。",
+        "romaji": "Kono shatsu wa shitsu ga ii desu.",
+        "arti": "Kemeja ini kualitasnya bagus."
+      },
+      {
+        "kalimat": "性質が似ています。",
+        "romaji": "Seishitsu ga nite imasu.",
+        "arti": "Sifatnya mirip."
+      }
+    ]
+  },
+  {
+    "kanji": "問",
+    "contoh": [
+      {
+        "kalimat": "問題ありません。",
+        "romaji": "Mondai arimasen.",
+        "arti": "Tidak masalah."
+      },
+      {
+        "kalimat": "先生に質問しました。",
+        "romaji": "Sensei ni shitsumon shimashita.",
+        "arti": "Saya bertanya kepada guru."
+      },
+      {
+        "kalimat": "この問題が解けませんでした。",
+        "romaji": "Kono mondai ga tokemasen deshita.",
+        "arti": "Tidak bisa memecahkan soal ini."
+      }
+    ]
+  },
+  {
+    "kanji": "題",
+    "contoh": [
+      {
+        "kalimat": "宿題をもう終わりましたか。",
+        "romaji": "Shukudai o mou owarimashita ka.",
+        "arti": "Apakah sudah selesai mengerjakan PR?"
+      },
+      {
+        "kalimat": "この問題の答えは何ですか。",
+        "romaji": "Kono mondai no kotae wa nan desu ka.",
+        "arti": "Apa jawaban soal ini?"
+      },
+      {
+        "kalimat": "話題を変えましょう。",
+        "romaji": "Wadai o kaemashou.",
+        "arti": "Mari ganti topik pembicaraan."
+      }
+    ]
+  },
+  {
+    "kanji": "答",
+    "contoh": [
+      {
+        "kalimat": "質問に答えてください。",
+        "romaji": "Shitsumon ni kotaete kudasai.",
+        "arti": "Tolong jawab pertanyaannya."
+      },
+      {
+        "kalimat": "正しい答えを選びます。",
+        "romaji": "Tadashii kotae o erabimasu.",
+        "arti": "Memilih jawaban yang benar."
+      },
+      {
+        "kalimat": "回答を送りました。",
+        "romaji": "Kaitou o okurimashita.",
+        "arti": "Saya sudah mengirim jawaban."
+      }
+    ]
+  },
+  {
+    "kanji": "音",
+    "contoh": [
+      {
+        "kalimat": "音楽を聴きながら仕事をします。",
+        "romaji": "Ongaku o kikinagara shigoto o shimasu.",
+        "arti": "Bekerja sambil mendengarkan musik."
+      },
+      {
+        "kalimat": "外から大きい音が聞こえます。",
+        "romaji": "Soto kara ookii oto ga kikoemasu.",
+        "arti": "Terdengar suara keras dari luar."
+      },
+      {
+        "kalimat": "発音がとてもきれいです。",
+        "romaji": "Hatsuon ga totemo kirei desu.",
+        "arti": "Pelafalannya sangat bagus."
+      }
+    ]
+  },
+  {
+    "kanji": "楽",
+    "contoh": [
+      {
+        "kalimat": "とても楽しい一日でした。",
+        "romaji": "Totemo tanoshii ichinichi deshita.",
+        "arti": "Hari yang sangat menyenangkan."
+      },
+      {
+        "kalimat": "音楽が大好きです。",
+        "romaji": "Ongaku ga daisuki desu.",
+        "arti": "Saya sangat suka musik."
+      },
+      {
+        "kalimat": "薬を飲んで楽になりました。",
+        "romaji": "Kusuri o nonde raku ni narimashita.",
+        "arti": "Minum obat lalu merasa lebih baik/nyaman."
+      }
+    ]
+  },
+  {
+    "kanji": "歌",
+    "contoh": [
+      {
+        "kalimat": "日本の歌を歌いました。",
+        "romaji": "Nihon no uta o utaimashita.",
+        "arti": "Saya menyanyikan lagu Jepang."
+      },
+      {
+        "kalimat": "彼は有名な歌手です。",
+        "romaji": "Kare wa yuumei na kashu desu.",
+        "arti": "Dia adalah penyanyi terkenal."
+      },
+      {
+        "kalimat": "この歌が好きです。",
+        "romaji": "Kono uta ga suki desu.",
+        "arti": "Saya suka lagu ini."
+      }
+    ]
+  },
+  {
+    "kanji": "映",
+    "contoh": [
+      {
+        "kalimat": "週末に映画を見に行きます。",
+        "romaji": "Shuumatsu ni eiga o mi ni ikimasu.",
+        "arti": "Akhir pekan saya pergi menonton film."
+      },
+      {
+        "kalimat": "画面に映像が映っています。",
+        "romaji": "Gamen ni eizou ga utsutte imasu.",
+        "arti": "Video tampil di layar."
+      },
+      {
+        "kalimat": "この映画はとても感動的です。",
+        "romaji": "Kono eiga wa totemo kandouteki desu.",
+        "arti": "Film ini sangat menyentuh hati."
+      }
+    ]
+  },
+  {
+    "kanji": "画",
+    "contoh": [
+      {
+        "kalimat": "旅行の計画を立てています。",
+        "romaji": "Ryokou no keikaku o tatete imasu.",
+        "arti": "Sedang menyusun rencana perjalanan."
+      },
+      {
+        "kalimat": "アニメの漫画を読みます。",
+        "romaji": "Anime no manga o yomimasu.",
+        "arti": "Membaca komik manga."
+      },
+      {
+        "kalimat": "画面を少し明るくしてください。",
+        "romaji": "Gamen o sukoshi akaruku shite kudasai.",
+        "arti": "Tolong terangkan layarnya sedikit."
+      }
+    ]
+  },
+  {
+    "kanji": "写",
+    "contoh": [
+      {
+        "kalimat": "写真を撮ってもいいですか。",
+        "romaji": "Shashin o totte mo ii desu ka.",
+        "arti": "Boleh saya mengambil foto?"
+      },
+      {
+        "kalimat": "黒板の字をノートに写しました。",
+        "romaji": "Kokuban no ji o nooto ni utsushimashita.",
+        "arti": "Menyalin tulisan di papan tulis ke buku catatan."
+      },
+      {
+        "kalimat": "コピーを三枚写してください。",
+        "romaji": "Kopii o sanmai utsushite kudasai.",
+        "arti": "Tolong fotokopi tiga lembar."
+      }
+    ]
+  },
+  {
+    "kanji": "真",
+    "contoh": [
+      {
+        "kalimat": "真っ直ぐ歩いてください。",
+        "romaji": "Massugu aruite kudasai.",
+        "arti": "Tolong berjalan lurus."
+      },
+      {
+        "kalimat": "写真はここにあります。",
+        "romaji": "Shashin wa koko ni arimasu.",
+        "arti": "Fotonya ada di sini."
+      },
+      {
+        "kalimat": "真面目な人ですね。",
+        "romaji": "Majime na hito desu ne.",
+        "arti": "Orang yang serius/tekun, ya."
+      }
+    ]
+  },
+  {
+    "kanji": "紙",
+    "contoh": [
+      {
+        "kalimat": "手紙を書きました。",
+        "romaji": "Tegami o kakimashita.",
+        "arti": "Saya menulis surat."
+      },
+      {
+        "kalimat": "白い紙を一枚ください。",
+        "romaji": "Shiroi kami o ichimai kudasai.",
+        "arti": "Tolong beri saya satu lembar kertas putih."
+      },
+      {
+        "kalimat": "表紙のデザインがかっこいいです。",
+        "romaji": "Hyoushi no dezain ga kakkoii desu.",
+        "arti": "Desain sampulnya keren."
+      }
+    ]
+  },
+  {
+    "kanji": "動",
+    "contoh": [
+      {
+        "kalimat": "公園で運動しています。",
+        "romaji": "Kouen de undou shite imasu.",
+        "arti": "Sedang berolahraga di taman."
+      },
+      {
+        "kalimat": "電車が動き始めました。",
+        "romaji": "Densha ga ugokihajimemashita.",
+        "arti": "Kereta mulai bergerak."
+      },
+      {
+        "kalimat": "動画を見ました。",
+        "romaji": "Douga o mimashita.",
+        "arti": "Saya menonton video."
+      }
+    ]
+  },
+  {
+    "kanji": "働",
+    "contoh": [
+      {
+        "kalimat": "毎日、八時間働いています。",
+        "romaji": "Mainichi, hachijikan hataraite imasu.",
+        "arti": "Setiap hari saya bekerja delapan jam."
+      },
+      {
+        "kalimat": "リモートで働いています。",
+        "romaji": "Rimooto de hataraite imasu.",
+        "arti": "Saya bekerja secara jarak jauh (remote)."
+      },
+      {
+        "kalimat": "労働時間を守ります。",
+        "romaji": "Roudou jikan o mamorimasu.",
+        "arti": "Mematuhi jam kerja."
+      }
+    ]
+  },
+  {
+    "kanji": "起",
+    "contoh": [
+      {
+        "kalimat": "毎朝六時に起きます。",
+        "romaji": "Maiasa rokuji ni okimasu.",
+        "arti": "Setiap pagi saya bangun jam enam."
+      },
+      {
+        "kalimat": "朝早く起きるのが好きです。",
+        "romaji": "Asa hayaku okiru no ga suki desu.",
+        "arti": "Saya suka bangun pagi-pagi."
+      },
+      {
+        "kalimat": "事件が起きました。",
+        "romaji": "Jiken ga okimashita.",
+        "arti": "Terjadi sebuah insiden."
+      }
+    ]
+  },
+  {
+    "kanji": "寝",
+    "contoh": [
+      {
+        "kalimat": "十一時に寝ます。",
+        "romaji": "Juuichiji ni nemasu.",
+        "arti": "Saya tidur jam sebelas."
+      },
+      {
+        "kalimat": "寝坊してしまいました。",
+        "romaji": "Nebou shite shimaimashita.",
+        "arti": "Saya ketiduran / bangun kesiangan."
+      },
+      {
+        "kalimat": "よく寝られましたか。",
+        "romaji": "Yoku neraremashita ka.",
+        "arti": "Apakah bisa tidur nyenyak?"
+      }
+    ]
+  },
+  {
+    "kanji": "歩",
+    "contoh": [
+      {
+        "kalimat": "駅まで歩いて行きます。",
+        "romaji": "Eki made aruite ikimasu.",
+        "arti": "Pergi ke stasiun dengan berjalan kaki."
+      },
+      {
+        "kalimat": "朝、公園を散歩します。",
+        "romaji": "Asa, kouen o sanpo shimasu.",
+        "arti": "Pagi hari berjalan-jalan di taman."
+      },
+      {
+        "kalimat": "日本語が少し進歩しました。",
+        "romaji": "Nihongo ga sukoshi shinpo shimashita.",
+        "arti": "Bahasa Jepang sedikit mengalami kemajuan."
+      }
+    ]
+  },
+  {
+    "kanji": "走",
+    "contoh": [
+      {
+        "kalimat": "毎朝、三キロ走ります。",
+        "romaji": "Maiasa, sankiro hashirimasu.",
+        "arti": "Setiap pagi saya berlari tiga kilometer."
+      },
+      {
+        "kalimat": "電車に遅れるので走りました。",
+        "romaji": "Densha ni okureru node hashirimashita.",
+        "arti": "Saya berlari karena terlambat naik kereta."
+      },
+      {
+        "kalimat": "車が速く走っています。",
+        "romaji": "Kuruma ga hayaku hashitte imasu.",
+        "arti": "Mobil melaju dengan cepat."
+      }
+    ]
+  },
+  {
+    "kanji": "止",
+    "contoh": [
+      {
+        "kalimat": "ここで止まってください。",
+        "romaji": "Koko de tomatte kudasai.",
+        "arti": "Tolong berhenti di sini."
+      },
+      {
+        "kalimat": "雨が止みました。",
+        "romaji": "Ame ga yamimashita.",
+        "arti": "Hujannya sudah berhenti."
+      },
+      {
+        "kalimat": "駐車は禁止です。",
+        "romaji": "Chuusha wa kinshi desu.",
+        "arti": "Dilarang parkir."
+      }
+    ]
+  },
+  {
+    "kanji": "帰",
+    "contoh": [
+      {
+        "kalimat": "六時に家へ帰ります。",
+        "romaji": "Rokuji ni ie e kaerimasu.",
+        "arti": "Pulang ke rumah jam enam."
+      },
+      {
+        "kalimat": "来月、国へ帰ります。",
+        "romaji": "Raigetsu, kuni e kaerimasu.",
+        "arti": "Bulan depan pulang ke negara asal."
+      },
+      {
+        "kalimat": "帰りにスーパーに寄ります。",
+        "romaji": "Kaeri ni suupaa ni yorimasu.",
+        "arti": "Mampir ke supermarket dalam perjalanan pulang."
+      }
+    ]
+  },
+  {
+    "kanji": "待",
+    "contoh": [
+      {
+        "kalimat": "少し待ってください。",
+        "romaji": "Sukoshi matte kudasai.",
+        "arti": "Tolong tunggu sebentar."
+      },
+      {
+        "kalimat": "駅の前で待っています。",
+        "romaji": "Eki no mae de matte imasu.",
+        "arti": "Saya sedang menunggu di depan stasiun."
+      },
+      {
+        "kalimat": "招待状が届きました。",
+        "romaji": "Shoutaijou ga todokimashita.",
+        "arti": "Surat undangan telah tiba."
+      }
+    ]
+  },
+  {
+    "kanji": "持",
+    "contoh": [
+      {
+        "kalimat": "傘を持っていますか。",
+        "romaji": "Kasa o motte imasu ka.",
+        "arti": "Apakah Anda membawa payung?"
+      },
+      {
+        "kalimat": "気持ちがとてもいいです。",
+        "romaji": "Kimochi ga totemo ii desu.",
+        "arti": "Perasaannya sangat nyaman."
+      },
+      {
+        "kalimat": "荷物を持ってくれました。",
+        "romaji": "Nimotsu o motte kuremashita.",
+        "arti": "Membantu membawakan barang bawaan."
+      }
+    ]
+  },
+  {
+    "kanji": "作",
+    "contoh": [
+      {
+        "kalimat": "晩ご飯を作りました。",
+        "romaji": "Bangohan o tsukurimashita.",
+        "arti": "Saya sudah membuat makan malam."
+      },
+      {
+        "kalimat": "作文を書きました。",
+        "romaji": "Sakubun o kakimashita.",
+        "arti": "Saya menulis karangan."
+      },
+      {
+        "kalimat": "新しいアプリを作っています。",
+        "romaji": "Atarashii apuri o tsukutte imasu.",
+        "arti": "Sedang membuat aplikasi baru."
+      }
+    ]
+  },
+  {
+    "kanji": "使",
+    "contoh": [
+      {
+        "kalimat": "パソコンを使って仕事をします。",
+        "romaji": "Pasokon o tsukatte shigoto o shimasu.",
+        "arti": "Bekerja menggunakan komputer."
+      },
+      {
+        "kalimat": "使い方を確認します。",
+        "romaji": "Tsukaikata o kakunin shimasu.",
+        "arti": "Memeriksa cara penggunaan."
+      },
+      {
+        "kalimat": "このアプリは使いやすいです。",
+        "romaji": "Kono apuri wa tsukaiyasui desu.",
+        "arti": "Aplikasi ini mudah digunakan."
+      }
+    ]
+  },
+  {
+    "kanji": "始",
+    "contoh": [
+      {
+        "kalimat": "授業は九時に始まります。",
+        "romaji": "Jugyou wa kuji ni hajimarimasu.",
+        "arti": "Kelas dimulai jam sembilan."
+      },
+      {
+        "kalimat": "新しい仕事を始めました。",
+        "romaji": "Atarashii shigoto o hajimemashita.",
+        "arti": "Saya memulai pekerjaan baru."
+      },
+      {
+        "kalimat": "始めましょう。",
+        "romaji": "Hajimemashou.",
+        "arti": "Mari kita mulai."
+      }
+    ]
+  },
+  {
+    "kanji": "終",
+    "contoh": [
+      {
+        "kalimat": "仕事がやっと終わりました。",
+        "romaji": "Shigoto ga yatto owarimashita.",
+        "arti": "Pekerjaan akhirnya selesai."
+      },
+      {
+        "kalimat": "終電に間に合いました。",
+        "romaji": "Shuuden ni maniaimashita.",
+        "arti": "Sempat mengejar kereta terakhir."
+      },
+      {
+        "kalimat": "会議が五時に終了しました。",
+        "romaji": "Kaigi ga goji ni shuuryou shimashita.",
+        "arti": "Rapat selesai pada pukul lima."
+      }
+    ]
+  },
+  {
+    "kanji": "住",
+    "contoh": [
+      {
+        "kalimat": "今、サラティガに住んでいます。",
+        "romaji": "Ima, Saratiga ni sunde imasu.",
+        "arti": "Sekarang saya tinggal di Salatiga."
+      },
+      {
+        "kalimat": "住所を教えてください。",
+        "romaji": "Juusho o oshiete kudasai.",
+        "arti": "Tolong beri tahu alamatnya."
+      },
+      {
+        "kalimat": "ここは住みやすい町です。",
+        "romaji": "Koko wa sumiyasui machi desu.",
+        "arti": "Kota ini nyaman untuk ditinggali."
+      }
+    ]
+  },
+  {
+    "kanji": "送",
+    "contoh": [
+      {
+        "kalimat": "メールを送りました。",
+        "romaji": "Meeru o okurimashita.",
+        "arti": "Saya sudah mengirim email."
+      },
+      {
+        "kalimat": "荷物を送りたいです。",
+        "romaji": "Nimotsu o okuritai desu.",
+        "arti": "Saya ingin mengirim paket."
+      },
+      {
+        "kalimat": "送料は五百円です。",
+        "romaji": "Souryou wa gohyakuen desu.",
+        "arti": "Ongkos kirimnya lima ratus yen."
+      }
+    ]
+  },
+  {
+    "kanji": "売",
+    "contoh": [
+      {
+        "kalimat": "この店はパンを売っています。",
+        "romaji": "Kono mise wa pan o utte imasu.",
+        "arti": "Toko ini menjual roti."
+      },
+      {
+        "kalimat": "切符売り場はどこですか。",
+        "romaji": "Kippu uriba wa doko desu ka.",
+        "arti": "Di mana tempat penjualan tiket?"
+      },
+      {
+        "kalimat": "売り切れになりました。",
+        "romaji": "Urikire ni narimashita.",
+        "arti": "Sudah habis terjual."
+      }
+    ]
+  },
+  {
+    "kanji": "切",
+    "contoh": [
+      {
+        "kalimat": "野菜を細かく切りました。",
+        "romaji": "Yasai o komakaku kirimashita.",
+        "arti": "Memotong sayuran kecil-kecil."
+      },
+      {
+        "kalimat": "切手を買ってきました。",
+        "romaji": "Kitte o katte kimashita.",
+        "arti": "Saya sudah membeli perangko."
+      },
+      {
+        "kalimat": "大切な友達です。",
+        "romaji": "Taisetsu na tomodachi desu.",
+        "arti": "Teman yang berharga/penting."
+      }
+    ]
+  },
+  {
+    "kanji": "借",
+    "contoh": [
+      {
+        "kalimat": "友達に本を借りました。",
+        "romaji": "Tomodachi ni hon o karimashita.",
+        "arti": "Saya meminjam buku dari teman."
+      },
+      {
+        "kalimat": "図書館でDVDを借ります。",
+        "romaji": "Toshokan de DVD o karimasu.",
+        "arti": "Meminjam DVD di perpustakaan."
+      },
+      {
+        "kalimat": "銀行からお金を借りました。",
+        "romaji": "Ginkou kara okane o karimashita.",
+        "arti": "Saya meminjam uang dari bank."
+      }
+    ]
+  },
+  {
+    "kanji": "貸",
+    "contoh": [
+      {
+        "kalimat": "ペンを貸してください。",
+        "romaji": "Pen o kashite kudasai.",
+        "arti": "Tolong pinjamkan pulpen."
+      },
+      {
+        "kalimat": "傘を貸してあげました。",
+        "romaji": "Kasa o kashite agemashita.",
+        "arti": "Saya meminjamkan payung kepadanya."
+      },
+      {
+        "kalimat": "貸し出し期間は二週間です。",
+        "romaji": "Kashidashi kikan wa nishuukan desu.",
+        "arti": "Masa peminjaman adalah dua minggu."
+      }
+    ]
+  },
+  {
+    "kanji": "洗",
+    "contoh": [
+      {
+        "kalimat": "石鹸で手を洗いました。",
+        "romaji": "Sekken de te o araimashita.",
+        "arti": "Saya mencuci tangan dengan sabun."
+      },
+      {
+        "kalimat": "洗濯物を干しました。",
+        "romaji": "Sentakumono o hoshimashita.",
+        "arti": "Saya sudah menjemur cucian."
+      },
+      {
+        "kalimat": "トイレ（お手洗い）はどこですか。",
+        "romaji": "Otearai wa doko desu ka.",
+        "arti": "Di mana toiletnya?"
+      }
+    ]
+  },
+  {
+    "kanji": "着",
+    "contoh": [
+      {
+        "kalimat": "新しいコートを着ています。",
+        "romaji": "Atarashii kooto o kite imasu.",
+        "arti": "Memakai mantel baru."
+      },
+      {
+        "kalimat": "駅に着いたら電話します。",
+        "romaji": "Eki ni tsuitara denwa shimasu.",
+        "arti": "Saya akan menelepon begitu tiba di stasiun."
+      },
+      {
+        "kalimat": "着物を見に行きました。",
+        "romaji": "Kimono o mi ni ikimashita.",
+        "arti": "Pergi melihat kimono."
+      }
+    ]
+  },
+  {
+    "kanji": "開",
+    "contoh": [
+      {
+        "kalimat": "窓を開けてください。",
+        "romaji": "Mado o akete kudasai.",
+        "arti": "Tolong buka jendelanya."
+      },
+      {
+        "kalimat": "店は九時に開きます。",
+        "romaji": "Mise wa kuji ni akimasu.",
+        "arti": "Toko buka jam sembilan."
+      },
+      {
+        "kalimat": "会議を開きます。",
+        "romaji": "Kaigi o hirakimasu.",
+        "arti": "Mengadakan rapat."
+      }
+    ]
+  },
+  {
+    "kanji": "閉",
+    "contoh": [
+      {
+        "kalimat": "ドアを閉めてください。",
+        "romaji": "Doa o shimete kudasai.",
+        "arti": "Tolong tutup pintunya."
+      },
+      {
+        "kalimat": "銀行は三時に閉まります。",
+        "romaji": "Ginkou wa sanji ni shimarimasu.",
+        "arti": "Bank tutup jam tiga."
+      },
+      {
+        "kalimat": "目を閉じて深呼吸します。",
+        "romaji": "Me o tojite shinkokyuu shimasu.",
+        "arti": "Menutup mata lalu menarik napas dalam."
+      }
+    ]
+  },
+  {
+    "kanji": "乗",
+    "contoh": [
+      {
+        "kalimat": "電車に乗って会社へ行きます。",
+        "romaji": "Densha ni notte kaisha e ikimasu.",
+        "arti": "Pergi ke kantor naik kereta."
+      },
+      {
+        "kalimat": "バスに乗る時間がありません。",
+        "romaji": "Basu ni noru jikan ga arimasen.",
+        "arti": "Tidak ada waktu untuk naik bus."
+      },
+      {
+        "kalimat": "乗り換えが一回あります。",
+        "romaji": "Norikae ga ikkai arimasu.",
+        "arti": "Ada satu kali transit."
+      }
+    ]
+  },
+  {
+    "kanji": "運",
+    "contoh": [
+      {
+        "kalimat": "毎日、運動しています。",
+        "romaji": "Mainichi, undou shite imasu.",
+        "arti": "Setiap hari saya berolahraga."
+      },
+      {
+        "kalimat": "車の運転ができます。",
+        "romaji": "Kuruma no unten ga dekimasu.",
+        "arti": "Saya bisa menyetir mobil."
+      },
+      {
+        "kalimat": "荷物を部屋に運びました。",
+        "romaji": "Nimotsu o heya ni hakobimashita.",
+        "arti": "Mengangkut barang ke kamar."
+      }
+    ]
+  },
+  {
+    "kanji": "転",
+    "contoh": [
+      {
+        "kalimat": "自転車で通学しています。",
+        "romaji": "Jitensha de tsuugaku shite imasu.",
+        "arti": "Pulang pergi sekolah naik sepeda."
+      },
+      {
+        "kalimat": "運転に気をつけてください。",
+        "romaji": "Unten ni ki o tsukete kudasai.",
+        "arti": "Tolong hati-hati saat menyetir."
+      },
+      {
+        "kalimat": "道で転んでしまいました。",
+        "romaji": "Michi de koronde shimaimashita.",
+        "arti": "Saya terjatuh di jalan."
+      }
+    ]
+  },
+  {
+    "kanji": "引",
+    "contoh": [
+      {
+        "kalimat": "ドアを引いてください。",
+        "romaji": "Doa o hiite kudasai.",
+        "arti": "Tolong tarik pintunya."
+      },
+      {
+        "kalimat": "辞書を引いて調べます。",
+        "romaji": "Jisho o hiite shirabemasu.",
+        "arti": "Mencari di kamus."
+      },
+      {
+        "kalimat": "風邪を引きました。",
+        "romaji": "Kaze o hikimashita.",
+        "arti": "Saya terkena flu."
+      }
+    ]
+  },
+  {
+    "kanji": "死",
+    "contoh": [
+      {
+        "kalimat": "その花は寒さで死んでしまいました。",
+        "romaji": "Sono hana wa samusa de shinde shimaimashita.",
+        "arti": "Bunga itu mati karena kedinginan."
+      },
+      {
+        "kalimat": "必死に走りました。",
+        "romaji": "Hisshi ni hashirimashita.",
+        "arti": "Berlari mati-matian."
+      },
+      {
+        "kalimat": "事故で死ぬ人が多いです。",
+        "romaji": "Jiko de shinu hito ga ooi desu.",
+        "arti": "Banyak orang meninggal karena kecelakaan."
+      }
+    ]
+  },
+  {
+    "kanji": "早",
+    "contoh": [
+      {
+        "kalimat": "朝早く起きました。",
+        "romaji": "Asa hayaku okimashita.",
+        "arti": "Bangun pagi-pagi sekali."
+      },
+      {
+        "kalimat": "早起きは三文の徳です。",
+        "romaji": "Hayaoki wa sanmon no toku desu.",
+        "arti": "Bangun pagi membawa keuntungan."
+      },
+      {
+        "kalimat": "電車が少し早く着きました。",
+        "romaji": "Densha ga sukoshi hayaku tsukimashita.",
+        "arti": "Kereta tiba sedikit lebih awal."
+      }
+    ]
+  },
+  {
+    "kanji": "広",
+    "contoh": [
+      {
+        "kalimat": "この部屋はとても広いです。",
+        "romaji": "Kono heya wa totemo hiroi desu.",
+        "arti": "Kamar ini sangat luas."
+      },
+      {
+        "kalimat": "広場に人が集まっています。",
+        "romaji": "Hiroba ni hito ga atsumatte imasu.",
+        "arti": "Orang-orang berkumpul di alun-alun."
+      },
+      {
+        "kalimat": "広い道に出ました。",
+        "romaji": "Hiroi michi ni demashita.",
+        "arti": "Keluar ke jalan yang lebar."
+      }
+    ]
+  },
+  {
+    "kanji": "低",
+    "contoh": [
+      {
+        "kalimat": "この山は低くて登りやすいです。",
+        "romaji": "Kono yama wa hikukute noboriyasui desu.",
+        "arti": "Gunung ini rendah dan mudah didaki."
+      },
+      {
+        "kalimat": "低い声で話しています。",
+        "romaji": "Hikui koe de hanashite imasu.",
+        "arti": "Berbicara dengan suara rendah."
+      },
+      {
+        "kalimat": "今日は気温が低いです。",
+        "romaji": "Kyou wa kion ga hikui desu.",
+        "arti": "Hari ini suhu udaranya rendah."
+      }
+    ]
+  },
+  {
+    "kanji": "重",
+    "contoh": [
+      {
+        "kalimat": "この荷物はとても重いです。",
+        "romaji": "Kono nimotsu wa totemo omoi desu.",
+        "arti": "Barang bawaan ini sangat berat."
+      },
+      {
+        "kalimat": "重要な会議があります。",
+        "romaji": "Juuyou na kaigi ga arimasu.",
+        "arti": "Ada rapat penting."
+      },
+      {
+        "kalimat": "体重を計りました。",
+        "romaji": "Taijuu o hakarimashita.",
+        "arti": "Menimbang berat badan."
+      }
+    ]
+  },
+  {
+    "kanji": "軽",
+    "contoh": [
+      {
+        "kalimat": "このパソコンは軽くて便利です。",
+        "romaji": "Kono pasokon wa karukute benri desu.",
+        "arti": "Laptop ini ringan dan praktis."
+      },
+      {
+        "kalimat": "軽く運動しました。",
+        "romaji": "Karuku undou shimashita.",
+        "arti": "Berolahraga ringan."
+      },
+      {
+        "kalimat": "気軽に話してください。",
+        "romaji": "Kigaru ni hanashite kudasai.",
+        "arti": "Tolong bicara dengan santai."
+      }
+    ]
+  },
+  {
+    "kanji": "明",
+    "contoh": [
+      {
+        "kalimat": "部屋が明るくなりました。",
+        "romaji": "Heya ga akaruku narimashita.",
+        "arti": "Ruangan menjadi terang."
+      },
+      {
+        "kalimat": "明日、会いましょう。",
+        "romaji": "Ashita, aimashou.",
+        "arti": "Mari bertemu besok."
+      },
+      {
+        "kalimat": "分かりやすく説明します。",
+        "romaji": "Wakariyasuku setsumei shimasu.",
+        "arti": "Menjelaskan dengan mudah dimengerti."
+      }
+    ]
+  },
+  {
+    "kanji": "暗",
+    "contoh": [
+      {
+        "kalimat": "外がもう暗いです。",
+        "romaji": "Soto ga mou kurai desu.",
+        "arti": "Di luar sudah gelap."
+      },
+      {
+        "kalimat": "暗い部屋で本を読まないでください。",
+        "romaji": "Kurai heya de hon o yomanaide kudasai.",
+        "arti": "Jangan membaca buku di ruangan gelap."
+      },
+      {
+        "kalimat": "暗記するのが得意です。",
+        "romaji": "Anki suru no ga tokui desu.",
+        "arti": "Mahir dalam menghafal."
+      }
+    ]
+  },
+  {
+    "kanji": "近",
+    "contoh": [
+      {
+        "kalimat": "駅の近くにコンビニがあります。",
+        "romaji": "Eki no chikaku ni konbini ga arimasu.",
+        "arti": "Di dekat stasiun ada minimarket."
+      },
+      {
+        "kalimat": "最近は忙しいです。",
+        "romaji": "Saikin wa isogashii desu.",
+        "arti": "Akhir-akhir ini sibuk."
+      },
+      {
+        "kalimat": "近所の人と挨拶しました。",
+        "romaji": "Kinjo no hito to aisatsu shimashita.",
+        "arti": "Menyapa tetangga."
+      }
+    ]
+  },
+  {
+    "kanji": "遠",
+    "contoh": [
+      {
+        "kalimat": "会社は家から遠いです。",
+        "romaji": "Kaisha wa ie kara tooi desu.",
+        "arti": "Kantor jauh dari rumah."
+      },
+      {
+        "kalimat": "遠足に行きました。",
+        "romaji": "Ensoku ni ikimashita.",
+        "arti": "Pergi piknik/karyawisata."
+      },
+      {
+        "kalimat": "遠くに山が見えます。",
+        "romaji": "Tooku ni yama ga miemasu.",
+        "arti": "Gunung terlihat di kejauhan."
+      }
+    ]
+  },
+  {
+    "kanji": "正",
+    "contoh": [
+      {
+        "kalimat": "お正月に家族と会いました。",
+        "romaji": "Oshougatsu ni kazoku to aimashita.",
+        "arti": "Bertemu keluarga saat Tahun Baru."
+      },
+      {
+        "kalimat": "正しい答えはこれです。",
+        "romaji": "Tadashii kotae wa kore desu.",
+        "arti": "Jawaban yang benar adalah ini."
+      },
+      {
+        "kalimat": "正直に言ってください。",
+        "romaji": "Shoujiki ni itte kudasai.",
+        "arti": "Tolong katakan dengan jujur."
+      }
+    ]
+  },
+  {
+    "kanji": "悪",
+    "contoh": [
+      {
+        "kalimat": "今日は天気が悪いです。",
+        "romaji": "Kyou wa tenki ga warui desu.",
+        "arti": "Hari ini cuacanya buruk."
+      },
+      {
+        "kalimat": "気分が悪いです。",
+        "romaji": "Kibun ga warui desu.",
+        "arti": "Saya merasa tidak enak badan."
+      },
+      {
+        "kalimat": "悪口を言わないでください。",
+        "romaji": "Waruguchi o iwanaide kudasai.",
+        "arti": "Jangan berkata buruk tentang orang lain."
+      }
+    ]
+  },
+  {
+    "kanji": "太",
+    "contoh": [
+      {
+        "kalimat": "最近少し太りました。",
+        "romaji": "Saikin sukoshi futorimashita.",
+        "arti": "Akhir-akhir ini sedikit bertambah berat badan."
+      },
+      {
+        "kalimat": "太陽がとても眩しいです。",
+        "romaji": "Taiyou ga totemo mabushii desu.",
+        "arti": "Matahari sangat menyilaukan."
+      },
+      {
+        "kalimat": "太いペンで書きました。",
+        "romaji": "Futoi pen de kakimashita.",
+        "arti": "Menulis dengan pulpen tebal."
+      }
+    ]
+  },
+  {
+    "kanji": "短",
+    "contoh": [
+      {
+        "kalimat": "冬は日が短いです。",
+        "romaji": "Fuyu wa hi ga mijikai desu.",
+        "arti": "Di musim dingin siang hari pendek."
+      },
+      {
+        "kalimat": "短い休みでした。",
+        "romaji": "Mijikai yasumi deshita.",
+        "arti": "Liburan yang singkat."
+      },
+      {
+        "kalimat": "髪を短く切りました。",
+        "romaji": "Kami o mijikaku kirimashita.",
+        "arti": "Memotong rambut menjadi pendek."
+      }
+    ]
+  },
+  {
+    "kanji": "同",
+    "contoh": [
+      {
+        "kalimat": "私たちは同じ学校です。",
+        "romaji": "Watashitachi wa onaji gakkou desu.",
+        "arti": "Kami dari sekolah yang sama."
+      },
+      {
+        "kalimat": "同じ意見です。",
+        "romaji": "Onaji iken desu.",
+        "arti": "Pendapatnya sama."
+      },
+      {
+        "kalimat": "同時にスタートしました。",
+        "romaji": "Douji ni sutaato shimashita.",
+        "arti": "Mulai secara bersamaan."
+      }
+    ]
+  },
+  {
+    "kanji": "元",
+    "contoh": [
+      {
+        "kalimat": "お元気ですか。",
+        "romaji": "Ogenki desu ka.",
+        "arti": "Apa kabar?"
+      },
+      {
+        "kalimat": "元気になってよかったです。",
+        "romaji": "Genki ni natte yokatta desu.",
+        "arti": "Syukurlah sudah sehat kembali."
+      },
+      {
+        "kalimat": "足元にご注意ください。",
+        "romaji": "Ashimoto ni gochuui kudasai.",
+        "arti": "Tolong hati-hati dengan langkah Anda."
+      }
+    ]
+  },
+  {
+    "kanji": "特",
+    "contoh": [
+      {
+        "kalimat": "今日は特別な日です。",
+        "romaji": "Kyou wa tokubetsu na hi desu.",
+        "arti": "Hari ini adalah hari yang spesial."
+      },
+      {
+        "kalimat": "特に問題はありません。",
+        "romaji": "Toku ni mondai wa arimasen.",
+        "arti": "Tidak ada masalah khusus."
+      },
+      {
+        "kalimat": "特急電車に乗りました。",
+        "romaji": "Tokkyuu densha ni norimashita.",
+        "arti": "Naik kereta ekspres terbatas."
+      }
+    ]
+  },
+  {
+    "kanji": "別",
+    "contoh": [
+      {
+        "kalimat": "別の方法を探しましょう。",
+        "romaji": "Betsu no houhou o sagashimashou.",
+        "arti": "Mari cari cara lain."
+      },
+      {
+        "kalimat": "特別なお菓子を買いました。",
+        "romaji": "Tokubetsu na okashi o kaimashita.",
+        "arti": "Membeli camilan spesial."
+      },
+      {
+        "kalimat": "駅で友達と別れました。",
+        "romaji": "Eki de tomodachi to wakaremashita.",
+        "arti": "Berpisah dengan teman di stasiun."
+      }
+    ]
+  },
+  {
+    "kanji": "有",
+    "contoh": [
+      {
+        "kalimat": "この店は有名です。",
+        "romaji": "Kono mise wa yuumei desu.",
+        "arti": "Toko ini terkenal."
+      },
+      {
+        "kalimat": "有料のアプリです。",
+        "romaji": "Yuuryou no apuri desu.",
+        "arti": "Ini adalah aplikasi berbayar."
+      },
+      {
+        "kalimat": "有給休暇を取りました。",
+        "romaji": "Yuukyuu kyuuka o torimashita.",
+        "arti": "Mengambil cuti berbayar."
+      }
+    ]
+  },
+  {
+    "kanji": "不",
+    "contoh": [
+      {
+        "kalimat": "この場所は少し不便です。",
+        "romaji": "Kono basho wa sukoshi fuben desu.",
+        "arti": "Tempat ini agak kurang praktis."
+      },
+      {
+        "kalimat": "不安な気持ちがあります。",
+        "romaji": "Fuan na kimochi ga arimasu.",
+        "arti": "Ada perasaan cemas."
+      },
+      {
+        "kalimat": "不足しているものがあります。",
+        "romaji": "Fusoku shite iru mono ga arimasu.",
+        "arti": "Ada barang yang kurang."
+      }
+    ]
+  },
+  {
+    "kanji": "便",
+    "contoh": [
+      {
+        "kalimat": "この道具はとても便利です。",
+        "romaji": "Kono dougu wa totemo benri desu.",
+        "arti": "Alat ini sangat praktis."
+      },
+      {
+        "kalimat": "郵便局で切手を買いました。",
+        "romaji": "Yuubinkyoku de kitte o kaimashita.",
+        "arti": "Membeli perangko di kantor pos."
+      },
+      {
+        "kalimat": "飛行機は五時の便です。",
+        "romaji": "Hikouki wa goji no bin desu.",
+        "arti": "Pesawatnya adalah penerbangan jam lima."
+      }
+    ]
+  },
+  {
+    "kanji": "利",
+    "contoh": [
+      {
+        "kalimat": "駅に近くて便利です。",
+        "romaji": "Eki ni chikakute benri desu.",
+        "arti": "Dekat stasiun dan praktis."
+      },
+      {
+        "kalimat": "図書館を利用しています。",
+        "romaji": "Toshokan o riyou shite imasu.",
+        "arti": "Memanfaatkan perpustakaan."
+      },
+      {
+        "kalimat": "右利きですか、左利きですか。",
+        "romaji": "Migikiki desu ka, hidarikiki desu ka.",
+        "arti": "Apakah bertangan kanan atau kidal?"
+      }
+    ]
+  },
+  {
+    "kanji": "好",
+    "contoh": [
+      {
+        "kalimat": "コーヒーが大好きです。",
+        "romaji": "Koohii ga daisuki desu.",
+        "arti": "Saya sangat suka kopi."
+      },
+      {
+        "kalimat": "好きな食べ物は何ですか。",
+        "romaji": "Suki na tabemono wa nan desu ka.",
+        "arti": "Apa makanan kesukaanmu?"
+      },
+      {
+        "kalimat": "好みが合いますね。",
+        "romaji": "Konomi ga aimasu ne.",
+        "arti": "Selera kita cocok, ya."
+      }
+    ]
+  },
+  {
+    "kanji": "用",
+    "contoh": [
+      {
+        "kalimat": "明日は用事があります。",
+        "romaji": "Ashita wa youji ga arimasu.",
+        "arti": "Besok saya ada urusan."
+      },
+      {
+        "kalimat": "会議の用意をしました。",
+        "romaji": "Kaigi no youi o shimashita.",
+        "arti": "Sudah menyiapkan rapat."
+      },
+      {
+        "kalimat": "子供用の椅子をください。",
+        "romaji": "Kodomoyou no isu o kudasai.",
+        "arti": "Tolong kursi untuk anak-anak."
+      }
+    ]
+  },
+  {
+    "kanji": "服",
+    "contoh": [
+      {
+        "kalimat": "新しい服を買いました。",
+        "romaji": "Atarashii fuku o kaimashita.",
+        "arti": "Saya membeli baju baru."
+      },
+      {
+        "kalimat": "洋服が大好きです。",
+        "romaji": "Youfuku ga daisuki desu.",
+        "arti": "Sangat suka pakaian gaya barat."
+      },
+      {
+        "kalimat": "制服を着ています。",
+        "romaji": "Seifuku o kite imasu.",
+        "arti": "Memakai seragam."
+      }
+    ]
+  },
+  {
+    "kanji": "発",
+    "contoh": [
+      {
+        "kalimat": "飛行機は十時に出発します。",
+        "romaji": "Hikouki wa juuji ni shuppatsu shimasu.",
+        "arti": "Pesawat berangkat jam sepuluh."
+      },
+      {
+        "kalimat": "発音がとても上手ですね。",
+        "romaji": "Hatsuon ga totemo jouzu desu ne.",
+        "arti": "Pelafalan Anda sangat bagus, ya."
+      },
+      {
+        "kalimat": "新しい発見がありました。",
+        "romaji": "Atarashii hakken ga arimashita.",
+        "arti": "Ada penemuan baru."
+      }
+    ]
+  },
+  {
+    "kanji": "通",
+    "contoh": [
+      {
+        "kalimat": "学校に通っています。",
+        "romaji": "Gakkou ni kayotte imasu.",
+        "arti": "Bersekolah / pulang pergi ke sekolah."
+      },
+      {
+        "kalimat": "この道を通って行きます。",
+        "romaji": "Kono michi o tootte ikimasu.",
+        "arti": "Pergi melewati jalan ini."
+      },
+      {
+        "kalimat": "交通が便利です。",
+        "romaji": "Koutsuu ga benri desu.",
+        "arti": "Transportasinya praktis."
+      }
+    ]
+  },
+  {
+    "kanji": "計",
+    "contoh": [
+      {
+        "kalimat": "時計を見てください。",
+        "romaji": "Tokei o mite kudasai.",
+        "arti": "Tolong lihat jam."
+      },
+      {
+        "kalimat": "旅行の計画を立てています。",
+        "romaji": "Ryokou no keikaku o tatete imasu.",
+        "arti": "Sedang membuat rencana perjalanan."
+      },
+      {
+        "kalimat": "温度計で熱を測りました。",
+        "romaji": "Ondokei de netsu o hakarimashita.",
+        "arti": "Mengukur suhu dengan termometer."
+      }
+    ]
+  },
+  {
+    "kanji": "以",
+    "contoh": [
+      {
+        "kalimat": "三時間以上かかりました。",
+        "romaji": "Sanjikan ijou kakarimashita.",
+        "arti": "Memakan waktu lebih dari tiga jam."
+      },
+      {
+        "kalimat": "一万円以下で買いました。",
+        "romaji": "Ichiman'en ika de kaimashita.",
+        "arti": "Membeli dengan harga di bawah sepuluh ribu yen."
+      },
+      {
+        "kalimat": "これで以上です。",
+        "romaji": "Kore de ijou desu.",
+        "arti": "Sekian dari saya."
+      }
+    ]
+  },
+  {
+    "kanji": "業",
+    "contoh": [
+      {
+        "kalimat": "授業は十時に始まります。",
+        "romaji": "Jugyou wa juuji ni hajimarimasu.",
+        "arti": "Pelajaran dimulai jam sepuluh."
+      },
+      {
+        "kalimat": "産業が発展しています。",
+        "romaji": "Sangyou ga hatten shite imasu.",
+        "arti": "Industri sedang berkembang."
+      },
+      {
+        "kalimat": "来年、大学を卒業します。",
+        "romaji": "Rainen, daigaku o sotsugyou shimasu.",
+        "arti": "Tahun depan lulus kuliah."
+      }
+    ]
+  },
+  {
+    "kanji": "事",
+    "contoh": [
+      {
+        "kalimat": "明日の仕事は大切です。",
+        "romaji": "Ashita no shigoto wa taisetsu desu.",
+        "arti": "Pekerjaan besok itu penting."
+      },
+      {
+        "kalimat": "火事がありました。",
+        "romaji": "Kaji ga arimashita.",
+        "arti": "Terjadi kebakaran."
+      },
+      {
+        "kalimat": "大事な用事があります。",
+        "romaji": "Daiji na youji ga arimasu.",
+        "arti": "Ada urusan penting."
+      }
+    ]
+  },
+  {
+    "kanji": "仕",
+    "contoh": [
+      {
+        "kalimat": "仕事が終わりました。",
+        "romaji": "Shigoto ga owarimashita.",
+        "arti": "Pekerjaan sudah selesai."
+      },
+      {
+        "kalimat": "仕方ありません。",
+        "romaji": "Shikata arimasen.",
+        "arti": "Mau bagaimana lagi / tidak ada pilihan."
+      },
+      {
+        "kalimat": "仕組みを理解しました。",
+        "romaji": "Shikumi o rikai shimashita.",
+        "arti": "Memahami mekanismenya."
+      }
+    ]
+  },
+  {
+    "kanji": "建",
+    "contoh": [
+      {
+        "kalimat": "新しい建物を建てています。",
+        "romaji": "Atarashii tatemono o tatete imasu.",
+        "arti": "Sedang membangun gedung baru."
+      },
+      {
+        "kalimat": "建築を勉強しています。",
+        "romaji": "Kenchiku o benkyou shite imasu.",
+        "arti": "Belajar arsitektur."
+      },
+      {
+        "kalimat": "駅前に高いビルが建ちました。",
+        "romaji": "Ekimae ni takai biru ga tachimashita.",
+        "arti": "Gedung tinggi dibangun di depan stasiun."
+      }
+    ]
+  },
+  {
+    "kanji": "病",
+    "contoh": [
+      {
+        "kalimat": "昨日から病気です。",
+        "romaji": "Kinou kara byouki desu.",
+        "arti": "Sejak kemarin saya sakit."
+      },
+      {
+        "kalimat": "病院へ行ってください。",
+        "romaji": "Byouin e itte kudasai.",
+        "arti": "Tolong pergi ke rumah sakit."
+      },
+      {
+        "kalimat": "病気が治りました。",
+        "romaji": "Byouki ga naorimashita.",
+        "arti": "Penyakitnya sudah sembuh."
+      }
+    ]
+  },
+  {
+    "kanji": "薬",
+    "contoh": [
+      {
+        "kalimat": "食後に薬を飲みます。",
+        "romaji": "Shokugo ni kusuri o nomimasu.",
+        "arti": "Saya minum obat setelah makan."
+      },
+      {
+        "kalimat": "薬局で薬を買いました。",
+        "romaji": "Yakkyoku de kusuri o kaimashita.",
+        "arti": "Saya membeli obat di apotek."
+      },
+      {
+        "kalimat": "この薬はよく効きます。",
+        "romaji": "Kono kusuri wa yoku kikimasu.",
+        "arti": "Obat ini manjur sekali."
+      }
+    ]
+  },
+  {
+    "kanji": "旅",
+    "contoh": [
+      {
+        "kalimat": "夏休みに旅行します。",
+        "romaji": "Natsuyasumi ni ryokou shimasu.",
+        "arti": "Saat libur musim panas saya berwisata."
+      },
+      {
+        "kalimat": "旅行会社で予約しました。",
+        "romaji": "Ryokougaisha de yoyaku shimashita.",
+        "arti": "Saya memesan lewat agen perjalanan."
+      },
+      {
+        "kalimat": "楽しい旅になりました。",
+        "romaji": "Tanoshii tabi ni narimashita.",
+        "arti": "Menjadi perjalanan yang menyenangkan."
+      }
+    ]
+  },
+  {
+    "kanji": "台",
+    "contoh": [
+      {
+        "kalimat": "台所で料理をします。",
+        "romaji": "Daidokoro de ryouri o shimasu.",
+        "arti": "Saya memasak di dapur."
+      },
+      {
+        "kalimat": "パソコンが二台あります。",
+        "romaji": "Pasokon ga nidai arimasu.",
+        "arti": "Ada dua unit komputer."
+      },
+      {
+        "kalimat": "台風が近づいています。",
+        "romaji": "Taifuu ga chikazuite imasu.",
+        "arti": "Topan sedang mendekat."
+      }
+    ]
+  },
+  {
+    "kanji": "雪",
+    "contoh": [
+      {
+        "kalimat": "冬に雪が降ります。",
+        "romaji": "Fuyu ni yuki ga furimasu.",
+        "arti": "Saat musim dingin turun salju."
+      },
+      {
+        "kalimat": "雪だるまを作りました。",
+        "romaji": "Yukidaruma o tsukurimashita.",
+        "arti": "Saya membuat manusia salju."
+      },
+      {
+        "kalimat": "雪景色がきれいです。",
+        "romaji": "Yukigeshiki ga kirei desu.",
+        "arti": "Pemandangan saljunya indah."
+      }
+    ]
+  },
+  {
+    "kanji": "酒",
+    "contoh": [
+      {
+        "kalimat": "お酒を飲みますか。",
+        "romaji": "Osake o nomimasu ka.",
+        "arti": "Apakah Anda minum alkohol/sake?"
+      },
+      {
+        "kalimat": "居酒屋でお酒を飲みました。",
+        "romaji": "Izakaya de osake o nomimashita.",
+        "arti": "Minum sake di izakaya."
+      },
+      {
+        "kalimat": "お酒は控えめにします。",
+        "romaji": "Osake wa hikaeme ni shimasu.",
+        "arti": "Saya mengurangi minum alkohol."
+      }
+    ]
+  },
+  {
+    "kanji": "公",
+    "contoh": [
+      {
+        "kalimat": "日曜日に公園で遊びました。",
+        "romaji": "Nichiyoubi ni kouen de asobimashita.",
+        "arti": "Hari Minggu saya bermain di taman."
+      },
+      {
+        "kalimat": "公の場で話すのは緊張します。",
+        "romaji": "Ooyake no ba de hanasu no wa kinchou shimasu.",
+        "arti": "Berbicara di tempat umum membuat saya gugup."
+      },
+      {
+        "kalimat": "公務員として働いています。",
+        "romaji": "Koumuin toshite hataraite imasu.",
+        "arti": "Saya bekerja sebagai pegawai negeri."
+      }
+    ]
+  },
+  {
+    "kanji": "野",
+    "contoh": [
+      {
+        "kalimat": "毎日、野菜を食べます。",
+        "romaji": "Mainichi, yasai o tabemasu.",
+        "arti": "Setiap hari saya makan sayuran."
+      },
+      {
+        "kalimat": "弟は野球が大好きです。",
+        "romaji": "Otouto wa yakyuu ga daisuki desu.",
+        "arti": "Adik laki-laki saya sangat suka bisbol."
+      },
+      {
+        "kalimat": "広い野原を歩きました。",
+        "romaji": "Hiroi nohara o arukimashita.",
+        "arti": "Saya berjalan di padang rumput yang luas."
+      }
+    ]
+  },
+  {
+    "kanji": "集",
+    "contoh": [
+      {
+        "kalimat": "駅の前で集まりましょう。",
+        "romaji": "Eki no mae de atsumarimashou.",
+        "arti": "Mari berkumpul di depan stasiun."
+      },
+      {
+        "kalimat": "趣味で切手を集めています。",
+        "romaji": "Shumi de kitte o atsumete imasu.",
+        "arti": "Saya mengoleksi perangko sebagai hobi."
+      },
+      {
+        "kalimat": "集合時間は九時です。",
+        "romaji": "Shuugou jikan wa kuji desu.",
+        "arti": "Waktu berkumpulnya adalah jam sembilan."
+      }
+    ]
+  },
+  {
+    "kanji": "品",
+    "contoh": [
+      {
+        "kalimat": "新しい商品が出ました。",
+        "romaji": "Atarashii shouhin ga demashita.",
+        "arti": "Produk baru telah keluar."
+      },
+      {
+        "kalimat": "この店は品物が多いです。",
+        "romaji": "Kono mise wa shinamono ga ooi desu.",
+        "arti": "Toko ini memiliki banyak barang."
+      },
+      {
+        "kalimat": "食料品を買いに行きます。",
+        "romaji": "Shokuryouhin o kai ni ikimasu.",
+        "arti": "Saya pergi membeli bahan makanan."
+      }
+    ]
+  },
+  {
+    "kanji": "工",
+    "contoh": [
+      {
+        "kalimat": "父は工場で働いています。",
+        "romaji": "Chichi wa koujou de hataraite imasu.",
+        "arti": "Ayah saya bekerja di pabrik."
+      },
+      {
+        "kalimat": "この道は今、工事中です。",
+        "romaji": "Kono michi wa ima, koujichuu desu.",
+        "arti": "Jalan ini sekarang sedang dalam perbaikan."
+      },
+      {
+        "kalimat": "工業が発展している町です。",
+        "romaji": "Kougyou ga hatten shite iru machi desu.",
+        "arti": "Ini adalah kota yang industrinya sedang berkembang."
+      }
+    ]
+  },
+  {
+    "kanji": "急",
+    "contoh": [
+      {
+        "kalimat": "時間がないので急ぎましょう。",
+        "romaji": "Jikan ga nai node isogimashou.",
+        "arti": "Karena tidak ada waktu, mari bergegas."
+      },
+      {
+        "kalimat": "急に雨が降り始めました。",
+        "romaji": "Kyuu ni ame ga furihajimemashita.",
+        "arti": "Tiba-tiba hujan mulai turun."
+      },
+      {
+        "kalimat": "急行電車に乗りました。",
+        "romaji": "Kyuukou densha ni norimashita.",
+        "arti": "Saya naik kereta ekspres."
+      }
+    ]
+  },
+  {
+    "kanji": "研",
+    "contoh": [
+      {
+        "kalimat": "大学で研究をしています。",
+        "romaji": "Daigaku de kenkyuu o shite imasu.",
+        "arti": "Saya sedang melakukan penelitian di universitas."
+      },
+      {
+        "kalimat": "来週、研修に参加します。",
+        "romaji": "Raishuu, kenshuu ni sanka shimasu.",
+        "arti": "Minggu depan saya akan ikut pelatihan."
+      },
+      {
+        "kalimat": "包丁をよく研ぎました。",
+        "romaji": "Houchou o yoku togimashita.",
+        "arti": "Saya mengasah pisau dapur hingga tajam."
+      }
+    ]
+  },
+  {
+    "kanji": "究",
+    "contoh": [
+      {
+        "kalimat": "日本の歴史を研究しています。",
+        "romaji": "Nihon no rekishi o kenkyuu shite imasu.",
+        "arti": "Saya meneliti sejarah Jepang."
+      },
+      {
+        "kalimat": "研究室に先生がいます。",
+        "romaji": "Kenkyuushitsu ni sensei ga imasu.",
+        "arti": "Guru ada di ruang penelitian."
+      },
+      {
+        "kalimat": "探究心がとても強いです。",
+        "romaji": "Tankyuushin ga totemo tsuyoi desu.",
+        "arti": "Rasa ingin tahu/eksplorasinya sangat kuat."
+      }
+    ]
+  },
+  {
+    "kanji": "注",
+    "contoh": [
+      {
+        "kalimat": "車に注意してください。",
+        "romaji": "Kuruma ni chuui shite kudasai.",
+        "arti": "Tolong hati-hati dengan mobil."
+      },
+      {
+        "kalimat": "レストランで料理を注文しました。",
+        "romaji": "Resutoran de ryouri o chuumon shimashita.",
+        "arti": "Saya memesan makanan di restoran."
+      },
+      {
+        "kalimat": "コップにお茶を注ぎます。",
+        "romaji": "Koppu ni ocha o sosogimasu.",
+        "arti": "Menuangkan teh ke dalam gelas."
+      }
+    ]
+  },
+  {
+    "kanji": "洋",
+    "contoh": [
+      {
+        "kalimat": "洋服を買いに行きます。",
+        "romaji": "Youfuku o kai ni ikimasu.",
+        "arti": "Saya pergi membeli pakaian gaya barat."
+      },
+      {
+        "kalimat": "東洋と西洋の文化を学びます。",
+        "romaji": "Touyou to seiyou no bunka o manabimasu.",
+        "arti": "Mempelajari budaya Timur dan Barat."
+      },
+      {
+        "kalimat": "太平洋はとても広いです。",
+        "romaji": "Taiheiyou wa totemo hiroi desu.",
+        "arti": "Samudra Pasifik sangat luas."
+      }
+    ]
+  }
+]

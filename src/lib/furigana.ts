@@ -44,11 +44,29 @@ function kanaPattern(c: string, bySound: boolean): string {
 	return KANA.test(c) ? escapeRe(c) : `(?:${escapeRe(c)})?`;
 }
 
+// Loanwords and Latin letters need no furigana, and romaji often spells them its own way
+// (サラティガ → Saratiga, DVD) or leaves them out (トイレ（お手洗い） → Otearai).
+const LOOSE = /[\u30a1-\u30faー・A-Za-zＡ-Ｚａ-ｚ]+/g;
+
+function textPattern(text: string, bySound: boolean, loose: boolean): string {
+	const one = (t: string) =>
+		[...toHiragana(t)].map((c) => kanaPattern(c, bySound)).join("");
+	if (!loose) return one(text);
+	let out = "";
+	let at = 0;
+	for (const m of text.matchAll(LOOSE)) {
+		out += `${one(text.slice(at, m.index))}(?:[^${PUNCT}]*)`;
+		at = m.index + m[0].length;
+	}
+	return out + one(text.slice(at));
+}
+
 function match(
 	parts: { text: string; kanji: boolean }[],
 	reading: string,
 	lazy: boolean,
 	bySound: boolean,
+	loose: boolean,
 ): RubySegment[] | null {
 	// Kana must appear in the reading; punctuation and other symbols may be left out of it.
 	const pattern = parts
@@ -57,7 +75,7 @@ function match(
 				? lazy
 					? `([^${PUNCT}]+?)`
 					: `([^${PUNCT}]+)`
-				: `(${[...toHiragana(p.text)].map((c) => kanaPattern(c, bySound)).join("")})`,
+				: `(${textPattern(p.text, bySound, loose)})`,
 		)
 		.join("");
 	const m = new RegExp(`^${pattern}$`).exec(
@@ -74,11 +92,16 @@ function match(
  * set when the reading can be divided more than one way (then the shortest readings win, which
  * may be wrong: give an annotated override instead). Null when the reading does not fit.
  * `bySound`: the reading was made from romaji, so it spells some kana by sound (see BY_SOUND).
+ * `loose`: katakana and Latin letters match anything (see LOOSE). This can hand their sounds
+ * to a neighbouring kanji, so check the readings it gives before trusting them.
  */
 export function alignFurigana(
 	text: string,
 	reading: string,
-	{ bySound = false }: { bySound?: boolean } = {},
+	{
+		bySound = false,
+		loose = false,
+	}: { bySound?: boolean; loose?: boolean } = {},
 ): {
 	segments: RubySegment[];
 	ambiguous: boolean;
@@ -86,9 +109,9 @@ export function alignFurigana(
 	longest: RubySegment[];
 } | null {
 	const parts = runs(text);
-	const shortest = match(parts, reading, true, bySound);
+	const shortest = match(parts, reading, true, bySound, loose);
 	if (!shortest) return null;
-	const longest = match(parts, reading, false, bySound);
+	const longest = match(parts, reading, false, bySound, loose);
 	const ambiguous = JSON.stringify(shortest) !== JSON.stringify(longest);
 	return { segments: shortest, ambiguous, longest: longest ?? shortest };
 }

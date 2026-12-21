@@ -14,12 +14,13 @@ import {
 const read = <T>(f: string): T =>
 	JSON.parse(readFileSync(join(import.meta.dir, "../public/data", f), "utf8"));
 const N5: KotobaRecord[] = read("n5_kotoba.json");
-const INDEX = indexKotoba(N5);
+const N4: KotobaRecord[] = read("n4_kotoba.json");
+const INDEX = indexKotoba([...N5, ...N4]);
 const LIST: Kanji[] = read<{ kanji: Kanji[] }>("kanji.json").kanji;
 
 describe("example sentences", () => {
 	test("every sentence is complete and uses its kanji", () => {
-		expect(INDEX.size).toBe(N5.length);
+		expect(INDEX.size).toBe(new Set([...N5, ...N4].map((r) => r.kanji)).size);
 		for (const [kanji, list] of INDEX)
 			for (const e of list) {
 				expect(e.kalimat).toContain(kanji);
@@ -28,8 +29,10 @@ describe("example sentences", () => {
 			}
 	});
 
-	test("every N5 kanji has three sentences", () => {
-		const short = LIST.filter((k) => k.jl === 5 && INDEX.get(k.c)?.length !== 3);
+	test("every N5 kanji has at least three sentences", () => {
+		const short = LIST.filter(
+			(k) => k.jl === 5 && (INDEX.get(k.c)?.length ?? 0) < 3,
+		);
 		expect(short.map((k) => k.c)).toEqual([]);
 	});
 
@@ -95,6 +98,34 @@ describe("sentence furigana", () => {
 		);
 		expect(furigana("昨日、面白い映画を見ました。", "Kinou, omoshiroi eiga o mimashita.")).toBe(
 			"昨日[きのう]、面白[おもしろ]い映画[えいが]を見[み]ました。",
+		);
+	});
+
+	test("both readings of n are weighed against the dictionary", () => {
+		expect(furigana("今日は何曜日ですか。", "Kyou wa nanyoubi desu ka.")).toBe(
+			"今日[きょう]は何曜日[なんようび]ですか。",
+		);
+	});
+
+	test("zu and ji become づ and ぢ where the word has them", () => {
+		expect(furigana("市役所へ手続きに行きます。", "Shiyakusho e tetsuzuki ni ikimasu.")).toBe(
+			"市役所[しやくしょ]へ手続[てつづ]きに行[い]きます。",
+		);
+	});
+
+	test("loanwords the romaji spells its own way or leaves out still line up", () => {
+		expect(furigana("サラティガ市に住んでいます。", "Saratiga-shi ni sunde imasu.")).toBe(
+			"サラティガ市[し]に住[す]んでいます。",
+		);
+		expect(furigana("図書館でDVDを借ります。", "Toshokan de DVD o karimasu.")).toBe(
+			"図書館[としょかん]でDVDを借[か]ります。",
+		);
+		expect(furigana("トイレ（お手洗い）はどこですか。", "Otearai wa doko desu ka.")).toBe(
+			"トイレ（お手洗[てあら]い）はどこですか。",
+		);
+		// A loose match may not hand a loanword's sounds to the kanji after it.
+		expect(furigana("北口にバス停があります。", "Kitaguchi ni basutei ga arimasu.")).toBe(
+			"北口[きたぐち]にバス停[てい]があります。",
 		);
 	});
 
