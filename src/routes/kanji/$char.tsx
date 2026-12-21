@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
+import { DecompositionSection } from "#/components/decomposition/DecompositionSection";
 import { Loader } from "#/components/Loader";
 import { PlayButton } from "#/components/PlayButton";
 import { StrokeAnimation } from "#/components/StrokeAnimation";
@@ -13,6 +14,7 @@ import {
 	LEVEL_LABEL,
 	levelList,
 } from "#/lib/kanji";
+import { useComponentIndex } from "#/lib/decomposition/load";
 import { prefs } from "#/lib/prefs";
 import { proverbsWith } from "#/lib/proverbs";
 import { kanaToRomaji, katakanaToHiragana } from "#/lib/romaji";
@@ -76,16 +78,18 @@ function KanjiDetail() {
 	const prev = idx > 0 ? siblings[idx - 1] : null;
 	const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
 
-	return <KanjiView k={k} from={from} prev={prev} next={next} />;
+	return <KanjiView k={k} list={list} from={from} prev={prev} next={next} />;
 }
 
 function KanjiView({
 	k,
+	list,
 	from,
 	prev,
 	next,
 }: {
 	k: Kanji;
+	list: Kanji[];
 	from?: JlptKey;
 	prev: Kanji | null;
 	next: Kanji | null;
@@ -94,6 +98,7 @@ function KanjiView({
 	const id = idMeaning(k.c);
 	const meanings = id ?? k.en;
 	const proverbs = proverbsWith(k.c);
+	const { index } = useComponentIndex();
 
 	return (
 		<article className="flex flex-col gap-5">
@@ -200,6 +205,10 @@ function KanjiView({
 				/>
 				<ReadingCard title="Kun-yomi" note="Bacaan Jepang" items={k.kun} />
 			</div>
+
+			<Section title="Komponen">
+				<DecompositionSection k={k} list={list} index={index} />
+			</Section>
 
 			<Section title="Urutan goresan">
 				<StrokeAnimation kanji={k} />

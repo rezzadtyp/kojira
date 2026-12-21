@@ -4,6 +4,7 @@ declare module "bun:test" {
 		toBe(v: unknown): void;
 		toEqual(v: unknown): void;
 		toBeNull(): void;
+		toBeUndefined(): void;
 		toContain(v: unknown): void;
 		toBeCloseTo(v: number, digits?: number): void;
 		toBeGreaterThan(v: number): void;

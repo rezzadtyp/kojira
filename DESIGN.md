@@ -27,7 +27,7 @@ Kojira's look is **Playful Red**: a chunky, game-like learning app in red. It wa
 ## Type
 
 - UI: **Nunito** (variable, self-hosted via `@fontsource-variable/nunito`), weights 600–900.
-- Kanji and kana: **M PLUS Rounded 1c** 700/800 (`@fontsource/m-plus-rounded-1c`).
+- Kanji and kana: **LINE Seed JP** 400/700/800, from Google Fonts. Chosen on 2026-12-21 to replace M PLUS Rounded 1c, whose kanji mixed with fallback glyphs in the browse grid.
 - Scale: `.t-title` 28px (34px from 768px) / 900, `.t-section` 20px / 800, body 16px / 600–800, `.t-meta` 13px / 700 in `ink-soft`.
 - Buttons, nav labels: uppercase, 800, 0.04em tracking. Headings stay sentence case.
 - Kanji display sizes are separate from the text scale: 40px in tiles, 88px in the detail hero, 112px on a flashcard.

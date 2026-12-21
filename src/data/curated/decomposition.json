@@ -1,0 +1,205 @@
+{
+	"$note": "Curated components and Indonesian mnemonics. Keep mnemonics to 1-3 short sentences. Set verified to true only after a person has reviewed the entry. Check with: bun scripts/build-components.ts",
+	"教": {
+		"components": [
+			{ "character": "孝", "meaningId": "bakti kepada orang tua" },
+			{ "character": "攵", "meaningId": "memukul, bertindak tegas" }
+		],
+		"mnemonicId": "Bakti kepada orang tua (孝) ditanamkan lewat didikan yang tegas (攵): itulah mengajar.",
+		"readingMnemonicId": "孝 bisa dibaca キョウ, dan 教 juga dibaca キョウ.",
+		"verified": false
+	},
+	"休": {
+		"components": [{ "character": "亻" }, { "character": "木" }],
+		"mnemonicId": "Orang (亻) bersandar di bawah pohon (木) setelah capek jalan, ngadem dulu: istirahat.",
+		"verified": false
+	},
+	"明": {
+		"components": [{ "character": "日" }, { "character": "月" }],
+		"mnemonicId": "Matahari (日) dan bulan (月) bersinar bersama: terang.",
+		"verified": false
+	},
+	"好": {
+		"components": [{ "character": "女" }, { "character": "子" }],
+		"mnemonicId": "Ibu (女) menggendong anaknya (子): pemandangan yang bikin suka.",
+		"verified": false
+	},
+	"林": {
+		"components": [{ "character": "木" }],
+		"mnemonicId": "Dua pohon (木) berjajar: hutan kecil.",
+		"verified": false
+	},
+	"森": {
+		"components": [{ "character": "木" }],
+		"mnemonicId": "Tiga pohon (木) bertumpuk: hutan lebat, lebih rimbun dari 林.",
+		"verified": false
+	},
+	"男": {
+		"components": [{ "character": "田" }, { "character": "力" }],
+		"mnemonicId": "Yang mengerahkan tenaga (力) di sawah (田): laki-laki.",
+		"verified": false
+	},
+	"安": {
+		"components": [{ "character": "宀" }, { "character": "女" }],
+		"mnemonicId": "Perempuan (女) sudah di bawah atap (宀) rumah: tenang, aman.",
+		"verified": false
+	},
+	"字": {
+		"components": [{ "character": "宀" }, { "character": "子" }],
+		"mnemonicId": "Anak (子) duduk di bawah atap (宀) kelas, belajar menulis huruf.",
+		"verified": false
+	},
+	"聞": {
+		"components": [{ "character": "門" }, { "character": "耳" }],
+		"mnemonicId": "Telinga (耳) ditempelkan ke gerbang (門): mendengar.",
+		"readingMnemonicId": "門 dibaca モン, dan 聞 juga bisa dibaca モン.",
+		"verified": false
+	},
+	"間": {
+		"components": [{ "character": "門" }, { "character": "日" }],
+		"mnemonicId": "Sinar matahari (日) masuk lewat celah gerbang (門): celah, antara.",
+		"verified": false
+	},
+	"話": {
+		"components": [{ "character": "言" }, { "character": "舌" }],
+		"mnemonicId": "Kata-kata (言) keluar dari lidah (舌): berbicara.",
+		"verified": false
+	},
+	"語": {
+		"components": [
+			{ "character": "言" },
+			{ "character": "吾", "meaningId": "aku" }
+		],
+		"mnemonicId": "Kata-kata (言) milikku (吾): bahasa.",
+		"readingMnemonicId": "吾 dibaca ゴ, dan 語 juga dibaca ゴ, seperti 日本語 (nihongo).",
+		"verified": false
+	},
+	"体": {
+		"components": [{ "character": "亻" }, { "character": "本", "meaningId": "batang, pokok" }],
+		"mnemonicId": "Batang pokok (本) seorang manusia (亻): tubuh.",
+		"verified": false
+	},
+	"何": {
+		"components": [{ "character": "亻" }, { "character": "可", "meaningId": "boleh" }],
+		"mnemonicId": "Orang (亻) celingukan bertanya \"boleh (可)?\": apa?",
+		"readingMnemonicId": "可 dibaca カ, dan 何 juga dibaca カ.",
+		"verified": false
+	},
+	"花": {
+		"components": [{ "character": "艹" }, { "character": "化", "meaningId": "berubah" }],
+		"mnemonicId": "Rumput (艹) yang berubah (化) wujud: mekar jadi bunga.",
+		"readingMnemonicId": "化 dibaca カ, dan 花 juga dibaca カ.",
+		"verified": false
+	},
+	"校": {
+		"components": [{ "character": "木" }, { "character": "交", "meaningId": "bertemu, bergaul" }],
+		"mnemonicId": "Gedung kayu (木) tempat anak-anak bertemu (交): sekolah.",
+		"readingMnemonicId": "交 dibaca コウ, dan 校 juga dibaca コウ, seperti 学校 (gakkō).",
+		"verified": false
+	},
+	"時": {
+		"components": [{ "character": "日" }, { "character": "寺", "meaningId": "kuil" }],
+		"mnemonicId": "Matahari (日) bergeser di atas kuil (寺) yang memukul lonceng tiap jam: waktu.",
+		"readingMnemonicId": "寺 dibaca ジ, dan 時 juga dibaca ジ.",
+		"verified": false
+	},
+	"持": {
+		"components": [{ "character": "扌" }, { "character": "寺", "meaningId": "kuil" }],
+		"mnemonicId": "Tangan (扌) membawa sesajen ke kuil (寺): memegang, membawa.",
+		"readingMnemonicId": "寺 dibaca ジ, dan 持 juga dibaca ジ.",
+		"verified": false
+	},
+	"晴": {
+		"components": [{ "character": "日" }, { "character": "青" }],
+		"mnemonicId": "Matahari (日) di langit biru (青): cuaca cerah.",
+		"readingMnemonicId": "青 dibaca セイ, dan 晴 juga dibaca セイ.",
+		"verified": false
+	},
+	"清": {
+		"components": [{ "character": "氵" }, { "character": "青" }],
+		"mnemonicId": "Air (氵) yang sampai kelihatan biru (青): jernih, bersih.",
+		"readingMnemonicId": "青 dibaca セイ, dan 清 juga dibaca セイ.",
+		"verified": false
+	},
+	"海": {
+		"components": [{ "character": "氵" }, { "character": "毎", "meaningId": "setiap" }],
+		"mnemonicId": "Air (氵) yang datang setiap (毎) hari tanpa habis: laut.",
+		"verified": false
+	},
+	"見": {
+		"components": [{ "character": "目" }, { "character": "儿" }],
+		"mnemonicId": "Mata (目) besar yang berjalan dengan kaki (儿): melihat ke mana-mana.",
+		"verified": false
+	},
+	"鳴": {
+		"components": [{ "character": "口" }, { "character": "鳥" }],
+		"mnemonicId": "Mulut (口) burung (鳥): berkicau, berbunyi.",
+		"verified": false
+	},
+	"岩": {
+		"components": [{ "character": "山" }, { "character": "石" }],
+		"mnemonicId": "Batu (石) sebesar gunung (山): batu karang.",
+		"verified": false
+	},
+	"炎": {
+		"components": [{ "character": "火" }],
+		"mnemonicId": "Api (火) di atas api (火): kobaran api.",
+		"verified": false
+	},
+	"信": {
+		"components": [{ "character": "亻" }, { "character": "言" }],
+		"mnemonicId": "Orang (亻) yang memegang kata-katanya (言): bisa dipercaya.",
+		"verified": false
+	},
+	"姉": {
+		"components": [{ "character": "女" }, { "character": "市", "meaningId": "pasar" }],
+		"mnemonicId": "Perempuan (女) yang disuruh ke pasar (市) duluan: kakak perempuan.",
+		"readingMnemonicId": "市 dibaca シ, dan 姉 juga dibaca シ.",
+		"verified": false
+	},
+	"道": {
+		"components": [{ "character": "辶" }, { "character": "首" }],
+		"mnemonicId": "Kepala (首) terus melangkah di jalan (辶): jalan, cara.",
+		"verified": false
+	},
+	"近": {
+		"components": [{ "character": "辶" }, { "character": "斤" }],
+		"mnemonicId": "Cukup berjalan (辶) sejauh ayunan kapak (斤): dekat.",
+		"readingMnemonicId": "斤 dibaca キン, dan 近 juga dibaca キン.",
+		"verified": false
+	},
+	"飯": {
+		"components": [{ "character": "飠" }, { "character": "反", "meaningId": "membalik" }],
+		"mnemonicId": "Makanan (飠) yang dibolak-balik (反) di wajan: nasi, makan.",
+		"readingMnemonicId": "反 dibaca ハン, dan 飯 juga dibaca ハン, seperti ご飯 (gohan).",
+		"verified": false
+	},
+	"板": {
+		"components": [{ "character": "木" }, { "character": "反", "meaningId": "membalik" }],
+		"mnemonicId": "Kayu (木) yang bisa dibalik (反) dua sisi: papan.",
+		"readingMnemonicId": "反 dibaca ハン, dan 板 juga dibaca ハン.",
+		"verified": false
+	},
+	"坂": {
+		"components": [{ "character": "土" }, { "character": "反", "meaningId": "membalik" }],
+		"mnemonicId": "Tanah (土) yang terbalik (反) miring: lereng, tanjakan.",
+		"readingMnemonicId": "反 dibaca ハン, dan 坂 juga dibaca ハン.",
+		"verified": false
+	},
+	"歌": {
+		"components": [{ "character": "哥" }, { "character": "欠" }],
+		"mnemonicId": "Mulut terbuka lebar (欠) bersenandung berulang-ulang (哥): bernyanyi.",
+		"readingMnemonicId": "可 di dalamnya dibaca カ, dan 歌 juga dibaca カ.",
+		"verified": false
+	},
+	"館": {
+		"components": [{ "character": "飠" }, { "character": "官", "meaningId": "pejabat" }],
+		"mnemonicId": "Tempat pejabat (官) dijamu makan (飠): gedung besar.",
+		"readingMnemonicId": "官 dibaca カン, dan 館 juga dibaca カン.",
+		"verified": false
+	},
+	"電": {
+		"mnemonicId": "Kilat yang menyambar di bawah awan hujan (雨): listrik.",
+		"verified": false
+	}
+}

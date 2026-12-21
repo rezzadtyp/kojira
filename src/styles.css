@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap');
 @import '@fontsource-variable/nunito';
-@import '@fontsource/m-plus-rounded-1c/700.css';
-@import '@fontsource/m-plus-rounded-1c/800.css';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -16,8 +15,8 @@
 
 /* ---------- Brand tokens (same in both themes) ---------- */
 @theme {
-  --font-sans: 'Nunito Variable', 'M PLUS Rounded 1c', ui-sans-serif, system-ui, sans-serif;
-  --font-kanji: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Noto Sans JP', sans-serif;
+  --font-sans: 'Nunito Variable', 'LINE Seed JP', ui-sans-serif, system-ui, sans-serif;
+  --font-kanji: 'LINE Seed JP', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   --font-kojira: 'Mochiy Pop P One', ui-sans-serif, system-ui, sans-serif;
 
   /* Red. `brand` for marks and big type, `brand-strong` behind white text (4.8:1), `brand-edge` for the pressed edge. */
@@ -99,6 +98,10 @@
   body,
   #app {
     min-height: 100%;
+  }
+  /* Kanji and kana are set bold (DESIGN.md); a weight utility on the element still wins. */
+  .font-kanji {
+    font-weight: 700;
   }
   body {
     margin: 0;

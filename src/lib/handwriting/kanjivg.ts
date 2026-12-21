@@ -1,4 +1,8 @@
 // Ground-truth strokes from KanjiVG, the files the stroke-order animation already uses.
+import {
+	allStrokes,
+	parseElementTree,
+} from "#/lib/decomposition/kanjivg-elements";
 import { flattenPath, type Stroke } from "#/lib/handwriting/geometry";
 import { type Kanji, kanjiSvgUrl } from "#/lib/kanji";
 
@@ -7,6 +11,11 @@ export type Reference = {
 	paths: string[];
 	/** The same strokes as dense polylines, for scoring. */
 	strokes: Stroke[];
+	/**
+	 * Stroke indices (0-based) of each top-level component, e.g. 語 → [言 strokes, 吾 strokes].
+	 * Scoring aligns each component on its own, since writers misplace whole components.
+	 */
+	groups: number[][];
 };
 
 const STROKE_PATH =
@@ -24,16 +33,23 @@ export function parseKanjiVg(svg: string): Reference | null {
 	const paths = found.sort((a, b) => a.n - b.n).map((f) => f.d);
 	const strokes = paths.map(flattenPath);
 	if (strokes.some((s) => s.length < 2)) return null;
-	return { paths, strokes };
+	const tree = parseElementTree(svg);
+	const groups = (tree?.children ?? [])
+		.map((c) => allStrokes(c).map((n) => n - 1))
+		.filter((g) => g.length > 0 && g.every((i) => i >= 0 && i < paths.length));
+	return { paths, strokes, groups: groups.length > 1 ? groups : [] };
 }
 
-const cache = new Map<string, Promise<Reference | null>>();
+const svgCache = new Map<string, Promise<string | null>>();
 
-/** Null when KanjiVG has no file for the kanji. Rejects on network errors (not cached). */
-export function loadReference(k: Kanji): Promise<Reference | null> {
+/**
+ * The KanjiVG file of a kanji, fetched once per page session. Null when KanjiVG has no file
+ * for it. Rejects on network errors, which are not cached, so a later call retries.
+ */
+export function loadKanjiVgSvg(k: Kanji): Promise<string | null> {
 	const url = kanjiSvgUrl(k);
 	if (!url) return Promise.resolve(null);
-	let p = cache.get(url);
+	let p = svgCache.get(url);
 	if (!p) {
 		p = fetch(url)
 			.then((r) => {
@@ -41,14 +57,18 @@ export function loadReference(k: Kanji): Promise<Reference | null> {
 				if (!r.ok) throw new Error(String(r.status));
 				return r.text();
 			})
-			.then((t) => (t === null ? null : parseKanjiVg(t)))
 			.catch((e) => {
-				cache.delete(url);
+				svgCache.delete(url);
 				throw e;
 			});
-		cache.set(url, p);
+		svgCache.set(url, p);
 	}
 	return p;
+}
+
+/** Null when KanjiVG has no file for the kanji. Rejects on network errors. */
+export function loadReference(k: Kanji): Promise<Reference | null> {
+	return loadKanjiVgSvg(k).then((t) => (t === null ? null : parseKanjiVg(t)));
 }
 
 /** Start of a path, for start-point markers and order badges. */

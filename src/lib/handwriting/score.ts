@@ -88,7 +88,10 @@ export const STROKE_PASS = 50;
 /** Pairs scoring below this are not the same stroke at all. */
 const NO_MATCH = 15;
 /** Strokes shorter than this (dots) have no reliable direction. */
-const DOT = 10;
+const DOT = 14;
+/** Reference strokes up to SHORT long are judged as dots, from LONG on as full strokes. */
+const SHORT = 9;
+const LONG = 32;
 /** Overall score needed to pass a kanji. */
 export const PASS = 70;
 
@@ -110,36 +113,40 @@ export function compareStroke(
 	b: Stroke,
 	tol: Tolerance = FINAL,
 ): StrokeComparison {
-	const isDot = pathLength(b) < DOT;
+	const refLen = pathLength(b);
+	// 0 for a dot, 1 for a full stroke. Short strokes (dots, ticks) are drawn as quick taps
+	// in any shape, so the shorter the stroke, the more its place counts and the less its form.
+	const full = Math.min(1, Math.max(0, (refLen - SHORT) / (LONG - SHORT)));
+	const hasDirection = refLen >= DOT;
 	const fwd = formDistance(a, b);
 	const rev = formDistance(reversed(a), b);
 	// Reversed only when the backwards reading is clearly the better one.
-	const isReversed = !isDot && rev + 0.05 < fwd && directionAgreement(a, b) < 0;
+	const isReversed =
+		hasDirection && rev + 0.05 < fwd && directionAgreement(a, b) < 0;
 	// A big gap in straightness (a loop against a line) adds to the form distance;
 	// hooks and bends stay well under the 0.35 allowance.
-	const bent = isDot
-		? 0
-		: Math.max(0, Math.abs(straightness(a) - straightness(b)) - 0.35);
-	const form = (isDot || isReversed ? Math.min(fwd, rev) : fwd) + 0.5 * bent;
+	const bent =
+		full * Math.max(0, Math.abs(straightness(a) - straightness(b)) - 0.35);
+	const form =
+		(hasDirection && !isReversed ? fwd : Math.min(fwd, rev)) + 0.5 * bent;
 	const ca = centroid(a);
 	const cb = centroid(b);
 	const position = Math.hypot(ca.x - cb.x, ca.y - cb.y);
 	const length = Math.abs(
-		Math.log(Math.max(pathLength(a), 2) / Math.max(pathLength(b), 2)),
+		Math.log(Math.max(pathLength(a), 2) / Math.max(refLen, 2)),
 	);
 	const formScore = ramp(form, tol.form);
-	const w = isDot ? DOT_WEIGHT : WEIGHT;
-	const place =
+	const placeOf = (w: { position: number; length: number }) =>
 		(w.position * ramp(position, tol.position) +
 			w.length * ramp(length, tol.length)) /
 		(w.position + w.length);
-	// Form gates the score: a wrong shape in the right place is still wrong. Placement can
-	// cost up to 45% of a good form (dots lean on placement instead).
-	const score = Math.round(
-		isDot
-			? w.form * formScore + (1 - w.form) * place
-			: formScore * (1 - PLACE_SHARE + (PLACE_SHARE * place) / 100),
-	);
+	// Full strokes: form gates the score (a wrong shape in the right place is still wrong) and
+	// placement can cost up to 45% of it. Dots: mostly placement.
+	const strokeScore =
+		formScore * (1 - PLACE_SHARE + (PLACE_SHARE * placeOf(WEIGHT)) / 100);
+	const dotScore =
+		DOT_WEIGHT.form * formScore + (1 - DOT_WEIGHT.form) * placeOf(DOT_WEIGHT);
+	const score = Math.round(full * strokeScore + (1 - full) * dotScore);
 	return { score, isReversed };
 }
 
@@ -153,6 +160,7 @@ export function scoreStrokes(
 	drawnRaw: Stroke[],
 	refRaw: Stroke[],
 	hinted: ReadonlySet<number> = new Set(),
+	groups: number[][] = [],
 ): StrokeScoreResult {
 	const ref = refRaw.map((s) => resample(s));
 	const raw = drawnRaw.map((s) => resample(s));
@@ -167,6 +175,25 @@ export function scoreStrokes(
 	if (fitted) {
 		drawn = raw.map((s) => unfit(s, fitted));
 		({ cmp, assign } = match(drawn, ref));
+	}
+	// Third pass: align each component on its own (a whole 言 written a little low is fine).
+	if (fitted && groups.length > 1) {
+		const local = groupFits(
+			raw,
+			ref,
+			assign
+				.map((j, i) => [i, j] as const)
+				.filter(([i, j]) => j >= 0 && cmp[i]![j]!.score >= NO_MATCH),
+			groups,
+			fitted,
+		);
+		if (local.size) {
+			drawn = raw.map((s, i) => {
+				const f = local.get(assign[i]!);
+				return f ? unfit(s, f) : drawn[i]!;
+			});
+			({ cmp, assign } = match(drawn, ref));
+		}
 	}
 
 	// Matched pairs, kept only when the two strokes are plausibly the same stroke.
@@ -222,6 +249,34 @@ function fitPairs(
 	);
 }
 
+/** Per-component fits stay within this factor of the whole-character scale. */
+const GROUP_SCALE = 1.4;
+
+/**
+ * Size and offset per component, fitted on its matched strokes (two or more). Maps each
+ * reference stroke of a fitted component to that component's fit.
+ */
+function groupFits(
+	drawn: Stroke[],
+	ref: Stroke[],
+	pairs: (readonly [number, number])[],
+	groups: number[][],
+	global: Similarity,
+): Map<number, Similarity> {
+	const out = new Map<number, Similarity>();
+	for (const g of groups) {
+		const inGroup = new Set(g);
+		const gp = pairs.filter(([, j]) => inGroup.has(j));
+		if (gp.length < 2) continue;
+		const f = fitPairs(drawn, ref, gp);
+		if (!f) continue;
+		const ratio = f.scale / global.scale;
+		if (ratio > GROUP_SCALE || ratio < 1 / GROUP_SCALE) continue;
+		for (const j of g) out.set(j, f);
+	}
+	return out;
+}
+
 // ---------- Stroke-by-stroke (recall and guided modes) ----------
 
 export type LiveCheck =
@@ -243,15 +298,27 @@ export function checkLiveStroke(
 	stroke: Stroke,
 	accepted: Stroke[],
 	refRaw: Stroke[],
+	groups: number[][] = [],
 ): LiveCheck {
 	const next = accepted.length;
 	if (next >= refRaw.length) return { kind: "shape" };
 	const ref = refRaw.map((s) => resample(s));
-	const fit = fitPairs(
-		accepted.map((s) => resample(s)),
-		ref,
-		accepted.map((_, i) => [i, i] as const),
-	);
+	const done = accepted.map((s) => resample(s));
+	const all = accepted.map((_, i) => [i, i] as const);
+	const global = fitPairs(done, ref, all);
+	// Inside a component already begun (two strokes or more), align to that component.
+	const group = groups.find((g) => g.includes(next));
+	const local =
+		global && group
+			? groupFits(
+					done,
+					ref,
+					all.filter(([i]) => group.includes(i)),
+					[group],
+					global,
+				).get(next)
+			: undefined;
+	const fit = local ?? global;
 	const a = resample(fit ? unfit(stroke, fit) : stroke);
 	const tol = next === 0 ? FIRST : LIVE;
 
@@ -296,15 +363,17 @@ export function scoreLive(
 	accepted: Stroke[],
 	refRaw: Stroke[],
 	logs: StrokeLog[],
+	groups: number[][] = [],
 ): StrokeScoreResult {
 	const ref = refRaw.map((s) => resample(s));
 	const raw = accepted.map((s) => resample(s));
-	const fit = fitPairs(
-		raw,
-		ref,
-		raw.map((_, i) => [i, i] as const),
-	);
-	const drawn = fit ? raw.map((s) => unfit(s, fit)) : raw;
+	const pairs = raw.map((_, i) => [i, i] as const);
+	const fit = fitPairs(raw, ref, pairs);
+	const local = fit ? groupFits(raw, ref, pairs, groups, fit) : new Map();
+	const drawn = raw.map((s, i) => {
+		const f = local.get(i) ?? fit;
+		return f ? unfit(s, f) : s;
+	});
 	const perStroke = ref.map((b, j): PerStroke => {
 		const log = logs[j] ?? emptyLog();
 		const a = drawn[j];

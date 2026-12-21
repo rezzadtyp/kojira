@@ -13,7 +13,9 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "test": "bun test tests/"
+    "test": "bun test tests/",
+    "data:components": "bun scripts/build-components.ts",
+    "data:draft-mnemonics": "bun scripts/draft-mnemonics.ts"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

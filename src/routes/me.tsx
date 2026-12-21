@@ -94,7 +94,8 @@ function SayaPage() {
 						(MIT).
 					</li>
 					<li>
-						Urutan goresan dari <strong className="text-ink">KanjiVG</strong>{" "}
+						Urutan goresan dan komponen kanji dari{" "}
+						<strong className="text-ink">KanjiVG</strong>{" "}
 						(Ulrich Apel), lisensi CC BY-SA 3.0.
 					</li>
 				</ul>

@@ -414,7 +414,7 @@ function Question({
 			return;
 		}
 		const next = strokes.length;
-		const c = checkLiveStroke(s, strokes, reference.strokes);
+		const c = checkLiveStroke(s, strokes, reference.strokes, reference.groups);
 		if (c.kind === "ok") {
 			const accepted = [...strokes, s];
 			setStrokes(accepted);
@@ -425,7 +425,9 @@ function Question({
 					...(logs[j] ?? emptyLog()),
 					hinted: hinted.has(j),
 				}));
-				finish(scoreLive(accepted, reference.strokes, merged));
+				finish(
+					scoreLive(accepted, reference.strokes, merged, reference.groups),
+				);
 			} else setMessage(`Goresan ${next + 1} benar.`);
 			return;
 		}
@@ -464,7 +466,8 @@ function Question({
 		setHintFor(null);
 	};
 	const check = () =>
-		reference && finish(scoreStrokes(strokes, reference.strokes, hinted));
+		reference &&
+		finish(scoreStrokes(strokes, reference.strokes, hinted, reference.groups));
 	const skip = () => {
 		setSkipped(true);
 		setHintFor(null);

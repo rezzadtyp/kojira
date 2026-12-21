@@ -1,5 +1,5 @@
 // Fake handwriting for tests: the same kanji written in a different personal style.
-import { centroid, resample, type Stroke } from "#/lib/handwriting/geometry";
+import { centroid, pathLength, resample, type Stroke } from "#/lib/handwriting/geometry";
 
 export function seeded(seed = 1) {
 	let a = seed;
@@ -23,12 +23,25 @@ export type Style = {
 	/** Chance a stroke loses its last 20% (hooks and flicks left off). */
 	dropHook: number;
 	shake: number;
+	/** Whole-component drift, box units (used when component groups are given). */
+	groupDrift: number;
 };
 
-export const CASUAL: Style = { drift: 6, tilt: 10, stretch: 0.25, bend: 3, dropHook: 0.3, shake: 1.5 };
-export const MESSY: Style = { drift: 9, tilt: 15, stretch: 0.35, bend: 5, dropHook: 0.5, shake: 2.5 };
+export const CASUAL: Style = { drift: 6, tilt: 10, stretch: 0.25, bend: 3, dropHook: 0.3, shake: 1.5, groupDrift: 5 };
+export const MESSY: Style = { drift: 9, tilt: 15, stretch: 0.35, bend: 5, dropHook: 0.5, shake: 2.5, groupDrift: 8 };
 
-export function stylize(strokes: Stroke[], style: Style, seed: number): Stroke[] {
+/**
+ * The kanji in someone else's hand. With `groups` (component stroke indices), whole components
+ * move and resize together, and each stroke's own drift is proportional to its size, which is
+ * how real handwriting goes wrong. Without groups, every stroke drifts on its own by the full
+ * amount: a harsher test.
+ */
+export function stylize(
+	strokes: Stroke[],
+	style: Style,
+	seed: number,
+	groups: number[][] = [],
+): Stroke[] {
 	const r = seeded(seed);
 	const u = (k: number) => (r() * 2 - 1) * k;
 	// Whole character: size, proportions, place on the pad.
@@ -37,15 +50,32 @@ export function stylize(strokes: Stroke[], style: Style, seed: number): Stroke[]
 	const sy = scale * (1 + u(0.15));
 	const tx = 54.5 + u(12);
 	const ty = 54.5 + u(12);
-	return strokes.map((raw) => {
+	// Components: offset and size, about their own centre.
+	const groupOf = new Map<number, { dx: number; dy: number; k: number; cx: number; cy: number }>();
+	for (const g of groups) {
+		const c = centroid(g.flatMap((i) => strokes[i]!));
+		const t = { dx: u(style.groupDrift), dy: u(style.groupDrift), k: 1 + u(0.12), cx: c.x, cy: c.y };
+		for (const i of g) groupOf.set(i, t);
+	}
+	return strokes.map((raw0, idx) => {
+		const gt = groupOf.get(idx);
+		const raw = gt
+			? raw0.map((p) => ({
+					x: gt.cx + (p.x - gt.cx) * gt.k + gt.dx,
+					y: gt.cy + (p.y - gt.cy) * gt.k + gt.dy,
+				}))
+			: raw0;
+		// Stroke drift: full for long strokes; small strokes are placed more carefully.
+		const driftScale = groups.length ? Math.min(1, Math.max(0.35, pathLength(raw) / 45)) : 1;
 		let s = resample(raw, 28);
 		if (r() < style.dropHook) s = resample(s.slice(0, Math.round(s.length * 0.8)), 28);
 		const c = centroid(s);
 		const k = 1 + u(style.stretch);
 		const th = (u(style.tilt) * Math.PI) / 180;
-		const dx = u(style.drift);
-		const dy = u(style.drift);
-		const bend = u(style.bend);
+		const dx = u(style.drift * driftScale);
+		const dy = u(style.drift * driftScale);
+		// Sideways bow comes from the wrist's arc, so it grows with the stroke.
+		const bend = u(style.bend * driftScale);
 		const n = s.length;
 		const out = s.map((p, i) => {
 			let x = (p.x - c.x) * k;

@@ -17,6 +17,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BrowseIndexRouteImport } from './routes/browse/index'
 import { Route as BrowseLevelRouteImport } from './routes/browse/$level'
+import { Route as ComponentCharRouteImport } from './routes/component/$char'
 import { Route as KanjiCharRouteImport } from './routes/kanji/$char'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const BrowseLevelRoute = BrowseLevelRouteImport.update({
   path: '/browse/$level',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComponentCharRoute = ComponentCharRouteImport.update({
+  id: '/component/$char',
+  path: '/component/$char',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KanjiCharRoute = KanjiCharRouteImport.update({
   id: '/kanji/$char',
   path: '/kanji/$char',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
+  '/component/$char': typeof ComponentCharRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse/': typeof BrowseIndexRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
+  '/component/$char': typeof ComponentCharRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse': typeof BrowseIndexRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
+  '/component/$char': typeof ComponentCharRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse/': typeof BrowseIndexRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/browse/$level'
+    | '/component/$char'
     | '/kanji/$char'
     | '/browse/'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/browse/$level'
+    | '/component/$char'
     | '/kanji/$char'
     | '/browse'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/browse/$level'
+    | '/component/$char'
     | '/kanji/$char'
     | '/browse/'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BrowseLevelRoute: typeof BrowseLevelRoute
+  ComponentCharRoute: typeof ComponentCharRoute
   KanjiCharRoute: typeof KanjiCharRoute
   BrowseIndexRoute: typeof BrowseIndexRoute
 }
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrowseLevelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/component/$char': {
+      id: '/component/$char'
+      path: '/component/$char'
+      fullPath: '/component/$char'
+      preLoaderRoute: typeof ComponentCharRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kanji/$char': {
       id: '/kanji/$char'
       path: '/kanji/$char'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BrowseLevelRoute: BrowseLevelRoute,
+  ComponentCharRoute: ComponentCharRoute,
   KanjiCharRoute: KanjiCharRoute,
   BrowseIndexRoute: BrowseIndexRoute,
 }

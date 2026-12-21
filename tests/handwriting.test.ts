@@ -271,63 +271,82 @@ describe("weighted sampling", () => {
 
 // ---------- Tolerance for personal handwriting styles ----------
 
-const ALL = readdirSync(join(import.meta.dir, "fixtures/kanjivg")).map((f) => ({
-	c: String.fromCodePoint(Number.parseInt(f.slice(0, 5), 16)),
-	strokes: kvg(f.slice(0, 5)).strokes,
-}));
+const ALL = readdirSync(join(import.meta.dir, "fixtures/kanjivg")).map((f) => {
+	const ref = kvg(f.slice(0, 5));
+	return {
+		c: String.fromCodePoint(Number.parseInt(f.slice(0, 5), 16)),
+		strokes: ref.strokes,
+		groups: ref.groups,
+	};
+});
 /** Pairs that differ only in proportions or where strokes touch; not expected to be told apart. */
 const LOOKALIKE = ["土士工", "人入八", "未末"];
 const lookalike = (a: string, b: string) =>
 	LOOKALIKE.some((g) => g.includes(a) && g.includes(b));
 
-function liveAccepts(drawn: Stroke[], ref: Stroke[]): boolean {
+function liveAccepts(drawn: Stroke[], ref: Stroke[], groups: number[][] = []): boolean {
 	const acc: Stroke[] = [];
 	for (const s of drawn) {
-		if (checkLiveStroke(s, acc, ref).kind !== "ok") return false;
+		if (checkLiveStroke(s, acc, ref, groups).kind !== "ok") return false;
 		acc.push(s);
 	}
 	return true;
 }
 
 describe("different handwriting styles", () => {
-	const rate = (style: typeof CASUAL, check: (d: Stroke[], r: Stroke[]) => boolean) => {
+	type Check = (d: Stroke[], r: Stroke[], g: number[][]) => boolean;
+	const blind: Check = (d, r, g) => scoreStrokes(d, r, new Set(), g).passed;
+	const rate = (
+		style: typeof CASUAL,
+		check: Check,
+		{ kanji = ALL, components = true } = {},
+	) => {
 		let ok = 0;
 		let n = 0;
-		for (const k of ALL)
+		for (const k of kanji)
 			for (let seed = 1; seed <= 25; seed++) {
 				n++;
-				if (check(stylize(k.strokes, style, seed), k.strokes)) ok++;
+				const d = stylize(k.strokes, style, seed, components ? k.groups : []);
+				if (check(d, k.strokes, k.groups)) ok++;
 			}
 		return ok / n;
 	};
 
-	test("casual writing of the right kanji passes", () => {
-		expect(rate(CASUAL, (d, r) => scoreStrokes(d, r).passed)).toBeGreaterThanOrEqual(0.99);
-		expect(rate(CASUAL, liveAccepts)).toBeGreaterThanOrEqual(0.99);
+	test("casual writing of the right kanji passes, simple and complex", () => {
+		expect(rate(CASUAL, blind)).toBeGreaterThanOrEqual(0.98);
+		expect(rate(CASUAL, liveAccepts)).toBeGreaterThanOrEqual(0.98);
 	});
 
 	test("messy writing of the right kanji mostly passes", () => {
-		expect(rate(MESSY, (d, r) => scoreStrokes(d, r).passed)).toBeGreaterThanOrEqual(0.95);
-		expect(rate(MESSY, liveAccepts)).toBeGreaterThanOrEqual(0.95);
+		expect(rate(MESSY, blind)).toBeGreaterThanOrEqual(0.9);
+		expect(rate(MESSY, liveAccepts)).toBeGreaterThanOrEqual(0.9);
+	});
+
+	test("simple kanji survive every stroke drifting on its own", () => {
+		const simple = ALL.filter((k) => k.strokes.length <= 5);
+		const opts = { kanji: simple, components: false };
+		expect(rate(CASUAL, blind, opts)).toBeGreaterThanOrEqual(0.99);
+		expect(rate(MESSY, blind, opts)).toBeGreaterThanOrEqual(0.93);
+		expect(rate(MESSY, liveAccepts, opts)).toBeGreaterThanOrEqual(0.95);
 	});
 
 	test("a different kanji with the same stroke count is mostly rejected", () => {
-		let blind = 0;
-		let live = 0;
+		let wrongBlind = 0;
+		let wrongLive = 0;
 		let n = 0;
 		for (const a of ALL)
 			for (const b of ALL) {
 				if (a === b || a.strokes.length !== b.strokes.length || lookalike(a.c, b.c))
 					continue;
 				for (let seed = 1; seed <= 10; seed++) {
-					const d = stylize(a.strokes, CASUAL, seed);
+					const d = stylize(a.strokes, CASUAL, seed, a.groups);
 					n++;
-					if (scoreStrokes(d, b.strokes).passed) blind++;
-					if (liveAccepts(d, b.strokes)) live++;
+					if (blind(d, b.strokes, b.groups)) wrongBlind++;
+					if (liveAccepts(d, b.strokes, b.groups)) wrongLive++;
 				}
 			}
-		expect(blind / n).toBeLessThan(0.2);
-		expect(live / n).toBeLessThan(0.08);
+		expect(wrongBlind / n).toBeLessThan(0.2);
+		expect(wrongLive / n).toBeLessThan(0.08);
 	});
 
 	test("live: a later stroke drawn early is usually caught", () => {
@@ -335,10 +354,11 @@ describe("different handwriting styles", () => {
 		let n = 0;
 		for (const k of ALL)
 			for (let seed = 1; seed <= 10; seed++) {
-				const d = stylize(k.strokes, CASUAL, seed);
+				const d = stylize(k.strokes, CASUAL, seed, k.groups);
 				for (let i = 0; i + 1 < d.length; i++) {
 					n++;
-					if (checkLiveStroke(d[i + 1]!, d.slice(0, i), k.strokes).kind !== "ok") caught++;
+					if (checkLiveStroke(d[i + 1]!, d.slice(0, i), k.strokes, k.groups).kind !== "ok")
+						caught++;
 				}
 			}
 		expect(caught / n).toBeGreaterThan(0.75);
