@@ -147,6 +147,13 @@
 }
 
 @layer components {
+  /* Furigana: small, lighter readings over kanji runs (proverbs). */
+  .furigana {
+    font-size: 0.55em;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
   /* Tile: white surface, light outline, thick bottom edge. */
   .tile {
     background: var(--surface);

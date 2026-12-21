@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { Furigana } from "#/components/Furigana";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
 import { Loader } from "#/components/Loader";
 import { idMeaning, type JlptKey, type Kanji, levelList } from "#/lib/kanji";
-import { allProverbs, type Proverb } from "#/lib/proverbs";
+import { allProverbs, type Proverb, proverbFurigana } from "#/lib/proverbs";
 import { kanaToRomaji } from "#/lib/romaji";
 import { pageHead } from "#/lib/site";
 import { useKanji } from "#/lib/use-kanji";
@@ -282,11 +283,10 @@ function proverbCard(p: Proverb): Card {
 		id: p.id,
 		front: (
 			<>
-				<span className="font-kanji text-[2rem] font-bold leading-snug text-ink">
-					{p.japanese}
+				<span className="font-kanji text-[2rem] font-bold leading-[1.9] text-ink">
+					<Furigana segments={proverbFurigana(p)} />
 				</span>
 				<span className="font-bold text-ink-soft">{p.romaji}</span>
-				<span className="font-kanji text-ink-soft">{p.reading}</span>
 				<span className="badge mt-2 bg-sunken !text-ink">{p.jlpt}</span>
 			</>
 		),

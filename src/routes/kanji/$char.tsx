@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
 import { DecompositionSection } from "#/components/decomposition/DecompositionSection";
+import { Furigana } from "#/components/Furigana";
 import { Loader } from "#/components/Loader";
 import { PlayButton } from "#/components/PlayButton";
 import { StrokeAnimation } from "#/components/StrokeAnimation";
@@ -17,7 +18,7 @@ import {
 } from "#/lib/kanji";
 import { useComponentIndex } from "#/lib/decomposition/load";
 import { prefs } from "#/lib/prefs";
-import { proverbsWith } from "#/lib/proverbs";
+import { proverbFurigana, proverbsWith } from "#/lib/proverbs";
 import { kanaToRomaji, katakanaToHiragana } from "#/lib/romaji";
 import { pageHead } from "#/lib/site";
 import { useKanji } from "#/lib/use-kanji";
@@ -240,8 +241,8 @@ function KanjiView({
 								key={p.id}
 								className="rounded-[var(--radius-tile)] bg-sunken p-4"
 							>
-								<p className="font-kanji text-xl font-bold text-ink">
-									{p.japanese}
+								<p className="font-kanji text-xl font-bold leading-loose text-ink">
+									<Furigana segments={proverbFurigana(p)} />
 								</p>
 								<p className="t-meta mt-0.5">{p.romaji}</p>
 								<p className="mt-2 font-bold text-ink">{p.meaning.id}</p>
