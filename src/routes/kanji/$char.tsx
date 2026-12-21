@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useMemo } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
 import { DecompositionSection } from "#/components/decomposition/DecompositionSection";
 import { Furigana } from "#/components/Furigana";
 import { Loader } from "#/components/Loader";
 import { PlayButton } from "#/components/PlayButton";
+import { ReadingAidsToggle } from "#/components/ReadingAidsToggle";
 import { StrokeAnimation } from "#/components/StrokeAnimation";
 import {
 	idMeaning,
@@ -17,10 +18,12 @@ import {
 	levelList,
 } from "#/lib/kanji";
 import { useComponentIndex } from "#/lib/decomposition/load";
+import { readingsLookup, sentenceFurigana, useKotoba } from "#/lib/kotoba";
 import { prefs } from "#/lib/prefs";
 import { proverbFurigana, proverbsWith } from "#/lib/proverbs";
 import { kanaToRomaji, katakanaToHiragana } from "#/lib/romaji";
 import { pageHead } from "#/lib/site";
+import { useReadingAids } from "#/lib/use-reading-aids";
 import { useKanji } from "#/lib/use-kanji";
 
 type Search = { from?: JlptKey };
@@ -101,6 +104,7 @@ function KanjiView({
 	const meanings = id ?? k.en;
 	const proverbs = proverbsWith(k.c);
 	const { index } = useComponentIndex();
+	const [aids] = useReadingAids();
 
 	return (
 		<article className="flex flex-col gap-5">
@@ -129,7 +133,7 @@ function KanjiView({
 			</nav>
 
 			<header className="tile flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
-				<span className="grid h-36 w-36 shrink-0 place-items-center self-center rounded-[var(--radius-tile)] border-2 border-b-4 border-brand-line bg-brand-soft font-kanji text-[5.5rem] leading-none text-ink sm:self-auto">
+				<span className="grid h-36 w-36 shrink-0 place-items-center self-center rounded-[var(--radius-tile)] border-2 border-b-4 border-brand-line bg-brand-soft font-kojira text-[5.5rem] leading-none text-ink sm:self-auto">
 					{k.c}
 				</span>
 				<div className="flex min-w-0 flex-1 flex-col gap-2 text-center sm:text-left">
@@ -208,6 +212,8 @@ function KanjiView({
 				<ReadingCard title="Kun-yomi" note="Bacaan Jepang" items={k.kun} />
 			</div>
 
+			<Sentences ch={k.c} list={list} />
+
 			<Section title="Komponen">
 				<DecompositionSection k={k} list={list} index={index} />
 			</Section>
@@ -234,7 +240,7 @@ function KanjiView({
 			</Section>
 
 			{proverbs.length > 0 && (
-				<Section title="Peribahasa">
+				<Section title="Peribahasa" action={<ReadingAidsToggle />}>
 					<ul className="flex flex-col gap-3">
 						{proverbs.map((p) => (
 							<li
@@ -242,9 +248,12 @@ function KanjiView({
 								className="rounded-[var(--radius-tile)] bg-sunken p-4"
 							>
 								<p className="font-kanji text-xl font-bold leading-loose text-ink">
-									<Furigana segments={proverbFurigana(p)} />
+									<Furigana
+										segments={proverbFurigana(p)}
+										off={!aids.furigana}
+									/>
 								</p>
-								<p className="t-meta mt-0.5">{p.romaji}</p>
+								{aids.romaji && <p className="t-meta mt-0.5">{p.romaji}</p>}
 								<p className="mt-2 font-bold text-ink">{p.meaning.id}</p>
 							</li>
 						))}
@@ -255,10 +264,57 @@ function KanjiView({
 	);
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+/** Example sentences for the kanji, if the data has any. Hidden while loading and when empty. */
+function Sentences({ ch, list }: { ch: string; list: Kanji[] }) {
+	const items = useKotoba(ch);
+	const readingsOf = useMemo(() => readingsLookup(list), [list]);
+	const [aids] = useReadingAids();
+	if (!items?.length) return null;
+	return (
+		<Section title="Contoh kalimat" action={<ReadingAidsToggle />}>
+			<ul className="flex flex-col gap-3">
+				{items.map((e) => (
+					<li
+						key={e.kalimat}
+						className="rounded-[var(--radius-tile)] bg-sunken p-4"
+					>
+						<p
+							lang="ja"
+							className="font-kanji text-xl font-bold leading-loose text-ink"
+						>
+							<Furigana
+								segments={
+									sentenceFurigana(e, readingsOf) ?? [{ text: e.kalimat }]
+								}
+								mark={ch}
+								off={!aids.furigana}
+							/>
+						</p>
+						{aids.romaji && <p className="t-meta mt-0.5">{e.romaji}</p>}
+						<p className="mt-2 font-bold text-ink">{e.arti}</p>
+					</li>
+				))}
+			</ul>
+		</Section>
+	);
+}
+
+function Section({
+	title,
+	action,
+	children,
+}: {
+	title: string;
+	/** Controls shown at the right of the title. */
+	action?: ReactNode;
+	children: ReactNode;
+}) {
 	return (
 		<section className="tile p-5 sm:p-6">
-			<h2 className="t-section mb-4 text-ink">{title}</h2>
+			<div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+				<h2 className="t-section text-ink">{title}</h2>
+				{action}
+			</div>
 			{children}
 		</section>
 	);
