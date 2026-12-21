@@ -133,7 +133,7 @@ function KanjiView({
 			</nav>
 
 			<header className="tile flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
-				<span className="grid h-36 w-36 shrink-0 place-items-center self-center rounded-[var(--radius-tile)] border-2 border-b-4 border-brand-line bg-brand-soft font-kojira text-[5.5rem] leading-none text-ink sm:self-auto">
+				<span className="grid h-36 w-36 shrink-0 place-items-center self-center rounded-[var(--radius-tile)] border-2 border-b-4 border-brand-line bg-brand-soft font-kanji-serif text-[5.5rem] leading-none text-ink sm:self-auto">
 					{k.c}
 				</span>
 				<div className="flex min-w-0 flex-1 flex-col gap-2 text-center sm:text-left">

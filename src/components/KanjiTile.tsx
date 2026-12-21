@@ -55,7 +55,7 @@ export function KanjiTile({ k, from, viewed }: TileProps) {
 			}`}
 		>
 			<span
-				className={`font-kanji text-[2.5rem] leading-none ${viewed ? "text-brand-text" : "text-ink"}`}
+				className={`font-kanji-serif text-[2.5rem] leading-none ${viewed ? "text-brand-text" : "text-ink"}`}
 			>
 				{k.c}
 			</span>
