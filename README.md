@@ -1,8 +1,28 @@
-# Kojira
+<p align="center">
+  <img src="public/Red.svg" alt="Logo Kojira" width="140">
+</p>
+
+<h1 align="center">Kojira</h1>
+
+<p align="center"><a href="https://kojira.my.id">kojira.my.id</a></p>
 
 Kamus kanji Jepang untuk pelajar Indonesia. Spesifikasi lengkap ada di [PRD.md](./PRD.md).
 
 Dibangun dengan TanStack Start (React), Tailwind CSS v4, paket `kotowaza` untuk peribahasa, dan berkas `public/data/kanji.json` untuk kamus kanji.
+
+## Fitur
+
+- **Kamus kanji JLPT N5–N1**: telusuri per tingkat, atau cari lewat kanji, kana, romaji, arti Indonesia, maupun arti Inggris.
+- **Arti bahasa Indonesia** lebih dulu, plus on-yomi, kun-yomi, jumlah goresan, kelas, dan frekuensi.
+- **Suara bacaan**: dengarkan tiap cara baca kanji.
+- **Animasi urutan goresan** dari KanjiVG, dengan kontrol putar, langkah, dan kecepatan.
+- **Komponen dan jembatan keledai**: lihat bagian penyusun kanji, kanji lain yang memakai komponen yang sama, dan mnemonik. Kamu juga bisa menulis mnemonikmu sendiri.
+- **Hiragana dan katakana**: tabel huruf, catatan ejaan, huruf yang mirip dan sering tertukar, serta latihan menulis.
+- **Kuis menulis**: tulis kanji atau kana dengan tangan, lalu dapat skor bentuk, urutan, dan arah goresan langsung di perangkat. Soal diambil dari riwayat belajarmu, dengan tiga mode: Ingat, Bebas, dan Dipandu.
+- **Kuis pilihan ganda**: kanji acak dari tingkat JLPT pilihanmu. Tebak arti, kanji, atau cara bacanya.
+- **Kartu hafalan** untuk kanji dan peribahasa, dengan filter tingkat JLPT.
+- **Peribahasa Jepang** lengkap dengan furigana dan arti bahasa Indonesia.
+- **Tema terang dan gelap**. Progres disimpan di perangkat, tanpa perlu akun.
 
 ## Menjalankan
 
@@ -15,7 +35,7 @@ npm run preview    # uji build produksi
 
 ## Data kanji
 
-Kamus kanji ada di satu berkas statis, `public/data/kanji.json` (sekitar 2,9 MB). Peramban mengunduhnya sekali per sesi dan membagikannya ke semua halaman. Kamus ini dibuat dari sumber mentah oleh `scripts/build-data.mjs`:
+Kamus kanji ada di satu berkas statis, `public/data/kanji.json` (sekitar 2,9 MB). Perangkat mengunduhnya sekali per sesi dan membagikannya ke semua halaman. Kamus ini dibuat dari sumber mentah oleh `scripts/build-data.mjs`:
 
 - `scripts/data-src/kanjidic2.xml.gz`: KANJIDIC2 (EDRDG, CC BY-SA 4.0).
 - `scripts/data-src/kanji-data.json`: tingkat JLPT N5–N1 (Jonathan Waller, JLPT Resources).
