@@ -320,8 +320,24 @@
 .loader-a { animation: loader-a 1.2s ease-in-out infinite; }
 .loader-b { animation: loader-b 1.2s ease-in-out infinite; }
 
+/* Handwriting quiz: a wrong stroke shakes the pad once and fades out in red. */
+@keyframes pad-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.pad-shake { animation: pad-shake 320ms ease-out; }
+@keyframes pad-flash {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.pad-flash { animation: pad-flash 700ms ease-out forwards; }
+
 @media (prefers-reduced-motion: reduce) {
   .loader-a, .loader-b { animation: none; }
+  .pad-shake { animation: none; }
   .loader-b { opacity: 0; }
   .press,
   .progress > i {

@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check"
+    "check": "biome check",
+    "test": "bun test tests/"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

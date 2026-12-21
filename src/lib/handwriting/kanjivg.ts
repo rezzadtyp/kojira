@@ -1,0 +1,58 @@
+// Ground-truth strokes from KanjiVG, the files the stroke-order animation already uses.
+import { flattenPath, type Stroke } from "#/lib/handwriting/geometry";
+import { type Kanji, kanjiSvgUrl } from "#/lib/kanji";
+
+export type Reference = {
+	/** Path data per stroke, in order, for drawing. */
+	paths: string[];
+	/** The same strokes as dense polylines, for scoring. */
+	strokes: Stroke[];
+};
+
+const STROKE_PATH =
+	/<path\b[^>]*\bid="[^"]*-s(\d+)"[^>]*\bd="([^"]+)"|<path\b[^>]*\bd="([^"]+)"[^>]*\bid="[^"]*-s(\d+)"/g;
+
+/** Stroke paths from a KanjiVG SVG document, in stroke order. Pure, so it can be tested. */
+export function parseKanjiVg(svg: string): Reference | null {
+	const found: { n: number; d: string }[] = [];
+	for (const m of svg.matchAll(STROKE_PATH)) {
+		const n = Number(m[1] ?? m[4]);
+		const d = m[2] ?? m[3];
+		if (d) found.push({ n, d });
+	}
+	if (!found.length) return null;
+	const paths = found.sort((a, b) => a.n - b.n).map((f) => f.d);
+	const strokes = paths.map(flattenPath);
+	if (strokes.some((s) => s.length < 2)) return null;
+	return { paths, strokes };
+}
+
+const cache = new Map<string, Promise<Reference | null>>();
+
+/** Null when KanjiVG has no file for the kanji. Rejects on network errors (not cached). */
+export function loadReference(k: Kanji): Promise<Reference | null> {
+	const url = kanjiSvgUrl(k);
+	if (!url) return Promise.resolve(null);
+	let p = cache.get(url);
+	if (!p) {
+		p = fetch(url)
+			.then((r) => {
+				if (r.status === 404) return null;
+				if (!r.ok) throw new Error(String(r.status));
+				return r.text();
+			})
+			.then((t) => (t === null ? null : parseKanjiVg(t)))
+			.catch((e) => {
+				cache.delete(url);
+				throw e;
+			});
+		cache.set(url, p);
+	}
+	return p;
+}
+
+/** Start of a path, for start-point markers and order badges. */
+export function pathStart(d: string): { x: number; y: number } | null {
+	const m = /M\s*(-?[\d.]+)[\s,]*(-?[\d.]+)/i.exec(d);
+	return m ? { x: Number(m[1]), y: Number(m[2]) } : null;
+}

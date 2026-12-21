@@ -39,11 +39,12 @@ Kojira's look is **Playful Red**: a chunky, game-like learning app in red. It wa
 - `.chip` (+ `.is-on` or `aria-pressed="true"`): 40px choice pill; selected = `brand-strong` fill.
 - `.badge`: 24px level or info pill.
 - `.progress > i`: gold bar in a translucent track of the current text colour.
-- Navigation: top bar (logo, search, tabs on desktop, theme toggle); phones get a three-tab bottom bar. Active item = `brand-soft` fill + `brand-line` border + `brand-text`.
+- Navigation: top bar (logo, search, tabs on desktop, theme toggle); phones get a four-tab bottom bar (Kanji, Kartu, Kuis, Saya). Active item = `brand-soft` fill + `brand-line` border + `brand-text`.
 
 ## Motion
 
 - Presses: 90ms ease-out edge collapse.
+- Handwriting quiz: a wrong stroke shakes the pad (320ms, off with reduced motion) and fades out in red (700ms). Stroke verdicts use green / amber / purple / red, always with a text label.
 - The one authored moment is the flashcard flip: 450ms, slight overshoot (`cubic-bezier(0.34, 1.4, 0.64, 1)`).
 - Loader: `loader-1.svg` and `loader-2.svg` crossfade every 1.2s.
 - `prefers-reduced-motion` turns off press transitions, progress easing, the flip and the loader animation.

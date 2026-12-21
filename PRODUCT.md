@@ -29,6 +29,7 @@ Most kanji tools are built for English speakers. Kojira gives Indonesian meaning
 - Search: in the top navigation bar; results open in a dropdown.
 - Kanji detail: meaning, readings, stroke-order animation (KanjiVG), JLPT level, grade, frequency, proverbs containing the kanji, prev/next within a level.
 - Kartu: flip flashcards for kanji (translation on the front, kanji on the back) and for proverbs, filterable by JLPT level.
+- Kuis: handwriting quiz. Sessions of 5, 10 or 15 kanji drawn from the study history (opened or written kanji), weighted toward low scores and long gaps. The learner sees the meaning (readings and audio on request) and draws the kanji in one of three modes: Ingat (each stroke checked live, hint after 3 misses), Bebas (draw everything, then score) or Dipandu (ghost underlay). Scoring runs on the device against KanjiVG strokes: shape, order, direction and an overall 0–100; a kanji passes at 70. Attempts are kept per kanji in the browser for trends.
 - Saya: theme, progress reset, data credits.
 
 ## Capabilities and Constraints

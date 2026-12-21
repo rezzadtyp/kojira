@@ -1,16 +1,17 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Layers, Settings } from "lucide-react";
+import { BookOpen, Layers, PenLine, Settings } from "lucide-react";
 import type { ComponentType } from "react";
 import { SearchBox } from "#/components/SearchBox";
 import { ThemeToggle } from "#/components/ThemeToggle";
 
 const TABS: {
-	to: "/" | "/cards" | "/me";
+	to: "/" | "/cards" | "/quiz" | "/me";
 	label: string;
 	Icon: ComponentType<{ className?: string; strokeWidth?: number }>;
 }[] = [
 	{ to: "/", label: "Kanji", Icon: BookOpen },
 	{ to: "/cards", label: "Kartu", Icon: Layers },
+	{ to: "/quiz", label: "Kuis", Icon: PenLine },
 	{ to: "/me", label: "Saya", Icon: Settings },
 ];
 
@@ -59,7 +60,7 @@ export function AppNav() {
 				aria-label="Navigasi bawah"
 				className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-line bg-bg pb-[env(safe-area-inset-bottom)] md:hidden"
 			>
-				<div className="mx-auto grid max-w-md grid-cols-3 gap-2 px-3 py-2">
+				<div className="mx-auto grid max-w-md grid-cols-4 gap-2 px-3 py-2">
 					{TABS.map(({ to, label, Icon }) => (
 						<Link
 							key={to}

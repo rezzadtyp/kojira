@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTheme } from "#/components/ThemeToggle";
+import {
+	handwritingHistory,
+	useHandwritingHistory,
+	windowAverage,
+} from "#/lib/handwriting/history";
 import { prefs, type ThemePref } from "#/lib/prefs";
 
 export const Route = createFileRoute("/me")({
@@ -50,6 +55,8 @@ function SayaPage() {
 				</button>
 			</Section>
 
+			<HandwritingStats />
+
 			<Section title="Tampilan">
 				<div
 					role="radiogroup"
@@ -96,6 +103,56 @@ function SayaPage() {
 				</p>
 			</section>
 		</div>
+	);
+}
+
+const DAY = 86_400_000;
+
+/** Handwriting accuracy: this week against last week, from the quiz history on this device. */
+function HandwritingStats() {
+	const history = useHandwritingHistory();
+	const [now, setNow] = useState<number | null>(null);
+	useEffect(() => setNow(Date.now()), []);
+	const attempts = Object.values(history).reduce((n, a) => n + a.length, 0);
+	const week = now ? windowAverage(history, now - 7 * DAY, now + 1) : null;
+	const prev = now
+		? windowAverage(history, now - 14 * DAY, now - 7 * DAY)
+		: null;
+	const delta =
+		week?.avg != null && prev?.avg != null ? week.avg - prev.avg : null;
+
+	return (
+		<Section title="Latihan menulis">
+			{attempts === 0 ? (
+				<p className="font-bold text-ink-soft">
+					Belum ada latihan. Coba kuis menulis di tab Kuis.
+				</p>
+			) : (
+				<>
+					<p className="flex items-baseline gap-2">
+						<span className="text-[2.5rem] font-black leading-none tabular-nums text-brand">
+							{week?.avg ?? "–"}
+						</span>
+						<span className="font-extrabold text-ink">
+							skor rata-rata 7 hari terakhir
+						</span>
+					</p>
+					<p className="t-meta mt-2">
+						{delta === null
+							? `${attempts} kali menulis tercatat.`
+							: `${delta >= 0 ? "Naik" : "Turun"} ${Math.abs(delta)} dari minggu sebelumnya · ${attempts} kali menulis tercatat.`}
+					</p>
+				</>
+			)}
+			<button
+				type="button"
+				disabled={attempts === 0}
+				onClick={() => handwritingHistory.reset()}
+				className="btn press mt-4"
+			>
+				Reset riwayat menulis
+			</button>
+		</Section>
 	);
 }
 

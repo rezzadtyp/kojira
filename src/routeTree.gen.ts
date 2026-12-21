@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CardsRouteImport } from './routes/cards'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BrowseIndexRouteImport } from './routes/browse/index'
@@ -31,6 +32,11 @@ const CardsRoute = CardsRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/me': typeof MeRoute
+  '/quiz': typeof QuizRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/me': typeof MeRoute
+  '/quiz': typeof QuizRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/me': typeof MeRoute
+  '/quiz': typeof QuizRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cards'
     | '/me'
+    | '/quiz'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/browse/$level'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cards'
     | '/me'
+    | '/quiz'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/browse/$level'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cards'
     | '/me'
+    | '/quiz'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/browse/$level'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CardsRoute: typeof CardsRoute
   MeRoute: typeof MeRoute
+  QuizRoute: typeof QuizRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BrowseLevelRoute: typeof BrowseLevelRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CardsRoute: CardsRoute,
   MeRoute: MeRoute,
+  QuizRoute: QuizRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BrowseLevelRoute: BrowseLevelRoute,
