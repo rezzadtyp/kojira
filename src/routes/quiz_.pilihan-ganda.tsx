@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, X } from "lucide-react";
+import {
+	ArrowRightIcon,
+	CheckIcon,
+	XMarkIcon,
+} from "@heroicons/react/24/outline";
 import {
 	type ReactNode,
 	useCallback,
@@ -355,9 +359,9 @@ function Run({
 						>
 							<span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-sunken text-sm font-black text-ink-soft">
 								{done && right ? (
-									<Check className="h-4 w-4 text-n5-edge" strokeWidth={3.5} />
+									<CheckIcon className="h-4 w-4 text-n5-edge" strokeWidth={3.5} />
 								) : done && j === picked ? (
-									<X className="h-4 w-4" strokeWidth={3.5} />
+									<XMarkIcon className="h-4 w-4" strokeWidth={3.5} />
 								) : (
 									j + 1
 								)}
@@ -377,7 +381,7 @@ function Run({
 						onClick={() => onPick(picked)}
 					>
 						{i === total - 1 ? "Lihat hasil" : "Lanjut"}
-						<ArrowRight className="h-4 w-4" strokeWidth={3} />
+						<ArrowRightIcon className="h-4 w-4" strokeWidth={3} />
 					</button>
 				</Feedback>
 			)}
@@ -531,15 +535,19 @@ function Summary({
 									</span>
 								</span>
 								{ok ? (
-									<Check
+									<CheckIcon
 										className="h-6 w-6 shrink-0 text-n5-edge"
 										strokeWidth={3.5}
+										role="img"
+										aria-hidden={false}
 										aria-label="Benar"
 									/>
 								) : (
-									<X
+									<XMarkIcon
 										className="h-6 w-6 shrink-0 text-brand-text"
 										strokeWidth={3.5}
+										role="img"
+										aria-hidden={false}
 										aria-label="Salah"
 									/>
 								)}

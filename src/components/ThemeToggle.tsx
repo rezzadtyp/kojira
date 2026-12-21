@@ -1,11 +1,15 @@
-import { Monitor, Moon, Sun } from "lucide-react";
+import {
+	ComputerDesktopIcon,
+	MoonIcon,
+	SunIcon,
+} from "@heroicons/react/24/outline";
 import { useCallback, useEffect, useState } from "react";
 import { prefs, type ThemePref } from "#/lib/prefs";
 
-const META: Record<ThemePref, { label: string; Icon: typeof Sun }> = {
-	system: { label: "Tema: ikuti sistem", Icon: Monitor },
-	light: { label: "Tema: terang", Icon: Sun },
-	dark: { label: "Tema: gelap", Icon: Moon },
+const META: Record<ThemePref, { label: string; Icon: typeof SunIcon }> = {
+	system: { label: "Tema: ikuti sistem", Icon: ComputerDesktopIcon },
+	light: { label: "Tema: terang", Icon: SunIcon },
+	dark: { label: "Tema: gelap", Icon: MoonIcon },
 };
 const ORDER: ThemePref[] = ["system", "light", "dark"];
 

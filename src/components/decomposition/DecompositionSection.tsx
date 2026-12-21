@@ -1,5 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Ear, Lightbulb, Pencil, RotateCcw, X } from "lucide-react";
+import {
+	ArrowPathIcon,
+	LightBulbIcon,
+	PencilIcon,
+	SpeakerWaveIcon,
+	XMarkIcon,
+} from "@heroicons/react/24/outline";
 import { type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { Loader } from "#/components/Loader";
 import { draftMnemonic } from "#/lib/decomposition/draft";
@@ -359,7 +365,7 @@ function ComponentPanel({
 					className="btn btn-icon press !h-9 !w-9 shrink-0"
 					aria-label="Tutup detail komponen"
 				>
-					<X className="h-4 w-4" strokeWidth={3} />
+					<XMarkIcon className="h-4 w-4" strokeWidth={3} />
 				</button>
 			</div>
 
@@ -451,14 +457,14 @@ function Mnemonic({
 							className="btn press"
 							onClick={() => setEditing(true)}
 						>
-							<Pencil className="h-4 w-4" strokeWidth={3} /> Ubah
+							<PencilIcon className="h-4 w-4" strokeWidth={3} /> Ubah
 						</button>
 						<button
 							type="button"
 							className="btn press"
 							onClick={() => userMnemonics.reset(k.c)}
 						>
-							<RotateCcw className="h-4 w-4" strokeWidth={3} />
+							<ArrowPathIcon className="h-4 w-4" strokeWidth={3} />
 							{hasDefault ? "Kembali ke bawaan" : "Hapus"}
 						</button>
 					</div>
@@ -488,7 +494,7 @@ function Mnemonic({
 						className="btn press self-start"
 						onClick={() => setEditing(true)}
 					>
-						<Pencil className="h-4 w-4" strokeWidth={3} /> Tulis versiku
+						<PencilIcon className="h-4 w-4" strokeWidth={3} /> Tulis versiku
 					</button>
 				</>
 			)}
@@ -531,11 +537,11 @@ function DefaultCues({ d }: { d: KanjiDecomposition }) {
 const CUE = {
 	meaning: {
 		label: "Arti",
-		Icon: Lightbulb,
+		Icon: LightBulbIcon,
 		tone: "border-brand-line bg-brand-soft",
 	},
-	reading: { label: "Bacaan", Icon: Ear, tone: "border-line bg-sunken" },
-	mine: { label: "Versimu", Icon: Pencil, tone: "border-gold-edge bg-gold/15" },
+	reading: { label: "Bacaan", Icon: SpeakerWaveIcon, tone: "border-line bg-sunken" },
+	mine: { label: "Versimu", Icon: PencilIcon, tone: "border-gold-edge bg-gold/15" },
 } as const;
 
 /** A labelled cue; meaning and reading cues look different, and the label says which is which. */

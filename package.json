@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource/m-plus-rounded-1c": "^5.3.1",
+    "@heroicons/react": "^2.2.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-router": "1.171.0",
@@ -29,7 +30,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "kotowaza": "^1.0.1",
-    "lucide-react": "^0.577.0",
     "nitro": "3.0.260610-beta",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

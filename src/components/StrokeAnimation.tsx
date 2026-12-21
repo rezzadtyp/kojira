@@ -1,4 +1,10 @@
-import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
+import {
+	ArrowPathIcon,
+	BackwardIcon,
+	ForwardIcon,
+	PauseIcon,
+	PlayIcon,
+} from "@heroicons/react/24/outline";
 import { useEffect, useRef, useState } from "react";
 import { Loader } from "#/components/Loader";
 
@@ -294,7 +300,7 @@ export function StrokeAnimation({
 							aria-label="Goresan sebelumnya"
 							disabled={cursor.current <= 0}
 						>
-							<SkipBack className="h-5 w-5" />
+							<BackwardIcon className="h-5 w-5" />
 						</button>
 						{playing ? (
 							<button
@@ -303,7 +309,7 @@ export function StrokeAnimation({
 								onClick={pause}
 								aria-label="Jeda"
 							>
-								<Pause className="h-6 w-6" />
+								<PauseIcon className="h-6 w-6" />
 							</button>
 						) : (
 							<button
@@ -312,7 +318,7 @@ export function StrokeAnimation({
 								onClick={play}
 								aria-label="Putar goresan"
 							>
-								<Play className="h-6 w-6" />
+								<PlayIcon className="h-6 w-6" />
 							</button>
 						)}
 						<button
@@ -322,7 +328,7 @@ export function StrokeAnimation({
 							aria-label="Goresan berikutnya"
 							disabled={cursor.current >= total.current}
 						>
-							<SkipForward className="h-5 w-5" />
+							<ForwardIcon className="h-5 w-5" />
 						</button>
 						<button
 							type="button"
@@ -330,7 +336,7 @@ export function StrokeAnimation({
 							onClick={replay}
 							aria-label="Ulangi"
 						>
-							<RotateCcw className="h-5 w-5" />
+							<ArrowPathIcon className="h-5 w-5" />
 						</button>
 					</div>
 

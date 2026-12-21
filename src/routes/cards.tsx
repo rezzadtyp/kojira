@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
+import {
+	ArrowsRightLeftIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
+} from "@heroicons/react/24/outline";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Furigana } from "#/components/Furigana";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
@@ -187,14 +191,14 @@ function KartuPage() {
 							aria-label="Kartu sebelumnya"
 							className="btn btn-icon press"
 						>
-							<ChevronLeft className="h-6 w-6" strokeWidth={3} />
+							<ChevronLeftIcon className="h-6 w-6" strokeWidth={3} />
 						</button>
 						<button
 							type="button"
 							onClick={() => setSeed((s) => s + 1)}
 							className="btn press"
 						>
-							<Shuffle className="h-4 w-4" strokeWidth={3} /> Acak ulang
+							<ArrowsRightLeftIcon className="h-4 w-4" strokeWidth={3} /> Acak ulang
 						</button>
 						<button
 							type="button"
@@ -202,7 +206,7 @@ function KartuPage() {
 							aria-label="Kartu berikutnya"
 							className="btn btn-primary btn-icon press"
 						>
-							<ChevronRight className="h-6 w-6" strokeWidth={3} />
+							<ChevronRightIcon className="h-6 w-6" strokeWidth={3} />
 						</button>
 					</div>
 					{card.char && (

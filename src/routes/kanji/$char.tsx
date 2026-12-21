@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { type ReactNode, useEffect } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
 import { DecompositionSection } from "#/components/decomposition/DecompositionSection";
@@ -114,7 +114,7 @@ function KanjiView({
 					className="btn btn-icon press shrink-0"
 					aria-label="Kembali ke daftar kanji"
 				>
-					<ArrowLeft className="h-5 w-5" strokeWidth={3} />
+					<ArrowLeftIcon className="h-5 w-5" strokeWidth={3} />
 				</Link>
 				{JLPT_KEYS.filter((lv) => lv !== "other").map((lv) => (
 					<Link
@@ -175,7 +175,7 @@ function KanjiView({
 							search={{ from }}
 							className="btn press w-full"
 						>
-							<ArrowLeft className="h-4 w-4" strokeWidth={3} />
+							<ArrowLeftIcon className="h-4 w-4" strokeWidth={3} />
 							<span className="font-kanji text-lg normal-case">{prev.c}</span>
 						</Link>
 					) : (
@@ -190,7 +190,7 @@ function KanjiView({
 						>
 							Berikutnya
 							<span className="font-kanji text-lg normal-case">{next.c}</span>
-							<ArrowRight className="h-4 w-4" strokeWidth={3} />
+							<ArrowRightIcon className="h-4 w-4" strokeWidth={3} />
 						</Link>
 					) : (
 						<span />

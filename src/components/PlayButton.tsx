@@ -1,4 +1,4 @@
-import { Volume2, VolumeX } from "lucide-react";
+import { SpeakerWaveIcon, SpeakerXMarkIcon } from "@heroicons/react/24/outline";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { playReading } from "#/lib/pronunciation";
 import { kanaToRomaji } from "#/lib/romaji";
@@ -32,7 +32,7 @@ export function PlayButton({
 		audio.current = started;
 	};
 
-	const Icon = status === "failed" ? VolumeX : Volume2;
+	const Icon = status === "failed" ? SpeakerXMarkIcon : SpeakerWaveIcon;
 	const name = `${reading} (${kanaToRomaji(reading)})`;
 	return (
 		<button

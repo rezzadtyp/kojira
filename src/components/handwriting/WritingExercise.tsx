@@ -1,11 +1,11 @@
 import {
-	ArrowRight,
-	Eraser,
-	Lightbulb,
-	RotateCcw,
-	SkipForward,
-	Undo2,
-} from "lucide-react";
+	ArrowPathIcon,
+	ArrowRightIcon,
+	ArrowUturnLeftIcon,
+	ForwardIcon,
+	LightBulbIcon,
+	TrashIcon,
+} from "@heroicons/react/24/outline";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import {
 	Ghost,
@@ -284,7 +284,7 @@ export function WritingExercise({
 							disabled={!strokes.length}
 							onClick={undo}
 						>
-							<Undo2 className="h-5 w-5" strokeWidth={2.5} />
+							<ArrowUturnLeftIcon className="h-5 w-5" strokeWidth={2.5} />
 						</button>
 						<button
 							type="button"
@@ -293,7 +293,7 @@ export function WritingExercise({
 							disabled={!strokes.length}
 							onClick={clear}
 						>
-							<Eraser className="h-5 w-5" strokeWidth={2.5} />
+							<TrashIcon className="h-5 w-5" strokeWidth={2.5} />
 						</button>
 						<button
 							type="button"
@@ -304,7 +304,7 @@ export function WritingExercise({
 							}
 							onClick={() => showHint(strokes.length)}
 						>
-							<Lightbulb className="h-5 w-5" strokeWidth={2.5} />
+							<LightBulbIcon className="h-5 w-5" strokeWidth={2.5} />
 						</button>
 						<button
 							type="button"
@@ -312,7 +312,7 @@ export function WritingExercise({
 							aria-label="Lewati soal ini"
 							onClick={skip}
 						>
-							<SkipForward className="h-5 w-5" strokeWidth={2.5} />
+							<ForwardIcon className="h-5 w-5" strokeWidth={2.5} />
 						</button>
 					</div>
 				</div>
@@ -321,7 +321,7 @@ export function WritingExercise({
 			{done ? (
 				<div className="flex items-center justify-between gap-2">
 					<button type="button" className="btn press" onClick={retry}>
-						<RotateCcw className="h-4 w-4" strokeWidth={3} /> Tulis lagi
+						<ArrowPathIcon className="h-4 w-4" strokeWidth={3} /> Tulis lagi
 					</button>
 					{onDone && (
 						<button
@@ -330,7 +330,7 @@ export function WritingExercise({
 							onClick={() => answer && onDone(answer)}
 						>
 							{last ? "Lihat hasil" : "Lanjut"}{" "}
-							<ArrowRight className="h-4 w-4" strokeWidth={3} />
+							<ArrowRightIcon className="h-4 w-4" strokeWidth={3} />
 						</button>
 					)}
 				</div>

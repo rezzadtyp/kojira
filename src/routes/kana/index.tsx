@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PenLine } from "lucide-react";
+import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import { LevelTabs } from "#/components/LevelView";
 import {
 	type HandwritingHistory,
@@ -91,7 +91,7 @@ function KanaChart() {
 						search={{ materi: script }}
 						className="btn press shrink-0"
 					>
-						<PenLine className="h-4 w-4" strokeWidth={3} /> Latihan menulis
+						<PencilSquareIcon className="h-4 w-4" strokeWidth={3} /> Latihan menulis
 					</Link>
 				</div>
 				<div

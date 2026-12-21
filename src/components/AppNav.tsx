@@ -1,5 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Layers, PenLine, Settings } from "lucide-react";
+import {
+	BookOpenIcon,
+	Cog6ToothIcon,
+	PencilSquareIcon,
+	RectangleStackIcon,
+} from "@heroicons/react/24/outline";
 import type { ComponentType } from "react";
 import { SearchBox } from "#/components/SearchBox";
 import { ThemeToggle } from "#/components/ThemeToggle";
@@ -9,10 +14,10 @@ const TABS: {
 	label: string;
 	Icon: ComponentType<{ className?: string; strokeWidth?: number }>;
 }[] = [
-	{ to: "/", label: "Kanji", Icon: BookOpen },
-	{ to: "/cards", label: "Kartu", Icon: Layers },
-	{ to: "/quiz", label: "Kuis", Icon: PenLine },
-	{ to: "/me", label: "Saya", Icon: Settings },
+	{ to: "/", label: "Kanji", Icon: BookOpenIcon },
+	{ to: "/cards", label: "Kartu", Icon: RectangleStackIcon },
+	{ to: "/quiz", label: "Kuis", Icon: PencilSquareIcon },
+	{ to: "/me", label: "Saya", Icon: Cog6ToothIcon },
 ];
 
 /** Top bar: logo, search, tabs (desktop) and theme. Phones get the tabs as a bottom bar. */

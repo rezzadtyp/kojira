@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TrendingDown, TrendingUp } from "lucide-react";
+import {
+	ArrowTrendingDownIcon,
+	ArrowTrendingUpIcon,
+} from "@heroicons/react/24/outline";
 import { useEffect, useMemo, useState } from "react";
 import { LevelBadge, levelKeyOf, meaningLine } from "#/components/KanjiTile";
 import { Loader } from "#/components/Loader";
@@ -687,7 +690,7 @@ function Summary({
 
 function Trend({ delta }: { delta: number }) {
 	if (delta === 0) return <span> · sama seperti sebelumnya</span>;
-	const Icon = delta > 0 ? TrendingUp : TrendingDown;
+	const Icon = delta > 0 ? ArrowTrendingUpIcon : ArrowTrendingDownIcon;
 	return (
 		<span className="inline-flex items-center gap-1">
 			{" "}

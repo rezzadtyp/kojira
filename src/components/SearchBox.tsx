@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Search, X } from "lucide-react";
+import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LevelBadge, levelKeyOf, meaningLine } from "#/components/KanjiTile";
 import { type Hit, search } from "#/lib/kanji";
@@ -8,7 +8,7 @@ import { useKanji } from "#/lib/use-kanji";
 
 const MAX_HITS = 8;
 
-/** Search in the nav bar. Results open in a dropdown panel, not a new page. */
+/** MagnifyingGlassIcon in the nav bar. Results open in a dropdown panel, not a new page. */
 export function SearchBox() {
 	const { list, error } = useKanji();
 	const [q, setQ] = useState("");
@@ -36,7 +36,7 @@ export function SearchBox() {
 	return (
 		<div ref={box} className="relative min-w-0 flex-1 max-w-md">
 			<label className="flex h-11 items-center gap-2 rounded-2xl border-2 border-line bg-sunken px-3.5 transition-colors focus-within:border-brand focus-within:bg-surface">
-				<Search className="h-5 w-5 shrink-0 text-ink-soft" strokeWidth={2.5} aria-hidden />
+				<MagnifyingGlassIcon className="h-5 w-5 shrink-0 text-ink-soft" strokeWidth={2.5} aria-hidden />
 				<span className="sr-only">Cari kanji</span>
 				<input
 					value={q}
@@ -68,7 +68,7 @@ export function SearchBox() {
 						aria-label="Hapus pencarian"
 						className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-line text-ink-soft"
 					>
-						<X className="h-4 w-4" strokeWidth={3} />
+						<XMarkIcon className="h-4 w-4" strokeWidth={3} />
 					</button>
 				)}
 			</label>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { type ReactNode, useState } from "react";
 import { StrokeAnimation } from "#/components/StrokeAnimation";
 import { WritingExercise } from "#/components/handwriting/WritingExercise";
@@ -94,15 +94,15 @@ function KanaView({ k }: { k: Kana }) {
 					className="btn press shrink-0"
 					aria-label={`Kembali ke tabel ${SCRIPT_LABEL[k.script].toLowerCase()}`}
 				>
-					<ArrowLeft className="h-5 w-5" strokeWidth={3} /> Tabel{" "}
+					<ArrowLeftIcon className="h-5 w-5" strokeWidth={3} /> Tabel{" "}
 					{SCRIPT_LABEL[k.script].toLowerCase()}
 				</Link>
 				<div className="flex gap-2">
 					<Step to={prev} label="Huruf sebelumnya">
-						<ArrowLeft className="h-5 w-5" strokeWidth={3} />
+						<ArrowLeftIcon className="h-5 w-5" strokeWidth={3} />
 					</Step>
 					<Step to={next} label="Huruf berikutnya">
-						<ArrowRight className="h-5 w-5" strokeWidth={3} />
+						<ArrowRightIcon className="h-5 w-5" strokeWidth={3} />
 					</Step>
 				</div>
 			</nav>
