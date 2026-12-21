@@ -9,7 +9,9 @@ import { useEffect, useRef, useState } from "react";
 import { Loader } from "#/components/Loader";
 
 // Stroke-order animation (PRD §6.2 E, A-1..A-7). KanjiVG paths are drawn one after another
-// with the Web Animations API on stroke-dashoffset, so there is no canvas or video.
+// by moving stroke-dashoffset, so there is no canvas or video. One requestAnimationFrame
+// clock drives every stroke: separate Web Animations drifted apart on iOS Safari, where
+// some strokes appeared all at once instead of being drawn.
 
 const STROKE_MS = 650;
 const PALETTE = [
@@ -36,10 +38,12 @@ export function StrokeAnimation({
 	noun?: string;
 }) {
 	const host = useRef<HTMLDivElement>(null);
-	const anims = useRef<Animation[]>([]);
+	const strokes = useRef<{ path: SVGPathElement; len: number }[]>([]);
 	const total = useRef(0);
 	const cursor = useRef(0); // current time in ms along the whole timeline
 	const frame = useRef(0); // requestAnimationFrame id while playing
+	const last = useRef(0); // timestamp of the previous frame while playing
+	const speedRef = useRef(1);
 
 	const [phase, setPhase] = useState<Phase>(url ? "loading" : "none");
 	const [strokeCount, setStrokeCount] = useState(0);
@@ -84,16 +88,15 @@ export function StrokeAnimation({
 
 		return () => {
 			alive = false;
-			anims.current.forEach((a) => a.cancel());
-			anims.current = [];
+			cancelAnimationFrame(frame.current);
+			strokes.current = [];
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [url, char, noun]);
 
 	// Build the per-stroke animations after the SVG is in the DOM.
 	function setupStrokes(svg: SVGSVGElement) {
-		anims.current.forEach((a) => a.cancel());
-		anims.current = [];
+		cancelAnimationFrame(frame.current);
 
 		const paths = [...svg.querySelectorAll("path")]
 			.filter((p) => /-s\d+$/.test(p.id))
@@ -143,25 +146,10 @@ export function StrokeAnimation({
 
 		const motion = reduced();
 		total.current = paths.length * STROKE_MS;
-		paths.forEach((p, i) => {
-			const len = p.getTotalLength();
-			p.style.strokeDasharray = `${len} ${len}`;
-			if (motion) {
-				p.style.strokeDashoffset = "0";
-				return;
-			}
-			p.style.strokeDashoffset = `${len}`;
-			const a = p.animate(
-				[{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
-				{
-					duration: STROKE_MS,
-					delay: i * STROKE_MS,
-					fill: "both",
-					easing: "ease-in-out",
-				},
-			);
-			a.pause();
-			anims.current.push(a);
+		strokes.current = paths.map((path) => {
+			const len = path.getTotalLength();
+			path.style.strokeDasharray = `${len} ${len}`;
+			return { path, len };
 		});
 
 		setStrokeCount(paths.length);
@@ -171,47 +159,42 @@ export function StrokeAnimation({
 		apply(cursor.current);
 	}
 
+	/** Draws every stroke as it should look at time `t` on the timeline. */
 	function apply(t: number) {
 		cursor.current = Math.max(0, Math.min(total.current, t));
-		anims.current.forEach((a) => {
-			a.pause();
-			a.currentTime = cursor.current;
+		strokes.current.forEach(({ path, len }, i) => {
+			const p = Math.max(0, Math.min(1, cursor.current / STROKE_MS - i));
+			path.style.strokeDashoffset = String(len * (1 - easeInOut(p)));
 		});
 		// Strokes started so far: 0 at the beginning, n once stroke n has begun.
 		setCurrent(Math.ceil(cursor.current / STROKE_MS));
 	}
 
 	function play() {
-		if (phase !== "ready" || !anims.current.length) return;
+		if (phase !== "ready" || !strokes.current.length) return;
+		// Reduced motion: show the finished kanji; the step buttons still go stroke by stroke.
+		if (reduced()) return apply(total.current);
 		if (cursor.current >= total.current) apply(0);
-		anims.current.forEach((a) => {
-			a.playbackRate = speed;
-			a.play();
-		});
 		setPlaying(true);
 		cancelAnimationFrame(frame.current);
+		last.current = performance.now();
 		frame.current = requestAnimationFrame(tick);
-		const last = anims.current[anims.current.length - 1]!;
-		last.onfinish = () => {
-			cancelAnimationFrame(frame.current);
-			cursor.current = total.current;
-			setPlaying(false);
-			setCurrent(anims.current.length);
-		};
 	}
 
-	// While playing, follow the timeline so the stroke counter and step buttons stay in sync.
-	function tick() {
-		const t = Number(anims.current[0]?.currentTime ?? 0);
-		cursor.current = Math.min(t, total.current);
-		setCurrent(Math.ceil(cursor.current / STROKE_MS));
+	// Advance by real elapsed time, so a slow frame delays the drawing instead of skipping strokes.
+	function tick(now: number) {
+		const dt = Math.min(now - last.current, 100);
+		last.current = now;
+		apply(cursor.current + Math.max(0, dt) * speedRef.current);
+		if (cursor.current >= total.current) {
+			setPlaying(false);
+			return;
+		}
 		frame.current = requestAnimationFrame(tick);
 	}
 
 	function pause() {
 		cancelAnimationFrame(frame.current);
-		anims.current.forEach((a) => a.pause());
-		cursor.current = Number(anims.current[0]?.currentTime ?? cursor.current);
 		setPlaying(false);
 	}
 
@@ -227,8 +210,10 @@ export function StrokeAnimation({
 
 	// Speed applies to whatever is running.
 	useEffect(() => {
-		anims.current.forEach((a) => (a.playbackRate = speed));
+		speedRef.current = speed;
 	}, [speed]);
+
+	useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
 	// Toggle numbers and markers via DOM visibility, which is cheap.
 	useEffect(() => {
@@ -248,8 +233,7 @@ export function StrokeAnimation({
 	}, [markers, phase]);
 
 	const step = (dir: 1 | -1) => {
-		setPlaying(false);
-		anims.current.forEach((a) => a.pause());
+		pause();
 		const idx = Math.floor(cursor.current / STROKE_MS);
 		// Step forward to the end of the next stroke; step back to the start of the current one, or the previous one if already at its start.
 		const atStart = cursor.current % STROKE_MS === 0;
@@ -380,6 +364,11 @@ export function StrokeAnimation({
 			)}
 		</div>
 	);
+}
+
+/** CSS ease-in-out, close enough: slow start, slow finish. */
+function easeInOut(t: number): number {
+	return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 }
 
 function strokeIndex(p: Element): number {
