@@ -1,5 +1,5 @@
 // Fake handwriting for tests: the same kanji written in a different personal style.
-import { centroid, pathLength, resample, type Stroke } from "#/lib/handwriting/geometry";
+import { centroid, loopCount, pathLength, resample, type Stroke } from "#/lib/handwriting/geometry";
 
 export function seeded(seed = 1) {
 	let a = seed;
@@ -68,7 +68,11 @@ export function stylize(
 		// Stroke drift: full for long strokes; small strokes are placed more carefully.
 		const driftScale = groups.length ? Math.min(1, Math.max(0.35, pathLength(raw) / 45)) : 1;
 		let s = resample(raw, 28);
-		if (r() < style.dropHook) s = resample(s.slice(0, Math.round(s.length * 0.8)), 28);
+		// Hooks and flicks get left off, but not loops: ぬ without its loop is め.
+		if (r() < style.dropHook) {
+			const cut = resample(s.slice(0, Math.round(s.length * 0.8)), 28);
+			if (loopCount(cut) === loopCount(s)) s = cut;
+		}
 		const c = centroid(s);
 		const k = 1 + u(style.stretch);
 		const th = (u(style.tilt) * Math.PI) / 180;

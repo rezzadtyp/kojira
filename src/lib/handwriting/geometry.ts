@@ -323,6 +323,34 @@ export function straightness(s: Stroke): number {
 	return len < 1 ? 1 : dist(c[0]!, c[c.length - 1]!) / len;
 }
 
+function segmentsCross(a: Pt, b: Pt, c: Pt, d: Pt): boolean {
+	const den = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
+	if (Math.abs(den) < 1e-9) return false;
+	const t = ((c.x - a.x) * (d.y - c.y) - (c.y - a.y) * (d.x - c.x)) / den;
+	const u = ((c.x - a.x) * (b.y - a.y) - (c.y - a.y) * (b.x - a.x)) / den;
+	return t > 0 && t < 1 && u > 0 && u < 1;
+}
+
+/**
+ * Closed loops in a stroke, such as the curl at the end of ぬ or ね: places where the stroke
+ * crosses itself around a stretch of at least 8 units and a tenth of its length. Smaller
+ * crossings are tremor, not loops.
+ */
+export function loopCount(s: Stroke): number {
+	const p = resample(s, SAMPLES);
+	const step = pathLength(p) / (p.length - 1);
+	const min = Math.max(8, 0.1 * pathLength(p));
+	let n = 0;
+	for (let i = 0; i < p.length - 1; i++)
+		for (let j = i + 2; j < p.length - 1; j++)
+			if (
+				(j - i) * step >= min &&
+				segmentsCross(p[i]!, p[i + 1]!, p[j]!, p[j + 1]!)
+			)
+				n++;
+	return n;
+}
+
 export type Similarity = { scale: number; tx: number; ty: number };
 
 /**

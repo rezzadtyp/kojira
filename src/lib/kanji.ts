@@ -177,3 +177,9 @@ const KANJIVG_BASE =
 export function kanjiSvgUrl(k: Kanji): string | null {
 	return k.cp && k.svg ? `${KANJIVG_BASE}/${k.cp}.svg` : null;
 }
+
+/** KanjiVG file of any single character, kana included (file names are 5-digit hex code points). */
+export function strokeSvgUrl(ch: string): string {
+	const cp = ch.codePointAt(0)?.toString(16).padStart(5, "0") ?? "";
+	return `${KANJIVG_BASE}/${cp}.svg`;
+}

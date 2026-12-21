@@ -18,6 +18,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BrowseIndexRouteImport } from './routes/browse/index'
 import { Route as BrowseLevelRouteImport } from './routes/browse/$level'
 import { Route as ComponentCharRouteImport } from './routes/component/$char'
+import { Route as KanaIndexRouteImport } from './routes/kana/index'
+import { Route as KanaCharRouteImport } from './routes/kana/$char'
 import { Route as KanjiCharRouteImport } from './routes/kanji/$char'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +67,16 @@ const ComponentCharRoute = ComponentCharRouteImport.update({
   path: '/component/$char',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KanaIndexRoute = KanaIndexRouteImport.update({
+  id: '/kana/',
+  path: '/kana/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KanaCharRoute = KanaCharRouteImport.update({
+  id: '/kana/$char',
+  path: '/kana/$char',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KanjiCharRoute = KanjiCharRouteImport.update({
   id: '/kanji/$char',
   path: '/kanji/$char',
@@ -80,8 +92,10 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
   '/component/$char': typeof ComponentCharRoute
+  '/kana/$char': typeof KanaCharRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse/': typeof BrowseIndexRoute
+  '/kana/': typeof KanaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,8 +106,10 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
   '/component/$char': typeof ComponentCharRoute
+  '/kana/$char': typeof KanaCharRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse': typeof BrowseIndexRoute
+  '/kana': typeof KanaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,8 +121,10 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/browse/$level': typeof BrowseLevelRoute
   '/component/$char': typeof ComponentCharRoute
+  '/kana/$char': typeof KanaCharRoute
   '/kanji/$char': typeof KanjiCharRoute
   '/browse/': typeof BrowseIndexRoute
+  '/kana/': typeof KanaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -119,8 +137,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/browse/$level'
     | '/component/$char'
+    | '/kana/$char'
     | '/kanji/$char'
     | '/browse/'
+    | '/kana/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -131,8 +151,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/browse/$level'
     | '/component/$char'
+    | '/kana/$char'
     | '/kanji/$char'
     | '/browse'
+    | '/kana'
   id:
     | '__root__'
     | '/'
@@ -143,8 +165,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/browse/$level'
     | '/component/$char'
+    | '/kana/$char'
     | '/kanji/$char'
     | '/browse/'
+    | '/kana/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -156,8 +180,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BrowseLevelRoute: typeof BrowseLevelRoute
   ComponentCharRoute: typeof ComponentCharRoute
+  KanaCharRoute: typeof KanaCharRoute
   KanjiCharRoute: typeof KanjiCharRoute
   BrowseIndexRoute: typeof BrowseIndexRoute
+  KanaIndexRoute: typeof KanaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -225,6 +251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComponentCharRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kana/': {
+      id: '/kana/'
+      path: '/kana'
+      fullPath: '/kana/'
+      preLoaderRoute: typeof KanaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kana/$char': {
+      id: '/kana/$char'
+      path: '/kana/$char'
+      fullPath: '/kana/$char'
+      preLoaderRoute: typeof KanaCharRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kanji/$char': {
       id: '/kanji/$char'
       path: '/kanji/$char'
@@ -244,8 +284,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BrowseLevelRoute: BrowseLevelRoute,
   ComponentCharRoute: ComponentCharRoute,
+  KanaCharRoute: KanaCharRoute,
   KanjiCharRoute: KanjiCharRoute,
   BrowseIndexRoute: BrowseIndexRoute,
+  KanaIndexRoute: KanaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

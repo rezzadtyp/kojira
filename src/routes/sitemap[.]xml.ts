@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { KANA } from "#/lib/kana";
 import { JLPT_KEYS, type Kanji } from "#/lib/kanji";
 import { SITE_URL } from "#/lib/site";
 
@@ -25,6 +26,10 @@ export const Route = createFileRoute("/sitemap.xml")({
 				const urls = [
 					urlEntry(`${origin}/`, 1, "weekly"),
 					urlEntry(`${origin}/cards`, 0.6),
+					urlEntry(`${origin}/kana`, 0.9),
+					...KANA.filter((k) => k.group !== "yoon").map((k) =>
+						urlEntry(`${origin}/kana/${encodeURIComponent(k.c)}`, 0.6),
+					),
 					...JLPT_KEYS.map((lv) =>
 						urlEntry(`${origin}/browse/${lv}`, 0.8, "weekly"),
 					),

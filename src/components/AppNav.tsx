@@ -18,10 +18,10 @@ const TABS: {
 /** Top bar: logo, search, tabs (desktop) and theme. Phones get the tabs as a bottom bar. */
 export function AppNav() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
-	// "Kanji" covers the browse pages and every kanji detail page.
+	// "Kanji" covers the browse pages, every kanji detail page and the kana pages.
 	const isOn = (to: string) =>
 		to === "/"
-			? pathname === "/" || pathname.startsWith("/browse") || pathname.startsWith("/kanji")
+			? pathname === "/" || pathname.startsWith("/browse") || pathname.startsWith("/kanji") || pathname.startsWith("/kana")
 			: pathname.startsWith(to);
 	const ON = "!border-brand-line !bg-brand-soft !text-brand-text";
 

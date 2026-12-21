@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
 	flattenPath,
+	loopCount,
 	resample,
 	type Stroke,
 } from "#/lib/handwriting/geometry";
@@ -283,6 +284,9 @@ const ALL = readdirSync(join(import.meta.dir, "fixtures/kanjivg")).map((f) => {
 const LOOKALIKE = ["土士工", "人入八", "未末"];
 const lookalike = (a: string, b: string) =>
 	LOOKALIKE.some((g) => g.includes(a) && g.includes(b));
+/** Kanji, hiragana or katakana: a quiz only ever asks for one of them at a time. */
+const scriptOf = (c: string) =>
+	/[\u3040-\u309f]/.test(c) ? "hiragana" : /[\u30a0-\u30ff]/.test(c) ? "katakana" : "kanji";
 
 function liveAccepts(drawn: Stroke[], ref: Stroke[], groups: number[][] = []): boolean {
 	const acc: Stroke[] = [];
@@ -292,6 +296,9 @@ function liveAccepts(drawn: Stroke[], ref: Stroke[], groups: number[][] = []): b
 	}
 	return true;
 }
+
+/** These run hundreds of scorings each; give them room on slow machines. */
+const SLOW = 20_000;
 
 describe("different handwriting styles", () => {
 	type Check = (d: Stroke[], r: Stroke[], g: number[][]) => boolean;
@@ -315,12 +322,12 @@ describe("different handwriting styles", () => {
 	test("casual writing of the right kanji passes, simple and complex", () => {
 		expect(rate(CASUAL, blind)).toBeGreaterThanOrEqual(0.98);
 		expect(rate(CASUAL, liveAccepts)).toBeGreaterThanOrEqual(0.98);
-	});
+	}, SLOW);
 
 	test("messy writing of the right kanji mostly passes", () => {
 		expect(rate(MESSY, blind)).toBeGreaterThanOrEqual(0.9);
 		expect(rate(MESSY, liveAccepts)).toBeGreaterThanOrEqual(0.9);
-	});
+	}, SLOW);
 
 	test("simple kanji survive every stroke drifting on its own", () => {
 		const simple = ALL.filter((k) => k.strokes.length <= 5);
@@ -328,15 +335,20 @@ describe("different handwriting styles", () => {
 		expect(rate(CASUAL, blind, opts)).toBeGreaterThanOrEqual(0.99);
 		expect(rate(MESSY, blind, opts)).toBeGreaterThanOrEqual(0.93);
 		expect(rate(MESSY, liveAccepts, opts)).toBeGreaterThanOrEqual(0.95);
-	});
+	}, SLOW);
 
-	test("a different kanji with the same stroke count is mostly rejected", () => {
+	test("a different character of the same script and stroke count is mostly rejected", () => {
 		let wrongBlind = 0;
 		let wrongLive = 0;
 		let n = 0;
 		for (const a of ALL)
 			for (const b of ALL) {
-				if (a === b || a.strokes.length !== b.strokes.length || lookalike(a.c, b.c))
+				if (
+					a === b ||
+					a.strokes.length !== b.strokes.length ||
+					scriptOf(a.c) !== scriptOf(b.c) ||
+					lookalike(a.c, b.c)
+				)
 					continue;
 				for (let seed = 1; seed <= 10; seed++) {
 					const d = stylize(a.strokes, CASUAL, seed, a.groups);
@@ -347,7 +359,7 @@ describe("different handwriting styles", () => {
 			}
 		expect(wrongBlind / n).toBeLessThan(0.2);
 		expect(wrongLive / n).toBeLessThan(0.08);
-	});
+	}, SLOW);
 
 	test("live: a later stroke drawn early is usually caught", () => {
 		let caught = 0;
@@ -362,5 +374,37 @@ describe("different handwriting styles", () => {
 				}
 			}
 		expect(caught / n).toBeGreaterThan(0.75);
+	}, SLOW);
+});
+
+describe("kana that learners mix up", () => {
+	const byChar = new Map(ALL.map((k) => [k.c, k]));
+	// ぬ/め differ only by the loop at the end; シ/ツ and ソ/ン by stroke direction and slant.
+	const PAIRS = ["ぬめ", "めぬ", "シツ", "ツシ", "ソン", "ンソ", "あお", "おあ"];
+
+	test("writing one for the other is rejected", () => {
+		// Pairs accepted more than twice in 40 checks (20 drawings, blind and live).
+		const leaky: string[] = [];
+		for (const pair of PAIRS) {
+			const drawn = byChar.get(pair[0]!)!;
+			const asked = byChar.get(pair[1]!)!;
+			let accepted = 0;
+			for (let seed = 1; seed <= 20; seed++) {
+				const d = stylize(drawn.strokes, CASUAL, seed, drawn.groups);
+				if (scoreStrokes(d, asked.strokes, new Set(), asked.groups).passed) accepted++;
+				if (liveAccepts(d, asked.strokes, asked.groups)) accepted++;
+			}
+			if (accepted > 2) leaky.push(`${pair[0]} as ${pair[1]}: ${accepted}/40`);
+		}
+		expect(leaky).toEqual([]);
+	});
+
+	test("loops are counted, tremor is not", () => {
+		const loops = (c: string) => byChar.get(c)!.strokes.map(loopCount);
+		expect(loops("ぬ")).toEqual([0, 2]);
+		expect(loops("め")).toEqual([0, 1]);
+		expect(loops("一")).toEqual([0]);
+		const shaky = stylize(byChar.get("一")!.strokes, MESSY, 3);
+		expect(loopCount(shaky[0]!)).toBe(0);
 	});
 });

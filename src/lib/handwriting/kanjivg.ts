@@ -4,7 +4,7 @@ import {
 	parseElementTree,
 } from "#/lib/decomposition/kanjivg-elements";
 import { flattenPath, type Stroke } from "#/lib/handwriting/geometry";
-import { type Kanji, kanjiSvgUrl } from "#/lib/kanji";
+import { type Kanji, kanjiSvgUrl, strokeSvgUrl } from "#/lib/kanji";
 
 export type Reference = {
 	/** Path data per stroke, in order, for drawing. */
@@ -43,11 +43,10 @@ export function parseKanjiVg(svg: string): Reference | null {
 const svgCache = new Map<string, Promise<string | null>>();
 
 /**
- * The KanjiVG file of a kanji, fetched once per page session. Null when KanjiVG has no file
- * for it. Rejects on network errors, which are not cached, so a later call retries.
+ * A KanjiVG file, fetched once per page session. Null when KanjiVG has no file for it.
+ * Rejects on network errors, which are not cached, so a later call retries.
  */
-export function loadKanjiVgSvg(k: Kanji): Promise<string | null> {
-	const url = kanjiSvgUrl(k);
+export function loadSvgAt(url: string | null): Promise<string | null> {
 	if (!url) return Promise.resolve(null);
 	let p = svgCache.get(url);
 	if (!p) {
@@ -66,9 +65,21 @@ export function loadKanjiVgSvg(k: Kanji): Promise<string | null> {
 	return p;
 }
 
+/** The KanjiVG file of a kanji. */
+export function loadKanjiVgSvg(k: Kanji): Promise<string | null> {
+	return loadSvgAt(kanjiSvgUrl(k));
+}
+
+const toReference = (t: string | null) => (t === null ? null : parseKanjiVg(t));
+
 /** Null when KanjiVG has no file for the kanji. Rejects on network errors. */
 export function loadReference(k: Kanji): Promise<Reference | null> {
-	return loadKanjiVgSvg(k).then((t) => (t === null ? null : parseKanjiVg(t)));
+	return loadKanjiVgSvg(k).then(toReference);
+}
+
+/** Stroke reference of any character (kana included). Null when KanjiVG has no file. */
+export function loadReferenceFor(ch: string): Promise<Reference | null> {
+	return loadSvgAt(strokeSvgUrl(ch)).then(toReference);
 }
 
 /** Start of a path, for start-point markers and order badges. */

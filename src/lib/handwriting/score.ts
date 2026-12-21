@@ -16,6 +16,7 @@ import {
 	reversed,
 	type Similarity,
 	type Stroke,
+	loopCount,
 	straightness,
 	unfit,
 } from "#/lib/handwriting/geometry";
@@ -92,6 +93,8 @@ const DOT = 14;
 /** Reference strokes up to SHORT long are judged as dots, from LONG on as full strokes. */
 const SHORT = 9;
 const LONG = 32;
+/** Form distance added per missing or extra loop; enough on its own to fail the stroke. */
+const LOOP_PENALTY = 0.3;
 /** Overall score needed to pass a kanji. */
 export const PASS = 70;
 
@@ -108,6 +111,17 @@ export type StrokeComparison = {
 /**
  * Compares one drawn stroke with one reference stroke, both resampled and in the reference box.
  */
+// The same strokes are compared many times while matching, so their loops are counted once.
+const loopCache = new WeakMap<Stroke, number>();
+function loops(s: Stroke): number {
+	let n = loopCache.get(s);
+	if (n === undefined) {
+		n = loopCount(s);
+		loopCache.set(s, n);
+	}
+	return n;
+}
+
 export function compareStroke(
 	a: Stroke,
 	b: Stroke,
@@ -127,8 +141,16 @@ export function compareStroke(
 	// hooks and bends stay well under the 0.35 allowance.
 	const bent =
 		full * Math.max(0, Math.abs(straightness(a) - straightness(b)) - 0.35);
+	// A loop the letter needs, left out or added (め for ぬ, ぬ for め). Extra loops count only
+	// where the reference has one: elsewhere a stray curl at a sharp turn is just handwriting.
+	const want = full ? loops(b) : 0;
+	const got = full ? loops(a) : 0;
+	const loopGap =
+		full * (Math.max(0, want - got) + (want ? Math.max(0, got - want) : 0));
 	const form =
-		(hasDirection && !isReversed ? fwd : Math.min(fwd, rev)) + 0.5 * bent;
+		(hasDirection && !isReversed ? fwd : Math.min(fwd, rev)) +
+		0.5 * bent +
+		LOOP_PENALTY * loopGap;
 	const ca = centroid(a);
 	const cb = centroid(b);
 	const position = Math.hypot(ca.x - cb.x, ca.y - cb.y);

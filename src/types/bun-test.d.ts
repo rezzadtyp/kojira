@@ -14,7 +14,15 @@ declare module "bun:test" {
 		not: Matchers;
 	};
 	export function describe(name: string, fn: () => void): void;
-	export function test(name: string, fn: () => void | Promise<void>): void;
+	type TestFn = (
+		name: string,
+		fn: () => void | Promise<void>,
+		timeoutMs?: number,
+	) => void;
+	export const test: TestFn & {
+		/** Runs the test only when `condition` holds; otherwise it is skipped. */
+		if(condition: boolean): TestFn;
+	};
 	export function expect(v: unknown): Matchers;
 }
 

@@ -1,50 +1,42 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-	ArrowRight,
-	Eraser,
-	Lightbulb,
-	RotateCcw,
-	SkipForward,
-	TrendingDown,
-	TrendingUp,
-	Undo2,
-} from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-	Ghost,
-	Grid,
-	HandwritingPad,
-	type PadStroke,
-} from "#/components/handwriting/HandwritingPad";
-import { ResultView, VERDICT } from "#/components/handwriting/ResultView";
+import { TrendingDown, TrendingUp } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { LevelBadge, levelKeyOf, meaningLine } from "#/components/KanjiTile";
 import { Loader } from "#/components/Loader";
 import { PlayButton } from "#/components/PlayButton";
-import { alignTo, BOX, type Stroke } from "#/lib/handwriting/geometry";
 import {
 	type HandwritingHistory,
-	handwritingHistory,
 	type QuizMode,
 	statsFor,
 	useHandwritingHistory,
 } from "#/lib/handwriting/history";
-import { loadReference, type Reference } from "#/lib/handwriting/kanjivg";
-import { shuffle, weightedSample, weightFor } from "#/lib/handwriting/sampling";
+import { loadReferenceFor } from "#/lib/handwriting/kanjivg";
 import {
-	checkLiveStroke,
-	emptyLog,
-	PASS,
-	type StrokeLog,
-	type StrokeScoreResult,
-	scoreLive,
-	scoreStrokes,
-} from "#/lib/handwriting/score";
+	type Answer,
+	WritingExercise,
+} from "#/components/handwriting/WritingExercise";
+import { shuffle, weightedSample, weightFor } from "#/lib/handwriting/sampling";
+import { PASS } from "#/lib/handwriting/score";
+import {
+	type Kana,
+	type KanaGroup,
+	kanaOf,
+	SCRIPT_LABEL,
+	type Script,
+	writable,
+} from "#/lib/kana";
 import type { Kanji } from "#/lib/kanji";
 import { prefs } from "#/lib/prefs";
 import { kanaToRomaji } from "#/lib/romaji";
 import { useKanji } from "#/lib/use-kanji";
 
+type Search = { materi?: Material };
+
 export const Route = createFileRoute("/quiz")({
+	validateSearch: (s: Record<string, unknown>): Search =>
+		MATERIALS.some((m) => m.value === s.materi)
+			? { materi: s.materi as Material }
+			: {},
 	head: () => ({
 		meta: [
 			{ title: "Kuis menulis · Kojira" },
@@ -71,45 +63,77 @@ const MODES: { value: QuizMode; label: string; note: string }[] = [
 	{
 		value: "guided",
 		label: "Dipandu",
-		note: "Latihan di atas bayangan kanji dengan titik awal. Tidak memengaruhi pilihan soal.",
+		note: "Latihan di atas bayangan jawaban dengan titik awal. Tidak memengaruhi pilihan soal.",
 	},
 ];
 
 /** Misses on one stroke before recall mode shows it. */
-const AUTO_HINT = 3;
 
-type Settings = { length: Length; mode: QuizMode };
+/** What the quiz asks for: kanji from the study history, or one of the kana scripts. */
+type Material = "kanji" | Script;
+const MATERIALS: { value: Material; label: string }[] = [
+	{ value: "kanji", label: "Kanji" },
+	{ value: "hiragana", label: "Hiragana" },
+	{ value: "katakana", label: "Katakana" },
+];
+type KanaSet = "dasar" | "semua";
+const KANA_SETS: { value: KanaSet; label: string; groups: KanaGroup[] }[] = [
+	{ value: "dasar", label: "Huruf dasar", groups: ["dasar"] },
+	{ value: "semua", label: "+ Dakuten", groups: ["dasar", "dakuten"] },
+];
+
+type Settings = {
+	length: Length;
+	mode: QuizMode;
+	material: Material;
+	kanaSet: KanaSet;
+};
 const SETTINGS_KEY = "kojira.quiz.settings";
+const DEFAULT_SETTINGS: Settings = {
+	length: 5,
+	mode: "recall",
+	material: "kanji",
+	kanaSet: "dasar",
+};
 
 function readSettings(): Settings {
 	try {
 		const v = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? "null");
-		const length = LENGTHS.includes(v?.length) ? v.length : 5;
-		const mode = MODES.some((m) => m.value === v?.mode) ? v.mode : "recall";
-		return { length, mode };
+		const pick = <T,>(xs: { value: T }[], x: unknown, d: T): T =>
+			xs.some((o) => o.value === x) ? (x as T) : d;
+		return {
+			length: LENGTHS.includes(v?.length) ? v.length : 5,
+			mode: pick(MODES, v?.mode, DEFAULT_SETTINGS.mode),
+			material: pick(MATERIALS, v?.material, DEFAULT_SETTINGS.material),
+			kanaSet: pick(KANA_SETS, v?.kanaSet, DEFAULT_SETTINGS.kanaSet),
+		};
 	} catch {
-		return { length: 5, mode: "recall" };
+		return DEFAULT_SETTINGS;
 	}
 }
 
-type Answer = { ch: string; overall: number; skipped: boolean };
-type Session = { chars: string[]; mode: QuizMode; answers: Answer[] };
+type Session = {
+	chars: string[];
+	mode: QuizMode;
+	material: Material;
+	answers: Answer[];
+};
 
 function QuizPage() {
 	const { list, error } = useKanji();
 	const history = useHandwritingHistory();
 	const [viewed, setViewed] = useState<string[] | null>(null);
-	const [settings, setSettings] = useState<Settings>({
-		length: 5,
-		mode: "recall",
-	});
+	const { materi } = Route.useSearch();
+	const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
 	const [session, setSession] = useState<Session | null>(null);
 
 	// Study history and settings live in localStorage: read them after mount.
+	// A ?materi= link (from the kana pages) picks the material for this visit.
 	useEffect(() => {
 		setViewed(prefs.viewed());
-		setSettings(readSettings());
-	}, []);
+		const saved = readSettings();
+		setSettings(materi ? { ...saved, material: materi } : saved);
+	}, [materi]);
 	const changeSettings = (s: Settings) => {
 		setSettings(s);
 		try {
@@ -123,32 +147,38 @@ function QuizPage() {
 		() => new Map((list ?? []).map((k) => [k.c, k])),
 		[list],
 	);
-	// Candidates: kanji opened or written before, that have KanjiVG strokes.
+	const { material } = settings;
+	// Candidates: for kanji, those opened or written before that have KanjiVG strokes;
+	// for kana, every letter of the chosen set.
 	const pool = useMemo(() => {
+		if (material !== "kanji") {
+			const groups = KANA_SETS.find((x) => x.value === settings.kanaSet)
+				?.groups ?? ["dasar"];
+			return writable(material, groups).map((k) => k.c);
+		}
 		if (!list || !viewed) return null;
 		const chars = new Set([...viewed, ...Object.keys(history)]);
-		return [...chars]
-			.map((c) => byChar.get(c))
-			.filter((k): k is Kanji => !!k && k.svg && !!k.cp);
-	}, [list, viewed, history, byChar]);
+		return [...chars].filter((c) => {
+			const k = byChar.get(c);
+			return !!k && k.svg && !!k.cp;
+		});
+	}, [material, settings.kanaSet, list, viewed, history, byChar]);
 
-	const start = (chars: string[], mode: QuizMode) =>
-		setSession({ chars, mode, answers: [] });
+	const start = (chars: string[], mode: QuizMode, m: Material) =>
+		setSession({ chars, mode, material: m, answers: [] });
 	const startNew = () => {
 		if (!pool) return;
 		const now = Date.now();
 		const picked = weightedSample(
 			pool,
-			(k) => weightFor(statsFor(history[k.c]), now),
+			(c) => weightFor(statsFor(history[c]), now),
 			settings.length,
 		);
-		start(
-			shuffle(picked).map((k) => k.c),
-			settings.mode,
-		);
+		start(shuffle(picked), settings.mode, material);
 	};
+	const shownMaterial = session?.material ?? material;
 
-	if (error)
+	if (error && shownMaterial === "kanji")
 		return (
 			<p className="rounded-[var(--radius-tile)] bg-brand-soft p-4 font-bold text-brand-text">
 				Kamus gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
@@ -161,22 +191,19 @@ function QuizPage() {
 			<header>
 				<h1 className="t-title text-ink">Kuis menulis</h1>
 				<p className="t-meta mt-1">
-					Tulis kanji dari artinya. Soal diambil dari riwayat belajarmu; kanji
-					yang lemah atau lama tidak dilatih lebih sering muncul.
+					{shownMaterial === "kanji"
+						? "Tulis kanji dari artinya. Soal diambil dari riwayat belajarmu; kanji yang lemah atau lama tidak dilatih lebih sering muncul."
+						: `Tulis ${SCRIPT_LABEL[shownMaterial].toLowerCase()} dari bunyinya. Huruf yang lemah atau lama tidak dilatih lebih sering muncul.`}
 				</p>
 			</header>
 
 			{!session ? (
-				pool.length === 0 ? (
-					<EmptyHistory />
-				) : (
-					<Setup
-						settings={settings}
-						onChange={changeSettings}
-						poolSize={pool.length}
-						onStart={startNew}
-					/>
-				)
+				<Setup
+					settings={settings}
+					onChange={changeSettings}
+					poolSize={pool.length}
+					onStart={startNew}
+				/>
 			) : session.answers.length < session.chars.length ? (
 				<Run
 					key={session.chars.join("") + session.answers.length}
@@ -192,7 +219,7 @@ function QuizPage() {
 					session={session}
 					byChar={byChar}
 					history={history}
-					onRetry={(chars) => start(chars, session.mode)}
+					onRetry={(chars) => start(chars, session.mode, session.material)}
 					onNew={() => setSession(null)}
 				/>
 			)}
@@ -202,11 +229,11 @@ function QuizPage() {
 
 function EmptyHistory() {
 	return (
-		<div className="tile flex flex-col items-center gap-4 p-8 text-center">
+		<div className="flex flex-col items-center gap-4 py-4 text-center">
 			<p className="font-extrabold text-ink">Belum ada kanji untuk diuji.</p>
 			<p className="t-meta">
 				Buka beberapa kanji dulu. Kanji yang pernah kamu buka akan muncul di
-				kuis.
+				kuis. Atau mulai dari hiragana dan katakana.
 			</p>
 			<Link to="/" className="btn btn-primary press">
 				Jelajahi kanji
@@ -227,58 +254,108 @@ function Setup({
 	onStart: () => void;
 }) {
 	const mode = MODES.find((m) => m.value === settings.mode)!;
+	const kanji = settings.material === "kanji";
 	return (
 		<section className="tile flex flex-col gap-5 p-5 sm:p-6">
 			<div>
-				<h2 className="t-section text-ink">Jumlah soal</h2>
+				<h2 className="t-section text-ink">Materi</h2>
 				<div
 					className="mt-3 grid grid-cols-3 gap-2"
 					role="group"
-					aria-label="Jumlah soal"
+					aria-label="Materi"
 				>
-					{LENGTHS.map((n) => (
-						<button
-							key={n}
-							type="button"
-							aria-pressed={settings.length === n}
-							onClick={() => onChange({ ...settings, length: n })}
-							className="chip press w-full tabular-nums"
-						>
-							{n}
-						</button>
-					))}
-				</div>
-				{poolSize < settings.length && (
-					<p className="t-meta mt-2">
-						Riwayatmu baru {poolSize} kanji, jadi sesi ini berisi {poolSize}{" "}
-						soal.
-					</p>
-				)}
-			</div>
-			<div>
-				<h2 className="t-section text-ink">Mode</h2>
-				<div
-					className="mt-3 grid grid-cols-3 gap-2"
-					role="group"
-					aria-label="Mode"
-				>
-					{MODES.map((m) => (
+					{MATERIALS.map((m) => (
 						<button
 							key={m.value}
 							type="button"
-							aria-pressed={settings.mode === m.value}
-							onClick={() => onChange({ ...settings, mode: m.value })}
+							aria-pressed={settings.material === m.value}
+							onClick={() => onChange({ ...settings, material: m.value })}
 							className="chip press w-full"
 						>
 							{m.label}
 						</button>
 					))}
 				</div>
-				<p className="t-meta mt-2">{mode.note}</p>
+				{!kanji && (
+					<div
+						className="mt-2 grid grid-cols-2 gap-2"
+						role="group"
+						aria-label="Huruf yang diuji"
+					>
+						{KANA_SETS.map((k) => (
+							<button
+								key={k.value}
+								type="button"
+								aria-pressed={settings.kanaSet === k.value}
+								onClick={() => onChange({ ...settings, kanaSet: k.value })}
+								className="chip press !h-9 w-full !text-sm"
+							>
+								{k.label}
+							</button>
+						))}
+					</div>
+				)}
 			</div>
-			<button type="button" className="btn btn-primary press" onClick={onStart}>
-				Mulai
-			</button>
+			{kanji && poolSize === 0 ? (
+				<EmptyHistory />
+			) : (
+				<>
+					<div>
+						<h2 className="t-section text-ink">Jumlah soal</h2>
+						<div
+							className="mt-3 grid grid-cols-3 gap-2"
+							role="group"
+							aria-label="Jumlah soal"
+						>
+							{LENGTHS.map((n) => (
+								<button
+									key={n}
+									type="button"
+									aria-pressed={settings.length === n}
+									onClick={() => onChange({ ...settings, length: n })}
+									className="chip press w-full tabular-nums"
+								>
+									{n}
+								</button>
+							))}
+						</div>
+						{kanji && poolSize < settings.length && (
+							<p className="t-meta mt-2">
+								Riwayatmu baru {poolSize} kanji, jadi sesi ini berisi {poolSize}{" "}
+								soal.
+							</p>
+						)}
+					</div>
+					<div>
+						<h2 className="t-section text-ink">Mode</h2>
+						<div
+							className="mt-3 grid grid-cols-3 gap-2"
+							role="group"
+							aria-label="Mode"
+						>
+							{MODES.map((m) => (
+								<button
+									key={m.value}
+									type="button"
+									aria-pressed={settings.mode === m.value}
+									onClick={() => onChange({ ...settings, mode: m.value })}
+									className="chip press w-full"
+								>
+									{m.label}
+								</button>
+							))}
+						</div>
+						<p className="t-meta mt-2">{mode.note}</p>
+					</div>
+					<button
+						type="button"
+						className="btn btn-primary press"
+						onClick={onStart}
+					>
+						Mulai
+					</button>
+				</>
+			)}
 		</section>
 	);
 }
@@ -295,13 +372,17 @@ function Run({
 	onQuit: () => void;
 }) {
 	const i = session.answers.length;
-	const k = byChar.get(session.chars[i]!);
+	const ch = session.chars[i]!;
+	const kanji = session.material === "kanji";
+	const k = kanji ? byChar.get(ch) : undefined;
+	const kana = kanji ? undefined : kanaOf(ch);
+	const missing = !k && !kana;
 	const total = session.chars.length;
 	// A kanji that left the dictionary counts as skipped rather than blocking the session.
 	useEffect(() => {
-		if (!k) onAnswer({ ch: session.chars[i]!, overall: 0, skipped: true });
-	}, [k, i, session.chars, onAnswer]);
-	if (!k) return null;
+		if (missing) onAnswer({ ch, overall: 0, skipped: true });
+	}, [missing, ch, onAnswer]);
+	if (missing) return null;
 	return (
 		<>
 			<div className="flex items-center gap-3">
@@ -326,17 +407,26 @@ function Run({
 					Berhenti
 				</button>
 			</div>
-			<Question
-				k={k}
-				mode={session.mode}
-				onDone={onAnswer}
-				last={i === total - 1}
-			/>
+			{k ? (
+				<Question
+					k={k}
+					mode={session.mode}
+					onDone={onAnswer}
+					last={i === total - 1}
+				/>
+			) : (
+				kana && (
+					<KanaQuestion
+						kana={kana}
+						mode={session.mode}
+						onDone={onAnswer}
+						last={i === total - 1}
+					/>
+				)
+			)}
 		</>
 	);
 }
-
-type RefState = Reference | "loading" | "error";
 
 function Question({
 	k,
@@ -349,299 +439,83 @@ function Question({
 	onDone: (a: Answer) => void;
 	last: boolean;
 }) {
-	const [ref, setRef] = useState<RefState>("loading");
-	const [attempt, setAttempt] = useState(0); // reload key after a network error
-	const [strokes, setStrokes] = useState<Stroke[]>([]); // blind: all drawn; live: accepted
-	const [logs, setLogs] = useState<StrokeLog[]>([]);
-	const [hinted, setHinted] = useState<Set<number>>(new Set());
-	const [hintFor, setHintFor] = useState<number | null>(null);
-	const [flash, setFlash] = useState<Stroke | null>(null);
-	const [shake, setShake] = useState(0);
-	const [message, setMessage] = useState("");
-	const [result, setResult] = useState<StrokeScoreResult | null>(null);
-	const [skipped, setSkipped] = useState(false);
-	const [answer, setAnswer] = useState<Answer | null>(null); // the first, recorded answer
 	const [showReading, setShowReading] = useState(false);
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` is the retry key after a network error
-	useEffect(() => {
-		let alive = true;
-		setRef("loading");
-		loadReference(k)
-			.then((r) => alive && setRef(r ?? "error"))
-			.catch(() => alive && setRef("error"));
-		return () => {
-			alive = false;
-		};
-	}, [k, attempt]);
-
-	const reference = typeof ref === "object" ? ref : null;
-	const n = reference?.strokes.length ?? k.s ?? 0;
-	const live = mode !== "blind";
-	const done = !!result || skipped;
-
-	const record = (r: StrokeScoreResult | null) => {
-		if (answer) return; // retries are practice
-		const a: Answer = { ch: k.c, overall: r?.overallScore ?? 0, skipped: !r };
-		handwritingHistory.record(k.c, {
-			at: Date.now(),
-			mode,
-			overall: a.overall,
-			shape: r?.shapeScore ?? 0,
-			order: r?.orderScore ?? 0,
-			direction: r?.directionScore ?? 0,
-			...(r ? {} : { skipped: true }),
-		});
-		setAnswer(a);
-	};
-	const finish = (r: StrokeScoreResult) => {
-		setResult(r);
-		setHintFor(null);
-		setMessage("");
-		record(r);
-	};
-
-	const showHint = (idx: number) => {
-		setHintFor(idx);
-		setHinted((h) => new Set(h).add(idx));
-	};
-
-	const onStroke = (s: Stroke) => {
-		if (!reference || done) return;
-		if (!live) {
-			setStrokes((xs) => [...xs, s]);
-			setHintFor(null);
-			return;
-		}
-		const next = strokes.length;
-		const c = checkLiveStroke(s, strokes, reference.strokes, reference.groups);
-		if (c.kind === "ok") {
-			const accepted = [...strokes, s];
-			setStrokes(accepted);
-			setHintFor(null);
-			setFlash(null);
-			if (accepted.length === reference.strokes.length) {
-				const merged = reference.strokes.map((_, j) => ({
-					...(logs[j] ?? emptyLog()),
-					hinted: hinted.has(j),
-				}));
-				finish(
-					scoreLive(accepted, reference.strokes, merged, reference.groups),
-				);
-			} else setMessage(`Goresan ${next + 1} benar.`);
-			return;
-		}
-		const log = { ...(logs[next] ?? emptyLog()) };
-		if (c.kind === "order") log.order++;
-		else if (c.kind === "reversed") log.reversed++;
-		else log.shape++;
-		const nextLogs = [...logs];
-		nextLogs[next] = log;
-		setLogs(nextLogs);
-		setFlash(s);
-		setShake((x) => x + 1);
-		setMessage(
-			c.kind === "order"
-				? `Itu goresan ke-${c.matches + 1}. Sekarang goresan ke-${next + 1}.`
-				: c.kind === "reversed"
-					? `Arah goresan ${next + 1} terbalik. Mulai dari ujung yang lain.`
-					: `Goresan ${next + 1} belum pas. Coba lagi.`,
-		);
-		const misses = log.order + log.reversed + log.shape;
-		if (mode === "recall" && misses >= AUTO_HINT && hintFor !== next) {
-			showHint(next);
-			setMessage(`Lihat petunjuk untuk goresan ${next + 1}.`);
-		}
-	};
-
-	const undo = useCallback(() => {
-		if (done) return;
-		setStrokes((xs) => xs.slice(0, -1));
-		setFlash(null);
-		setHintFor(null);
-	}, [done]);
-	const clear = () => {
-		setStrokes([]);
-		setFlash(null);
-		setHintFor(null);
-	};
-	const check = () =>
-		reference &&
-		finish(scoreStrokes(strokes, reference.strokes, hinted, reference.groups));
-	const skip = () => {
-		setSkipped(true);
-		setHintFor(null);
-		record(null);
-	};
-	const retry = () => {
-		setStrokes([]);
-		setLogs([]);
-		setHinted(new Set());
-		setHintFor(null);
-		setFlash(null);
-		setMessage("");
-		setResult(null);
-		setSkipped(false);
-	};
-
-	// Ctrl/Cmd+Z undoes the last stroke.
-	useEffect(() => {
-		const onKey = (e: KeyboardEvent) => {
-			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
-				e.preventDefault();
-				undo();
-			}
-		};
-		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
-	}, [undo]);
-
-	const meaning = meaningLine(k);
-	const padStrokes: PadStroke[] = strokes.map((points) => ({
-		points,
-		color: live ? VERDICT.ok.color : undefined,
-	}));
-
 	return (
-		<section className="flex flex-col gap-4" aria-label="Soal">
-			<PromptCard
-				k={k}
-				meaning={meaning}
-				strokes={n}
-				showReading={showReading}
-				onToggleReading={() => setShowReading((v) => !v)}
-			/>
+		<WritingExercise
+			char={k.c}
+			load={loadReferenceFor}
+			mode={mode}
+			strokeCount={k.s ?? 0}
+			onDone={onDone}
+			last={last}
+			prompt={
+				<PromptCard
+					k={k}
+					meaning={meaningLine(k)}
+					strokes={k.s ?? 0}
+					showReading={showReading}
+					onToggleReading={() => setShowReading((v) => !v)}
+				/>
+			}
+			skippedNote={
+				<Link
+					to="/kanji/$char"
+					params={{ char: k.c }}
+					className="text-brand-text underline-offset-4 hover:underline"
+				>
+					Lihat urutan goresan {k.c}
+				</Link>
+			}
+		/>
+	);
+}
 
-			{done ? (
-				result && reference ? (
-					<ResultView
-						result={result}
-						drawn={alignTo(strokes, reference.strokes)}
-						paths={reference.paths}
-					/>
-				) : (
-					<SkippedAnswer k={k} paths={reference?.paths ?? null} />
-				)
-			) : (
-				<div className="mx-auto grid w-full max-w-[340px] gap-3">
-					{ref === "error" ? (
-						<div className="tile flex aspect-square flex-col items-center justify-center gap-3 p-6 text-center">
-							<p className="font-bold text-ink-soft">
-								Data goresan gagal dimuat. Periksa koneksi.
-							</p>
-							<button
-								type="button"
-								className="btn press"
-								onClick={() => setAttempt((a) => a + 1)}
-							>
-								Coba lagi
-							</button>
-						</div>
-					) : (
-						<div className="relative">
-							<HandwritingPad
-								strokes={padStrokes}
-								onStroke={onStroke}
-								ghost={mode === "guided" ? reference?.paths : undefined}
-								hint={hintFor !== null ? reference?.paths[hintFor] : null}
-								flash={flash}
-								shake={shake}
-								disabled={!reference}
-								label={`Area menulis. ${strokes.length} dari ${n} goresan.`}
-							/>
-							{ref === "loading" && (
-								<div className="absolute inset-0 grid place-items-center">
-									<Loader label="Memuat goresan…" size={40} />
-								</div>
-							)}
-						</div>
+function KanaQuestion({
+	kana,
+	mode,
+	onDone,
+	last,
+}: {
+	kana: Kana;
+	mode: QuizMode;
+	onDone: (a: Answer) => void;
+	last: boolean;
+}) {
+	// じ/ぢ and ず/づ sound the same, so the row tells them apart.
+	const sameSound =
+		kana.group === "dakuten" && (kana.romaji === "ji" || kana.romaji === "zu");
+	return (
+		<WritingExercise
+			char={kana.c}
+			load={loadReferenceFor}
+			mode={mode}
+			onDone={onDone}
+			last={last}
+			prompt={
+				<div className="tile flex flex-col items-center gap-2 p-5 text-center">
+					<span className="t-meta">
+						Tulis {SCRIPT_LABEL[kana.script].toLowerCase()} untuk bunyi
+					</span>
+					<span className="text-[2.75rem] font-black leading-none text-ink">
+						{kana.romaji}
+					</span>
+					{sameSound && (
+						<span className="badge bg-sunken !text-ink">
+							baris {kana.row} ({kana.row}a, {kana.romaji}…)
+						</span>
 					)}
-					<p
-						className="min-h-5 text-center text-sm font-bold text-ink-soft"
-						aria-live="polite"
-					>
-						{message ||
-							(live
-								? `Goresan ${Math.min(strokes.length + 1, n)} dari ${n}`
-								: `${strokes.length} goresan`)}
-					</p>
-					<div className="flex items-center justify-center gap-2">
-						<button
-							type="button"
-							className="btn btn-icon press"
-							aria-label="Urungkan goresan"
-							title="Urungkan (Ctrl+Z)"
-							disabled={!strokes.length}
-							onClick={undo}
-						>
-							<Undo2 className="h-5 w-5" strokeWidth={2.5} />
-						</button>
-						<button
-							type="button"
-							className="btn btn-icon press"
-							aria-label="Hapus semua goresan"
-							disabled={!strokes.length}
-							onClick={clear}
-						>
-							<Eraser className="h-5 w-5" strokeWidth={2.5} />
-						</button>
-						<button
-							type="button"
-							className="btn btn-icon press"
-							aria-label={`Petunjuk goresan ${strokes.length + 1}`}
-							disabled={
-								!reference || strokes.length >= n || hintFor === strokes.length
-							}
-							onClick={() => showHint(strokes.length)}
-						>
-							<Lightbulb className="h-5 w-5" strokeWidth={2.5} />
-						</button>
-						<button
-							type="button"
-							className="btn btn-icon press"
-							aria-label="Lewati soal ini"
-							onClick={skip}
-						>
-							<SkipForward className="h-5 w-5" strokeWidth={2.5} />
-						</button>
-					</div>
 				</div>
-			)}
-
-			{done ? (
-				<div className="flex items-center justify-between gap-2">
-					<button type="button" className="btn press" onClick={retry}>
-						<RotateCcw className="h-4 w-4" strokeWidth={3} /> Tulis lagi
-					</button>
-					<button
-						type="button"
-						className="btn btn-primary press"
-						onClick={() => answer && onDone(answer)}
-					>
-						{last ? "Lihat hasil" : "Lanjut"}{" "}
-						<ArrowRight className="h-4 w-4" strokeWidth={3} />
-					</button>
-				</div>
-			) : (
-				!live && (
-					<button
-						type="button"
-						className="btn btn-primary press"
-						disabled={!strokes.length || !reference}
-						onClick={check}
-					>
-						Cek skor
-					</button>
-				)
-			)}
-			{answer &&
-				(result || skipped) &&
-				(result?.overallScore ?? 0) !== answer.overall && (
-					<p className="t-meta text-center">
-						Skor yang dicatat: {answer.overall} (percobaan pertama).
-					</p>
-				)}
-		</section>
+			}
+			skippedNote={
+				<Link
+					to="/kana/$char"
+					params={{ char: kana.c }}
+					className="text-brand-text underline-offset-4 hover:underline"
+				>
+					Lihat urutan goresan {kana.c}
+				</Link>
+			}
+		/>
 	);
 }
 
@@ -712,38 +586,6 @@ function PromptCard({
 	);
 }
 
-function SkippedAnswer({ k, paths }: { k: Kanji; paths: string[] | null }) {
-	return (
-		<div className="mx-auto flex w-full max-w-[320px] flex-col gap-2">
-			{paths ? (
-				<svg
-					viewBox={`0 0 ${BOX} ${BOX}`}
-					role="img"
-					aria-label={`Jawaban: ${k.c}`}
-					className="tile aspect-square w-full text-ink"
-				>
-					<Grid />
-					<Ghost paths={paths} />
-				</svg>
-			) : (
-				<div className="tile grid aspect-square place-items-center font-kanji text-[8rem] leading-none text-ink">
-					{k.c}
-				</div>
-			)}
-			<p className="t-meta text-center">
-				Dilewati, dicatat skor 0.{" "}
-				<Link
-					to="/kanji/$char"
-					params={{ char: k.c }}
-					className="text-brand-text underline-offset-4 hover:underline"
-				>
-					Lihat urutan goresan {k.c}
-				</Link>
-			</p>
-		</div>
-	);
-}
-
 function Summary({
 	session,
 	byChar,
@@ -762,6 +604,7 @@ function Summary({
 		? Math.round(answers.reduce((s, a) => s + a.overall, 0) / answers.length)
 		: 0;
 	const weak = answers.filter((a) => a.overall < PASS).map((a) => a.ch);
+	const kanji = session.material === "kanji";
 	return (
 		<section className="flex flex-col gap-4">
 			<div className="tile flex flex-col items-center gap-1 p-6 text-center">
@@ -770,20 +613,25 @@ function Summary({
 				</span>
 				<span className="font-extrabold text-ink">skor rata-rata</span>
 				<span className="t-meta">
-					{answers.length - weak.length} dari {answers.length} kanji lulus (≥{" "}
-					{PASS})
+					{answers.length - weak.length} dari {answers.length}{" "}
+					{kanji ? "kanji" : "huruf"} lulus (≥ {PASS})
 				</span>
 			</div>
 
 			<ul className="flex flex-col gap-2">
 				{answers.map((a) => {
 					const k = byChar.get(a.ch);
+					const label = kanji
+						? k
+							? meaningLine(k).text
+							: a.ch
+						: (kanaOf(a.ch)?.romaji ?? a.ch);
 					const stats = statsFor(history[a.ch]);
 					const ok = a.overall >= PASS;
 					return (
 						<li key={a.ch}>
 							<Link
-								to="/kanji/$char"
+								to={kanji ? "/kanji/$char" : "/kana/$char"}
 								params={{ char: a.ch }}
 								className="tile press flex items-center gap-3 p-3"
 							>
@@ -794,7 +642,7 @@ function Summary({
 								</span>
 								<span className="min-w-0 flex-1">
 									<span className="block truncate font-extrabold text-ink">
-										{k ? meaningLine(k).text : a.ch}
+										{label}
 									</span>
 									<span className="t-meta">
 										{a.skipped ? "Dilewati" : ok ? "Lulus" : "Perlu latihan"}

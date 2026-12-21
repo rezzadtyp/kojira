@@ -18,6 +18,35 @@ const LEVEL_TITLE: Record<JlptKey, string> = {
 	other: "Di luar JLPT",
 };
 
+/** The browse tabs: Kana first, then the JLPT levels. */
+export function LevelTabs({ current }: { current: JlptKey | "kana" }) {
+	return (
+		<nav
+			aria-label="Huruf dan tingkat JLPT"
+			className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none"
+		>
+			<Link
+				to="/kana"
+				className={`chip press shrink-0 ${current === "kana" ? "is-on" : ""}`}
+				aria-current={current === "kana" ? "page" : undefined}
+			>
+				Kana
+			</Link>
+			{JLPT_KEYS.map((lv) => (
+				<Link
+					key={lv}
+					to="/browse/$level"
+					params={{ level: lv }}
+					className={`chip press shrink-0 ${lv === current ? "is-on" : ""}`}
+					aria-current={lv === current ? "page" : undefined}
+				>
+					{LEVEL_LABEL[lv]}
+				</Link>
+			))}
+		</nav>
+	);
+}
+
 /** Browse view: JLPT level tabs, the level's progress card, and its kanji grid. Used on "/" and /browse/$level. */
 export function LevelView({
 	level,
@@ -40,22 +69,7 @@ export function LevelView({
 
 	return (
 		<div className="flex flex-col gap-5">
-			<nav
-				aria-label="Tingkat JLPT"
-				className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none"
-			>
-				{JLPT_KEYS.map((lv) => (
-					<Link
-						key={lv}
-						to="/browse/$level"
-						params={{ level: lv }}
-						className={`chip press shrink-0 ${lv === level ? "is-on" : ""}`}
-						aria-current={lv === level ? "page" : undefined}
-					>
-						{LEVEL_LABEL[lv]}
-					</Link>
-				))}
-			</nav>
+			<LevelTabs current={level} />
 
 			<section
 				aria-labelledby="level-title"

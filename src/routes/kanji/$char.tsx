@@ -9,6 +9,7 @@ import { StrokeAnimation } from "#/components/StrokeAnimation";
 import {
 	idMeaning,
 	JLPT_KEYS,
+	kanjiSvgUrl,
 	type JlptKey,
 	type Kanji,
 	LEVEL_LABEL,
@@ -211,7 +212,7 @@ function KanjiView({
 			</Section>
 
 			<Section title="Urutan goresan">
-				<StrokeAnimation kanji={k} />
+				<StrokeAnimation char={k.c} url={kanjiSvgUrl(k)} />
 			</Section>
 
 			<Section title="Detail">

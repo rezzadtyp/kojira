@@ -1,7 +1,5 @@
 import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Kanji } from "#/lib/kanji";
-import { kanjiSvgUrl } from "#/lib/kanji";
 import { Loader } from "#/components/Loader";
 
 // Stroke-order animation (PRD §6.2 E, A-1..A-7). KanjiVG paths are drawn one after another
@@ -20,8 +18,17 @@ const SPEEDS = [0.5, 1, 2] as const;
 
 type Phase = "loading" | "ready" | "none" | "error";
 
-export function StrokeAnimation({ kanji }: { kanji: Kanji }) {
-	const url = kanjiSvgUrl(kanji);
+/** `char` is shown as the fallback; `url` is its KanjiVG file, null when there is none. */
+export function StrokeAnimation({
+	char,
+	url,
+	noun = "kanji",
+}: {
+	char: string;
+	url: string | null;
+	/** "kanji" or "huruf", for the labels. */
+	noun?: string;
+}) {
 	const host = useRef<HTMLDivElement>(null);
 	const anims = useRef<Animation[]>([]);
 	const total = useRef(0);
@@ -63,7 +70,7 @@ export function StrokeAnimation({ kanji }: { kanji: Kanji }) {
 				const node = document.importNode(svg, true) as unknown as SVGSVGElement;
 				node.setAttribute("class", "h-full w-full");
 				node.setAttribute("role", "img");
-				node.setAttribute("aria-label", `Urutan goresan kanji ${kanji.c}`);
+				node.setAttribute("aria-label", `Urutan goresan ${noun} ${char}`);
 				host.current.replaceChildren(node);
 				setupStrokes(node);
 			})
@@ -75,7 +82,7 @@ export function StrokeAnimation({ kanji }: { kanji: Kanji }) {
 			anims.current = [];
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [url, kanji.c]);
+	}, [url, char, noun]);
 
 	// Build the per-stroke animations after the SVG is in the DOM.
 	function setupStrokes(svg: SVGSVGElement) {
@@ -265,12 +272,12 @@ export function StrokeAnimation({ kanji }: { kanji: Kanji }) {
 					<div className="absolute inset-0 grid place-items-center p-6 text-center">
 						<div>
 							<div className="font-kanji text-[9rem] leading-none text-ink">
-								{kanji.c}
+								{char}
 							</div>
 							<p className="mt-3 text-sm font-bold text-ink-soft">
 								{phase === "error"
 									? "Gagal memuat urutan goresan. Periksa koneksi lalu muat ulang."
-									: "Data urutan goresan belum tersedia untuk kanji ini."}
+									: `Data urutan goresan belum tersedia untuk ${noun} ini.`}
 							</p>
 						</div>
 					</div>
