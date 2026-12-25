@@ -1,11 +1,3 @@
-// Drafts candidate Indonesian mnemonics for JLPT kanji that have none yet, from component
-// glosses and shared on'yomi. Writes a review file; nothing here is shown to learners.
-// Copy good drafts into src/data/curated/decomposition.json, rewrite them, and set verified
-// to true only after review.
-//
-// Usage: bun scripts/draft-mnemonics.ts [--level n5] [--limit 100]
-// Output: scripts/out/mnemonics.draft.json
-
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import glosses from "../src/data/curated/component-glosses.json";

@@ -70,7 +70,6 @@ describe("sentence furigana", () => {
 	});
 
 	test("romaji spellings by sound line up with the kana", () => {
-		// は/へ/を as wa/e/o, katakana long vowels, and n before a word break.
 		expect(furigana("本を三百ページ読みました。", "Hon o sanbyaku peeji yomimashita.")).toBe(
 			"本[ほん]を三百[さんびゃく]ページ読[よ]みました。",
 		);
@@ -123,7 +122,6 @@ describe("sentence furigana", () => {
 		expect(furigana("トイレ（お手洗い）はどこですか。", "Otearai wa doko desu ka.")).toBe(
 			"トイレ（お手洗[てあら]い）はどこですか。",
 		);
-		// A loose match may not hand a loanword's sounds to the kanji after it.
 		expect(furigana("北口にバス停があります。", "Kitaguchi ni basutei ga arimasu.")).toBe(
 			"北口[きたぐち]にバス停[てい]があります。",
 		);

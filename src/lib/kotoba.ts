@@ -1,5 +1,3 @@
-// Example sentences per kanji, with romaji and an Indonesian translation.
-// Static files in public/data/, fetched once per session; add a level by adding its file to FILES.
 import { useEffect, useState } from "react";
 import { alignFurigana, type RubySegment } from "#/lib/furigana";
 import type { Kanji } from "#/lib/kanji";
@@ -7,7 +5,6 @@ import { romajiToHiragana } from "#/lib/romaji";
 
 export type Sentence = { kalimat: string; romaji: string; arti: string };
 
-/** One record in a file: a kanji with its sentences. A flat record (one sentence) also works. */
 export type KotobaRecord =
 	| { kanji: string; contoh: Sentence[] }
 	| ({ kanji: string } & Sentence);
@@ -19,10 +16,6 @@ let loading: Promise<Map<string, Sentence[]>> | null = null;
 const complete = (x: Partial<Sentence> | undefined): x is Sentence =>
 	!!x?.kalimat && !!x.romaji && !!x.arti;
 
-/**
- * Sentences per kanji, in file order. Skips incomplete ones, repeats, and any that do not
- * contain the kanji (e.g. written in kana), since there would be nothing to point at.
- */
 export function indexKotoba(records: KotobaRecord[]): Map<string, Sentence[]> {
 	const by = new Map<string, Sentence[]>();
 	for (const r of records) {
@@ -47,7 +40,6 @@ export function loadKotoba(): Promise<Map<string, Sentence[]>> {
 	if (!loading) {
 		loading = Promise.all(
 			FILES.map((f) =>
-				// no-cache: revalidate (cheap 304) so edited JSON shows up, not a stale copy
 				fetch(f, { cache: "no-cache" }).then((r) => {
 					if (!r.ok) throw new Error(`${f} ${r.status}`);
 					return r.json() as Promise<KotobaRecord[]>;
@@ -63,7 +55,6 @@ export function loadKotoba(): Promise<Map<string, Sentence[]>> {
 	return loading;
 }
 
-/** Sentences for one kanji: null while loading, [] if there are none or loading failed. */
 export function useKotoba(ch: string): Sentence[] | null {
 	const [index, setIndex] = useState<Map<string, Sentence[]> | null>(null);
 	const [failed, setFailed] = useState(false);
@@ -80,23 +71,15 @@ export function useKotoba(ch: string): Sentence[] | null {
 	return index ? (index.get(ch) ?? []) : null;
 }
 
-// ---------- Furigana ----------
-
 const PUNCT: Record<string, string> = {
 	",": "、",
 	".": "。",
 	"?": "？",
 	"!": "！",
 };
-// A reading cannot start with these, so an alignment that gives one is wrong.
 const NOT_FIRST = /^[ぁぃぅぇぉっゃゅょゎんー]/;
 const MAX_VARIANTS = 16;
 
-/**
- * Kana readings of a romaji sentence, word by word. Romaji without apostrophes is ambiguous at
- * "n" before a vowel or y (kinyoubi: きにょうび or きんようび), so each such spot gives two
- * readings; the usual one comes first.
- */
 export function readingsFromRomaji(romaji: string): string[] {
 	const tokens = romaji.toLowerCase().match(/[a-z']+|[,.?!]/g) ?? [];
 	let variants = [""];
@@ -110,13 +93,11 @@ export function readingsFromRomaji(romaji: string): string[] {
 }
 
 function wordForms(raw: string): string[] {
-	// "nn" before a vowel is ん + a な-row kana (onna → おんな), never ん + vowel.
 	const word = raw.replace(/nn(?=[aiueoy])/g, "n'n");
 	const spots = [...word.matchAll(/(?<!')n(?=[aiueoy])/g)].map((m) => m.index);
 	let forms = [word];
 	for (const at of spots) {
 		forms = forms.flatMap((f) => {
-			// Offset by apostrophes already added before this spot.
 			const shift = f.length - word.length;
 			const i = at + shift;
 			return f[i + 1] === "'"
@@ -127,9 +108,6 @@ function wordForms(raw: string): string[] {
 	return [...new Set(forms.map(romajiToHiragana))];
 }
 
-// ---------- Checking a reading against the dictionary ----------
-
-/** Readings of one kanji, for checking: on-yomi and kun-yomi stems, as hiragana. */
 export type ReadingsOf = (ch: string) => string[] | undefined;
 
 export function readingsLookup(list: Kanji[]): ReadingsOf {
@@ -164,7 +142,6 @@ const HANDAKU: Record<string, string> = Object.fromEntries(
 	[..."はひふへほ"].map((c, i) => [c, "ぱぴぷぺぽ"[i] ?? c]),
 );
 
-/** A reading as it may sound inside a word: voiced first kana (rendaku), っ for a last つ/く/ち/き. */
 function soundForms(r: string): string[] {
 	const out = new Set([r]);
 	const first = r[0] ?? "";
@@ -175,7 +152,6 @@ function soundForms(r: string): string[] {
 	return [...out];
 }
 
-// Whole-word readings that do not come from the single kanji (jukujikun), common at N5–N4.
 const WHOLE_WORD: Record<string, string[]> = {
 	今日: ["きょう"],
 	日本: ["にほん", "にっぽん"],
@@ -216,7 +192,6 @@ const WHOLE_WORD_KEYS = Object.keys(WHOLE_WORD).sort(
 	(a, b) => b.length - a.length,
 );
 
-/** Can `ruby` be read as the kanji of `text` one after another, using dictionary readings? */
 export function plausibleReading(
 	text: string,
 	ruby: string,
@@ -245,11 +220,6 @@ export function plausibleReading(
 
 const cache = new Map<string, RubySegment[] | null>();
 
-/**
- * Furigana for a sentence from its romaji, or null when it cannot be placed with certainty.
- * When the kana in the sentence allow two splits, the one whose readings match the
- * dictionary wins (`readingsOf`); without it, or if both or neither match, none is shown.
- */
 export function sentenceFurigana(
 	s: Sentence,
 	readingsOf?: ReadingsOf,
@@ -265,8 +235,6 @@ export function sentenceFurigana(
 		segs.every((g) => !g.ruby || plausible(g));
 	const score = (segs: RubySegment[]) => segs.filter(plausible).length;
 
-	// Each reading of the romaji may give one certain split; the one whose readings match
-	// the dictionary best wins, the earliest on a tie.
 	let out: RubySegment[] | null = null;
 	let best = -1;
 	for (const reading of readingsFromRomaji(s.romaji)) {
@@ -289,8 +257,6 @@ export function sentenceFurigana(
 		}
 		if (!readingsOf) break;
 	}
-	// Loanwords spelled differently in the romaji (Saratiga, DVD) or left out of it: match them
-	// loosely, and keep the result only if every reading matches the dictionary.
 	if (!out && readingsOf) {
 		for (const reading of readingsFromRomaji(s.romaji)) {
 			const a = alignFurigana(s.kalimat, reading, {
@@ -311,10 +277,6 @@ export function sentenceFurigana(
 
 const VOICED_TWIN: Record<string, string> = { ず: "づ", じ: "ぢ" };
 
-/**
- * Romaji writes づ and ぢ as zu and ji, so a reading made from it has ず/じ where the word has
- * づ/ぢ (手続き: てつづき, not てつずき). Swap them where that makes the reading match the dictionary.
- */
 function fixVoicing(
 	segs: RubySegment[],
 	plausible: (g: RubySegment) => boolean,

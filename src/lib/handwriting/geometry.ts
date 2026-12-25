@@ -1,21 +1,12 @@
-// Pure geometry for handwriting: SVG path flattening, resampling, alignment and distances.
-// Coordinates are in KanjiVG's 109 × 109 box throughout.
-
 export type Pt = { x: number; y: number };
 export type Stroke = Pt[];
 
 export const BOX = 109;
 export const SAMPLES = 32;
 
-// ---------- SVG path → polyline ----------
-
 const TOKEN = /[MmLlHhVvCcSsQqTtZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g;
 const CURVE_STEPS = 16;
 
-/**
- * Flattens an SVG path `d` (M L H V C S Q T Z, absolute or relative) into a polyline.
- * KanjiVG strokes use only these commands.
- */
 export function flattenPath(d: string): Stroke {
 	const tokens = d.match(TOKEN) ?? [];
 	const out: Pt[] = [];
@@ -23,7 +14,7 @@ export function flattenPath(d: string): Stroke {
 	let cmd = "";
 	let cur: Pt = { x: 0, y: 0 };
 	let start: Pt = { x: 0, y: 0 };
-	let lastCtrl: Pt | null = null; // reflected by S and T
+	let lastCtrl: Pt | null = null;
 	let lastCmd = "";
 
 	const isCmd = (t: string | undefined) => !!t && /^[A-Za-z]$/.test(t);
@@ -58,7 +49,6 @@ export function flattenPath(d: string): Stroke {
 		cur = p;
 	};
 	const quad = (c: Pt, p: Pt) => {
-		// Raise to cubic.
 		const c1 = {
 			x: cur.x + (2 / 3) * (c.x - cur.x),
 			y: cur.y + (2 / 3) * (c.y - cur.y),
@@ -83,7 +73,6 @@ export function flattenPath(d: string): Stroke {
 				out.push(p);
 				cur = start = p;
 				lastCtrl = null;
-				// Further pairs after M are implicit line-tos.
 				cmd = rel ? "l" : "L";
 				break;
 			}
@@ -138,15 +127,13 @@ export function flattenPath(d: string): Stroke {
 				lastCtrl = null;
 				break;
 			default:
-				return out; // unsupported command (arcs): stop rather than guess
+				return out;
 		}
 		lastCmd = C;
 		if (out.some((p) => Number.isNaN(p.x) || Number.isNaN(p.y))) return [];
 	}
 	return out;
 }
-
-// ---------- Resampling and measures ----------
 
 export const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -156,7 +143,6 @@ export function pathLength(s: Stroke): number {
 	return l;
 }
 
-/** `n` points spaced evenly along the stroke. */
 export function resample(s: Stroke, n = SAMPLES): Stroke {
 	if (!s.length) return [];
 	const total = pathLength(s);
@@ -206,10 +192,6 @@ export function bounds(strokes: Stroke[]): Box {
 	return { minX, minY, maxX, maxY };
 }
 
-/**
- * Moves and scales the drawing so its bounding box sits where the reference's does
- * (same centre, same larger side). Tolerates small, large and off-centre writing.
- */
 export function alignTo(drawn: Stroke[], ref: Stroke[]): Stroke[] {
 	if (!drawn.length || !ref.length) return drawn;
 	const a = bounds(drawn);
@@ -240,14 +222,12 @@ export function centroid(s: Stroke): Pt {
 	return { x: x / s.length, y: y / s.length };
 }
 
-/** Mean distance between points at the same index. Both strokes must be resampled to the same length. */
 export function meanDistance(a: Stroke, b: Stroke): number {
 	let sum = 0;
 	for (let i = 0; i < a.length; i++) sum += dist(a[i]!, b[i]!);
 	return sum / a.length;
 }
 
-/** Discrete Fréchet distance: the worst gap when walking both strokes forward together. */
 export function frechet(a: Stroke, b: Stroke): number {
 	const n = a.length;
 	const m = b.length;
@@ -265,15 +245,10 @@ export function frechet(a: Stroke, b: Stroke): number {
 	return ca[n * m - 1]!;
 }
 
-/** Shape distance: half mean point distance, half Fréchet. Lower is closer; in box units. */
 export function shapeDistance(a: Stroke, b: Stroke): number {
 	return 0.5 * meanDistance(a, b) + 0.5 * frechet(a, b);
 }
 
-/**
- * How much the drawn stroke runs the same way as the reference, from -1 (opposite) to 1:
- * the start-to-end vector and the per-segment vectors, averaged.
- */
 export function directionAgreement(a: Stroke, b: Stroke): number {
 	const cos = (ux: number, uy: number, vx: number, vy: number) => {
 		const l = Math.hypot(ux, uy) * Math.hypot(vx, vy);
@@ -299,11 +274,6 @@ export function directionAgreement(a: Stroke, b: Stroke): number {
 
 export const reversed = (s: Stroke): Stroke => [...s].reverse();
 
-/**
- * Form distance: compares only the shape of two strokes, ignoring where they are and how long
- * they are (each is centred and scaled to unit length). 0 = same form; about 0.5 = unrelated.
- * Both strokes must be resampled to the same length.
- */
 export function formDistance(a: Stroke, b: Stroke): number {
 	const unit = (s: Stroke) => {
 		const c = centroid(s);
@@ -313,10 +283,6 @@ export function formDistance(a: Stroke, b: Stroke): number {
 	return meanDistance(unit(a), unit(b));
 }
 
-/**
- * End-to-end distance over path length: 1 for a straight line, near 0 for a loop.
- * Measured on a coarse copy, so hand tremor does not make a line look curly.
- */
 export function straightness(s: Stroke): number {
 	const c = resample(s, 8);
 	const len = pathLength(c);
@@ -331,11 +297,6 @@ function segmentsCross(a: Pt, b: Pt, c: Pt, d: Pt): boolean {
 	return t > 0 && t < 1 && u > 0 && u < 1;
 }
 
-/**
- * Closed loops in a stroke, such as the curl at the end of ぬ or ね: places where the stroke
- * crosses itself around a stretch of at least 8 units and a tenth of its length. Smaller
- * crossings are tremor, not loops.
- */
 export function loopCount(s: Stroke): number {
 	const p = resample(s, SAMPLES);
 	const step = pathLength(p) / (p.length - 1);
@@ -353,10 +314,6 @@ export function loopCount(s: Stroke): number {
 
 export type Similarity = { scale: number; tx: number; ty: number };
 
-/**
- * Least-squares uniform scale and offset taking reference points onto drawn points
- * (drawn ≈ scale · ref + t). Pairs of points must correspond. Scale is kept within 0.4–2.5.
- */
 export function fitSimilarity(drawn: Pt[], ref: Pt[]): Similarity {
 	const n = Math.min(drawn.length, ref.length);
 	if (!n) return { scale: 1, tx: 0, ty: 0 };
@@ -386,7 +343,6 @@ export function fitSimilarity(drawn: Pt[], ref: Pt[]): Similarity {
 	return { scale, tx: ux - scale * rx, ty: uy - scale * ry };
 }
 
-/** Maps drawn points back into the reference box with a fitted similarity. */
 export function unfit(s: Stroke, f: Similarity): Stroke {
 	return s.map((p) => ({
 		x: (p.x - f.tx) / f.scale,

@@ -1,11 +1,3 @@
-// Builds the component index (kanji → the components it contains) from KanjiVG, and checks the
-// curated decompositions against it.
-//
-// Input:  scripts/data-src/kanjivg/kanji/*.svg (KanjiVG, CC BY-SA 3.0; see scripts/build-data.mjs)
-// Output: public/data/components.json  { version, components: { "教": "孝耂老土子攵攴𠂉乂丿", … } }
-//
-// Usage: bun scripts/build-components.ts
-
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -29,7 +21,7 @@ const inDictionary = new Set(kanjiList.map((k) => k.c));
 const components: Record<string, string> = {};
 const trees = new Map<string, ElementNode>();
 for (const f of readdirSync(svgDir)) {
-	if (!/^[0-9a-f]{5}\.svg$/.test(f)) continue; // skip variant files (-Kaisho etc.)
+	if (!/^[0-9a-f]{5}\.svg$/.test(f)) continue;
 	const ch = String.fromCodePoint(Number.parseInt(f.slice(0, 5), 16));
 	if (!inDictionary.has(ch)) continue;
 	const tree = parseElementTree(readFileSync(join(svgDir, f), "utf8"));
@@ -45,8 +37,6 @@ writeFileSync(out, body);
 console.log(
 	`components.json: ${Object.keys(components).length} kanji, ${(body.length / 1024).toFixed(0)} KB`,
 );
-
-// ---------- Check curated entries ----------
 
 const curated = JSON.parse(
 	readFileSync(join(root, "src", "data", "curated", "decomposition.json"), "utf8"),

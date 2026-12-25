@@ -1,5 +1,3 @@
-// Browser side of the decomposition feature: loads the component index and a kanji's KanjiVG
-// file, and resolves them with the curated data.
 import { useEffect, useMemo, useState } from "react";
 import glosses from "#/data/curated/component-glosses.json";
 import curatedRaw from "#/data/curated/decomposition.json";
@@ -23,18 +21,13 @@ export function curatedFor(ch: string): CuratedEntry | undefined {
 	return ch.startsWith("$") ? undefined : curated[ch];
 }
 
-// ---------- Component index ----------
-
 export type ComponentIndex = {
-	/** Kanji → every component inside it (all depths, plus full forms of variants). */
 	forward: Record<string, string>;
-	/** Component → kanji that contain it. */
 	reverse: Map<string, string[]>;
 };
 
 let indexLoading: Promise<ComponentIndex> | null = null;
 
-/** public/data/components.json, built by scripts/build-components.ts. */
 export function loadComponentIndex(): Promise<ComponentIndex> {
 	if (!indexLoading) {
 		indexLoading = fetch("/data/components.json")
@@ -72,8 +65,6 @@ export function useComponentIndex(): {
 	return { index, error };
 }
 
-// ---------- Lookups ----------
-
 export function makeLookups(
 	byChar: Map<string, Kanji>,
 	index: ComponentIndex | null,
@@ -82,22 +73,15 @@ export function makeLookups(
 		gloss: (c) => glossMap[c],
 		meaningsId: (c) => idMeaning(c),
 		meaningsEn: (c) => byChar.get(c)?.en ?? null,
-		// Without the index yet, assume a component is shared so links still show.
 		usedIn: (c) => (index ? (index.reverse.get(c)?.length ?? 0) : 2),
 	};
 }
-
-// ---------- One kanji ----------
 
 export type DecompositionState =
 	| { status: "loading" }
 	| { status: "ready"; decomposition: KanjiDecomposition; paths: string[] }
 	| { status: "error"; decomposition: KanjiDecomposition };
 
-/**
- * The decomposition of a kanji, with its KanjiVG stroke paths for highlighting.
- * Offline or without KanjiVG data it still resolves, from curated data only.
- */
 export function useDecomposition(
 	k: Kanji,
 	list: Kanji[],

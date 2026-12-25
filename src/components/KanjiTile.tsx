@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { idMeaning, type JlptKey, type Kanji, LEVEL_LABEL } from "#/lib/kanji";
 
-/** Fill colour per JLPT level. Always shown with its label, never colour alone. */
 export const LEVEL_BG: Record<JlptKey, string> = {
 	n5: "bg-n5",
 	n4: "bg-n4",
@@ -27,7 +26,6 @@ export function LevelBadge({ level }: { level: JlptKey }) {
 	);
 }
 
-/** Meaning shown on tiles and results: Indonesian if curated, else English, labelled (PRD D-2). */
 export function meaningLine(k: Kanji): { text: string; isId: boolean } {
 	const id = idMeaning(k.c);
 	if (id) return { text: id.slice(0, 3).join(", "), isId: true };
@@ -36,12 +34,10 @@ export function meaningLine(k: Kanji): { text: string; isId: boolean } {
 
 type TileProps = {
 	k: Kanji;
-	/** Which list the detail page should step through (D-9), e.g. "n5". */
 	from?: JlptKey;
 	viewed?: boolean;
 };
 
-/** One kanji in the browse grid. Viewed kanji turn soft red. */
 export function KanjiTile({ k, from, viewed }: TileProps) {
 	const meaning = meaningLine(k);
 	return (

@@ -20,7 +20,6 @@ import {
 } from "#/lib/handwriting/score";
 import { CASUAL, MESSY, stylize } from "./support/stylize";
 
-// KanjiVG files (CC BY-SA 3.0, Ulrich Apel) from the release the app uses.
 const kvg = (cp: string): Reference => {
 	const r = parseKanjiVg(
 		readFileSync(join(import.meta.dir, "fixtures/kanjivg", `${cp}.svg`), "utf8"),
@@ -28,13 +27,12 @@ const kvg = (cp: string): Reference => {
 	if (!r) throw new Error(`no strokes in ${cp}`);
 	return r;
 };
-const ICHI = kvg("04e00"); // 一
-const JUU = kvg("05341"); // 十
-const KUCHI = kvg("053e3"); // 口
-const MIGI = kvg("053f3"); // 右
-const MIZU = kvg("06c34"); // 水
+const ICHI = kvg("04e00");
+const JUU = kvg("05341");
+const KUCHI = kvg("053e3");
+const MIGI = kvg("053f3");
+const MIZU = kvg("06c34");
 
-/** Deterministic random numbers. */
 function seeded(seed = 1) {
 	let a = seed;
 	return () => {
@@ -45,7 +43,6 @@ function seeded(seed = 1) {
 	};
 }
 
-/** A learner's version: scaled, moved, a bit shaky, sampled like pointer events. */
 function handwrite(
 	strokes: Stroke[],
 	{ scale = 0.8, dx = 6, dy = -4, shake = 1.2, seed = 7 } = {},
@@ -94,7 +91,6 @@ describe("parseKanjiVg", () => {
 		expect(KUCHI.paths.length).toBe(3);
 		expect(MIGI.paths.length).toBe(5);
 		expect(MIZU.paths.length).toBe(4);
-		// 右: the first stroke is the left-falling one, starting at the top.
 		expect(MIGI.paths[0]!.startsWith("M53.5,21.5")).toBe(true);
 	});
 	test("returns null without stroke paths", () => {
@@ -127,7 +123,7 @@ describe("scoreStrokes", () => {
 		const d = handwrite(MIGI.strokes);
 		const r = scoreStrokes([d[1]!, d[0]!, d[2]!, d[3]!, d[4]!], MIGI.strokes);
 		expect(r.shapeScore).toBeGreaterThan(80);
-		expect(r.orderScore).toBe(80); // one of the five is out of sequence
+		expect(r.orderScore).toBe(80);
 		const flagged = r.perStroke.filter((p) => !p.isCorrectOrder);
 		expect(flagged.length).toBe(1);
 		expect(flagged[0]!.verdict).toBe("order");
@@ -160,7 +156,6 @@ describe("scoreStrokes", () => {
 	});
 
 	test("a different kanji with the same stroke count fails", () => {
-		// 口 drawn where 十 + one stroke is expected: use 水's four strokes against 右's first four.
 		const r = scoreStrokes(handwrite(MIZU.strokes), MIGI.strokes.slice(0, 4));
 		expect(r.passed).toBe(false);
 	});
@@ -189,7 +184,6 @@ describe("live checks", () => {
 		expect(checkLiveStroke([...d[1]!].reverse(), [d[0]!], MIGI.strokes).kind).toBe(
 			"reversed",
 		);
-		// A loop: no stroke of 右 looks like it.
 		const scribble = Array.from({ length: 30 }, (_, i) => ({
 			x: 55 + 15 * Math.cos((i / 29) * 2 * Math.PI),
 			y: 55 + 15 * Math.sin((i / 29) * 2 * Math.PI),
@@ -255,7 +249,6 @@ describe("weighted sampling", () => {
 			expect(new Set(pick).size).toBe(2);
 			if (pick[0] === "a") aFirst++;
 		}
-		// P(a first) = 10/13 ≈ 0.77
 		expect(aFirst / 2000).toBeGreaterThan(0.7);
 		expect(aFirst / 2000).toBeLessThan(0.84);
 	});
@@ -270,8 +263,6 @@ describe("weighted sampling", () => {
 	});
 });
 
-// ---------- Tolerance for personal handwriting styles ----------
-
 const ALL = readdirSync(join(import.meta.dir, "fixtures/kanjivg")).map((f) => {
 	const ref = kvg(f.slice(0, 5));
 	return {
@@ -280,11 +271,9 @@ const ALL = readdirSync(join(import.meta.dir, "fixtures/kanjivg")).map((f) => {
 		groups: ref.groups,
 	};
 });
-/** Pairs that differ only in proportions or where strokes touch; not expected to be told apart. */
 const LOOKALIKE = ["土士工", "人入八", "未末"];
 const lookalike = (a: string, b: string) =>
 	LOOKALIKE.some((g) => g.includes(a) && g.includes(b));
-/** Kanji, hiragana or katakana: a quiz only ever asks for one of them at a time. */
 const scriptOf = (c: string) =>
 	/[\u3040-\u309f]/.test(c) ? "hiragana" : /[\u30a0-\u30ff]/.test(c) ? "katakana" : "kanji";
 
@@ -297,7 +286,6 @@ function liveAccepts(drawn: Stroke[], ref: Stroke[], groups: number[][] = []): b
 	return true;
 }
 
-/** These run hundreds of scorings each; give them room on slow machines. */
 const SLOW = 20_000;
 
 describe("different handwriting styles", () => {
@@ -379,11 +367,9 @@ describe("different handwriting styles", () => {
 
 describe("kana that learners mix up", () => {
 	const byChar = new Map(ALL.map((k) => [k.c, k]));
-	// ぬ/め differ only by the loop at the end; シ/ツ and ソ/ン by stroke direction and slant.
 	const PAIRS = ["ぬめ", "めぬ", "シツ", "ツシ", "ソン", "ンソ", "あお", "おあ"];
 
 	test("writing one for the other is rejected", () => {
-		// Pairs accepted more than twice in 40 checks (20 drawings, blind and live).
 		const leaky: string[] = [];
 		for (const pair of PAIRS) {
 			const drawn = byChar.get(pair[0]!)!;

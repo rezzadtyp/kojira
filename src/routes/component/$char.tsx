@@ -30,7 +30,6 @@ const FILTERS = [
 ] as const;
 type Filter = (typeof FILTERS)[number]["key"];
 
-/** Reverse lookup: every kanji built with one component, JLPT kanji first. */
 function ComponentPage() {
 	const { char } = Route.useParams();
 	const { list, error } = useKanji();

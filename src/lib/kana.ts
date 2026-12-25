@@ -1,18 +1,12 @@
-// Hiragana and katakana for the Kana pages: the chart, each letter's page and writing practice.
-// Katakana sits 0x60 code points after hiragana, so it is derived rather than listed.
-
 export type Script = "hiragana" | "katakana";
 export type KanaGroup = "dasar" | "dakuten" | "yoon";
 
 export type Kana = {
-	/** One character, or two for yōon (きゃ). */
 	c: string;
 	romaji: string;
 	script: Script;
 	group: KanaGroup;
-	/** Row in the chart ("k" for か-row); empty for the vowels. */
 	row: string;
-	/** Column 0–4 (a i u e o) for dasar and dakuten, 0–2 (ya yu yo) for yōon. */
 	col: number;
 };
 
@@ -27,7 +21,6 @@ export const GROUP_LABEL: Record<KanaGroup, string> = {
 	yoon: "Yōon (bunyi gabungan)",
 };
 
-// Rows of the gojūon table, a-i-u-e-o. Null marks an empty cell.
 type Row = [string, (readonly [string, string] | null)[]];
 const BASIC: Row[] = [
 	[
@@ -166,7 +159,6 @@ const VOICED: Row[] = [
 		],
 	],
 ];
-// Yōon: an i-column letter plus a small ゃ ゅ ょ.
 const YOON_BASES: [string, string][] = [
 	["き", "ky"],
 	["し", "sh"],
@@ -181,7 +173,6 @@ const YOON_BASES: [string, string][] = [
 	["ぴ", "py"],
 ];
 
-/** Hiragana to katakana; other characters pass through. */
 export function toKatakana(s: string): string {
 	return s.replace(/[\u3041-\u3096]/g, (ch) =>
 		String.fromCharCode(ch.charCodeAt(0) + 0x60),
@@ -230,7 +221,6 @@ export function kanaOf(c: string): Kana | undefined {
 	return BY_CHAR.get(c);
 }
 
-/** Single letters that can be written on their own (yōon are written as two letters). */
 export function writable(script: Script, groups: KanaGroup[]): Kana[] {
 	return KANA.filter(
 		(k) =>
@@ -238,7 +228,6 @@ export function writable(script: Script, groups: KanaGroup[]): Kana[] {
 	);
 }
 
-/** The rows of one group in chart order, cells keyed by column. */
 export function chartRows(
 	script: Script,
 	group: KanaGroup,
@@ -257,7 +246,6 @@ export function chartRows(
 	return [...rows].map(([row, cells]) => ({ row, cells }));
 }
 
-/** Previous and next letter of the same script, in chart order, skipping yōon. */
 export function neighbours(c: string): { prev?: Kana; next?: Kana } {
 	const k = kanaOf(c);
 	if (!k) return {};
@@ -266,7 +254,6 @@ export function neighbours(c: string): { prev?: Kana; next?: Kana } {
 	return { prev: list[i - 1], next: list[i + 1] };
 }
 
-/** The same sound in the other script (あ ↔ ア). */
 export function counterpart(c: string): Kana | undefined {
 	const k = kanaOf(c);
 	if (!k) return undefined;
@@ -280,7 +267,6 @@ function katakanaToHira(s: string): string {
 	);
 }
 
-// Letters learners mix up, each with what tells them apart. Both directions are looked up.
 const LOOKALIKES: [string, string, string][] = [
 	["さ", "ち", "さ menghadap kanan, ち menghadap kiri."],
 	["き", "さ", "き punya dua garis mendatar, さ satu."],
@@ -333,7 +319,6 @@ export function lookalikes(c: string): { c: string; tip: string }[] {
 	);
 }
 
-/** Short notes on spelling or use, keyed by hiragana (the katakana letter shares the note). */
 const NOTES: Record<string, string> = {
 	し: "Ditulis shi, bukan si.",
 	ち: "Ditulis chi, bukan ti.",
@@ -350,7 +335,6 @@ const NOTES: Record<string, string> = {
 	よ: "Versi kecilnya (ょ) membentuk bunyi gabungan: ち + ょ = ちょ (cho).",
 };
 
-// Particle uses are written in hiragana only.
 const HIRAGANA_ONLY = new Set(["は", "へ", "を"]);
 
 export function noteFor(c: string): string | undefined {
@@ -358,6 +342,5 @@ export function noteFor(c: string): string | undefined {
 	const katakana = h !== c;
 	if (katakana && HIRAGANA_ONLY.has(h)) return undefined;
 	const note = NOTES[h];
-	// Examples in the note follow the script of the letter.
 	return note && katakana ? toKatakana(note) : note;
 }

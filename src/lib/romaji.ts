@@ -1,7 +1,3 @@
-// Hepburn-style romaji -> hiragana, for reading search (S-3).
-// Handles digraphs (kya), sokuon (kka -> っ), syllabic n (n before a consonant or at the end),
-// and long vowels typed with a macron or doubled vowel is left as-is.
-
 const BASE: Record<string, string> = {
 	a: "あ",
 	i: "い",
@@ -96,7 +92,6 @@ const BASE: Record<string, string> = {
 	wh: "う",
 };
 
-// Small kana digraphs: ky, sh, ch, ny, hy, my, ry, gy, by, py, ...
 const COMBO_ROWS: Record<string, string> = {
 	ky: "き",
 	gy: "ぎ",
@@ -138,7 +133,6 @@ export function romajiToHiragana(input: string): string {
 			i++;
 			continue;
 		}
-		// Sokuon: doubled consonant (not n) -> small tsu
 		if (
 			ch !== "n" &&
 			i + 1 < s.length &&
@@ -149,7 +143,6 @@ export function romajiToHiragana(input: string): string {
 			i++;
 			continue;
 		}
-		// Syllabic n
 		if (ch === "n") {
 			const next = s[i + 1];
 			if (next === "'") {
@@ -168,44 +161,36 @@ export function romajiToHiragana(input: string): string {
 				continue;
 			}
 		}
-		// Youon and small kana: 3-letter combos like "kya", "shu"
 		const combo = s.slice(i, i + 2);
 		const vowel = s[i + 2];
-		// Only a, u, o take a small ya/yu/yo; "shi", "chi" are plain syllables.
 		if (COMBO_ROWS[combo] && vowel && "auo".includes(vowel)) {
 			out += youon(COMBO_ROWS[combo], vowel);
 			i += 3;
 			continue;
 		}
-		// Standard syllables, longest first
 		const match = SYLLABLE_KEYS.find((k) => s.startsWith(k, i));
 		if (match) {
 			out += BASE[match];
 			i += match.length;
 			continue;
 		}
-		// Unknown letter: keep it so search still shows something sensible
 		out += ch;
 		i++;
 	}
 	return out;
 }
 
-// Build a youon (e.g. き + ゃ) from a row kana and a vowel.
 function youon(row: string, vowel: string): string {
 	const small = { a: "ゃ", u: "ゅ", o: "ょ" }[vowel as "a" | "u" | "o"];
 	if (!small) return row + SMALL[vowel];
 	return row + small;
 }
 
-// Katakana -> hiragana, so search treats both scripts alike.
 export function katakanaToHiragana(s: string): string {
 	return s.replace(/[ァ-ヶ]/g, (c) =>
 		String.fromCharCode(c.charCodeAt(0) - 0x60),
 	);
 }
-
-// ---------- Kana -> romaji (Hepburn), for showing how a reading is spelled ----------
 
 const KANA_ROMAJI: Record<string, string> = {
 	あ: "a",
@@ -295,7 +280,6 @@ const KANA_ROMAJI: Record<string, string> = {
 
 const YOUON_SMALL: Record<string, string> = { ゃ: "a", ゅ: "u", ょ: "o" };
 
-/** Hiragana or katakana -> Hepburn romaji. Other characters (".", "-") pass through. */
 export function kanaToRomaji(input: string): string {
 	const s = katakanaToHiragana(input);
 	let out = "";
@@ -303,7 +287,6 @@ export function kanaToRomaji(input: string): string {
 		const ch = s[i];
 		const next = s[i + 1];
 
-		// Sokuon: double the next consonant (っち -> tchi)
 		if (ch === "っ") {
 			const r = next ? syllable(s, i + 1).romaji : "";
 			out += r.startsWith("ch")
@@ -313,13 +296,11 @@ export function kanaToRomaji(input: string): string {
 					: "";
 			continue;
 		}
-		// Long vowel mark: repeat the previous vowel
 		if (ch === "ー") {
 			const v = out.match(/[aiueo](?=[^aiueo]*$)/)?.[0];
 			out += v && out.endsWith(v) ? v : "";
 			continue;
 		}
-		// Syllabic n before a vowel or y: n'
 		if (ch === "ん") {
 			const r = next ? syllable(s, i + 1).romaji : "";
 			out += r && "aiueoy".includes(r[0]) ? "n'" : "n";
@@ -332,14 +313,12 @@ export function kanaToRomaji(input: string): string {
 	return out;
 }
 
-// One syllable at i, folding a following small ゃゅょ (きゃ -> kya, しゃ -> sha).
 function syllable(s: string, i: number): { romaji: string; len: number } {
 	const base = KANA_ROMAJI[s[i]];
 	if (base === undefined) return { romaji: s[i], len: 1 };
 	const small = YOUON_SMALL[s[i + 1]];
 	if (small && base.endsWith("i") && base.length > 1) {
 		const stem = base.slice(0, -1);
-		// shi/chi/ji drop the y: sha, cha, ja
 		const y = /^(sh|ch|j)$/.test(stem) ? "" : "y";
 		return { romaji: stem + y + small, len: 2 };
 	}

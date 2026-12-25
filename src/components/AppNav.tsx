@@ -19,10 +19,8 @@ const TABS: {
   { to: "/me", label: "Saya", Icon: Cog },
 ];
 
-/** Top bar: logo, search, tabs (desktop) and theme. Phones get the tabs as a bottom bar. */
 export function AppNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // "Kanji" covers the browse pages, every kanji detail page and the kana pages.
   const isOn = (to: string) =>
     to === "/"
       ? pathname === "/" ||

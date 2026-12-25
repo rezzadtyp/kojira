@@ -6,7 +6,6 @@ import { JLPT_KEYS, type JlptKey, LEVEL_LABEL, levelList } from "#/lib/kanji";
 import { prefs } from "#/lib/prefs";
 import { useKanji } from "#/lib/use-kanji";
 
-/** Kanji outside any level are about 10,000, so that tab shows them in pages of this size. */
 export const PAGE = 240;
 
 const LEVEL_TITLE: Record<JlptKey, string> = {
@@ -18,7 +17,6 @@ const LEVEL_TITLE: Record<JlptKey, string> = {
 	other: "Di luar JLPT",
 };
 
-/** The browse tabs: Kana first, then the JLPT levels. */
 export function LevelTabs({ current }: { current: JlptKey | "kana" }) {
 	return (
 		<nav
@@ -47,7 +45,6 @@ export function LevelTabs({ current }: { current: JlptKey | "kana" }) {
 	);
 }
 
-/** Browse view: JLPT level tabs, the level's progress card, and its kanji grid. Used on "/" and /browse/$level. */
 export function LevelView({
 	level,
 	n,

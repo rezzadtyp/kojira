@@ -1,5 +1,3 @@
-// Builds a KanjiDecomposition from the KanjiVG element tree and curated overrides. Pure: every
-// lookup (glosses, dictionary, component index) is passed in, so it can be tested on its own.
 import { allStrokes, isShowable } from "#/lib/decomposition/kanjivg-elements";
 import type {
 	ComponentRole,
@@ -10,26 +8,17 @@ import type {
 } from "#/lib/decomposition/types";
 
 export type Lookups = {
-	/** Curated short Indonesian gloss for a component form. */
 	gloss: (c: string) => string | undefined;
-	/** Indonesian dictionary meanings of a kanji, if any. */
 	meaningsId: (c: string) => string[] | null;
-	/** English dictionary meanings of a kanji, if any. */
 	meaningsEn: (c: string) => string[] | null;
-	/** How many kanji contain this component (including the current one). */
 	usedIn: (c: string) => number;
 };
 
-/** Dictionary entries that describe the radical rather than mean something ("radikal no. 9"). */
 const BOOKKEEPING = /radikal|radical|katakana|angka|nomor|varian|^no\.|\(no\./i;
 
 const firstClean = (xs: string[] | null) =>
 	xs?.find((m) => m.trim() && !BOOKKEEPING.test(m))?.trim();
 
-/**
- * Indonesian gloss for a component: curated gloss, then the gloss of the form it is a variant
- * of, then the dictionary (skipping radical bookkeeping); English only as a last resort.
- */
 export function componentMeaning(
 	c: string,
 	variantOf: string | undefined,
@@ -71,7 +60,6 @@ function toComponent(
 			? n.children
 					.map((c, i) => toComponent(kanji, c, `${path}.${i}`, l, depth + 1))
 					.filter((c): c is KanjiComponent => !!c)
-					// A single part covering every stroke adds nothing.
 					.filter(
 						(c) =>
 							!(
@@ -93,7 +81,6 @@ function toComponent(
 	};
 }
 
-/** Top-level element nodes; a node with no showable character is replaced by its children. */
 function topLevel(tree: ElementNode): ElementNode[] {
 	return tree.children.flatMap((c) =>
 		isShowable(c.element)
@@ -111,10 +98,6 @@ function find(tree: ElementNode, ch: string): ElementNode | undefined {
 	return undefined;
 }
 
-/**
- * The decomposition of one kanji. Curated components replace the KanjiVG split (keeping
- * KanjiVG strokes where the character matches); without either, the kanji has no components.
- */
 export function resolveDecomposition(
 	kanji: string,
 	tree: ElementNode | null,
@@ -147,7 +130,6 @@ export function resolveDecomposition(
 		components = top
 			.map((n, i) => toComponent(kanji, n, String(i), l, 0))
 			.filter((c): c is KanjiComponent => !!c);
-		// One component that is the whole kanji (a simple kanji written as its radical form).
 		if (components.length === 1 && !components[0]!.parts?.length) {
 			const all = allStrokes(tree).length;
 			if (components[0]!.strokeIndices?.length === all) components = [];
@@ -169,7 +151,6 @@ export function resolveDecomposition(
 	};
 }
 
-/** Component character → kanji that contain it, from the build-time index (kanji → components). */
 export function reverseIndex(
 	index: Record<string, string>,
 ): Map<string, string[]> {

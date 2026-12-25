@@ -1,11 +1,3 @@
-// Imports Indonesian meanings from a tab-separated translation file into
-// src/data/curated/id-meanings.json, the file the app reads.
-//
-// Usage: node scripts/import-id-meanings.mjs <file.txt>
-// The file must be in the same order as kanji-english.txt (the export order), one row per kanji,
-// with a header row. Rows are matched by position, because some rows have the Indonesian text
-// in the kanji column. A kanji character found in a row must match the expected kanji, or the
-// import stops.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -43,7 +35,6 @@ rows.forEach((line, i) => {
 		.join("; ")
 		.split(";")
 		.map((m) => m.trim())
-		// Drop placeholder dashes and case-insensitive repeats ("Gambar, lukisan, gambar").
 		.filter((m) => m && !/^[-–—]+$/.test(m))
 		.filter((m, j, arr) => arr.findIndex((x) => x.toLowerCase() === m.toLowerCase()) === j);
 	if (meanings.length === 0) empty.push(ch);

@@ -1,5 +1,3 @@
-// The kanji dictionary is one static file (public/data/kanji.json, built by scripts/build-data.mjs).
-// It is fetched once per page session and shared by every page; the browser's HTTP cache keeps it between visits.
 import type { Kanji } from "#/lib/kanji";
 
 let loading: Promise<Kanji[]> | null = null;

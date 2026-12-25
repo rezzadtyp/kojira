@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import type { RubySegment } from "#/lib/furigana";
 
-/** Text with furigana over each kanji run. The reading sits in <rt>, so screen readers and
- *  copy-paste get it after the kanji; `rp` brackets show it inline where ruby is unsupported.
- *  `mark`: a character to highlight wherever it appears. `off`: plain text, no readings. */
 export function Furigana({
 	segments,
 	mark,

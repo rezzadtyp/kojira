@@ -77,7 +77,6 @@ function KanjiDetail() {
 			</div>
 		);
 
-	// Previous / next follow the level the user came from (D-9).
 	const siblings = from ? levelList(list, from) : [];
 	const idx = siblings.findIndex((x) => x.c === char);
 	const prev = idx > 0 ? siblings[idx - 1] : null;
@@ -264,7 +263,6 @@ function KanjiView({
 	);
 }
 
-/** Example sentences for the kanji, if the data has any. Hidden while loading and when empty. */
 function Sentences({ ch, list }: { ch: string; list: Kanji[] }) {
 	const items = useKotoba(ch);
 	const readingsOf = useMemo(() => readingsLookup(list), [list]);
@@ -305,7 +303,6 @@ function Section({
 	children,
 }: {
 	title: string;
-	/** Controls shown at the right of the title. */
 	action?: ReactNode;
 	children: ReactNode;
 }) {
@@ -329,7 +326,6 @@ function ReadingCard({
 	title: string;
 	note: string;
 	items: string[];
-	/** Audio file name of a reading; on-yomi are shown in katakana but stored in hiragana. */
 	audioName?: (reading: string) => string;
 }) {
 	return (

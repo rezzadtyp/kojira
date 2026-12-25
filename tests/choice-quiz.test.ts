@@ -17,7 +17,6 @@ const LIST: Kanji[] = JSON.parse(
 const byChar = new Map(LIST.map((k) => [k.c, k]));
 const K = (c: string) => byChar.get(c)!;
 
-/** Small seeded generator so failures can be replayed. */
 function rng(seed: number) {
 	let s = seed >>> 0;
 	return () => {
@@ -47,7 +46,6 @@ describe("choice quiz pool", () => {
 describe("choice quiz options", () => {
 	test("same-sound and same-meaning kanji are never wrong options", () => {
 		expect(confusable(K("日"), K("日"), "arti")).toBe(true);
-		// 川 is read せん, which is also a reading of 山.
 		expect(confusable(K("山"), K("川"), "bacaan")).toBe(true);
 		expect(confusable(K("山"), K("日"), "bacaan")).toBe(false);
 	});

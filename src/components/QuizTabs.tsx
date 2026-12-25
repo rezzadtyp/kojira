@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 
-/** Switches between the two quizzes. Shown on their setup screens. */
 export function QuizTabs({ current }: { current: "menulis" | "pilihan" }) {
 	return (
 		<nav className="grid grid-cols-2 gap-2" aria-label="Jenis kuis">

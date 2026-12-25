@@ -9,10 +9,8 @@ import { SITE_DESCRIPTION, SITE_NAME } from "#/lib/site";
 import appCss from "#/styles.css?url";
 import { AnimateUIProvider } from "@animate-ui/react/provider";
 
-// Google Search Console HTML-tag verification, if that method is used instead of DNS.
 const GSC_VERIFICATION = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION;
 
-// Runs before first paint so dark mode never flashes. Mirrors applyTheme() in ThemeToggle.
 const THEME_INIT_SCRIPT = `(function(){try{var p=JSON.parse(localStorage.getItem('kojira.theme')||'"system"');var d=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export const Route = createRootRoute({

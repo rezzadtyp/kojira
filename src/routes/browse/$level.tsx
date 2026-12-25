@@ -19,7 +19,6 @@ export const Route = createFileRoute("/browse/$level")({
 			params.level === "other" ? "kanji di luar JLPT" : `kanji JLPT ${label}`;
 		return pageHead({
 			title: `${label} · Jelajah · Kojira`,
-			// Canonical drops ?n= so "load more" pages are not indexed as duplicates.
 			path: `/browse/${params.level}`,
 			description: `Daftar ${jlpt} dengan arti bahasa Indonesia, on-yomi, kun-yomi, dan urutan goresan.`,
 		});

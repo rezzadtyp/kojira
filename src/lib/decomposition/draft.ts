@@ -1,14 +1,9 @@
-// Drafts candidate Indonesian mnemonics from component glosses and readings. The output is a
-// starting point for a human editor: always unverified, never shown to learners as reviewed.
 import type { KanjiDecomposition } from "#/lib/decomposition/types";
 
 export type DraftInput = {
 	decomposition: KanjiDecomposition;
-	/** The kanji's Indonesian meaning. */
 	meaning: string;
-	/** On'yomi of the kanji, katakana. */
 	on: string[];
-	/** On'yomi of a component, katakana; empty when it is not a kanji. */
 	componentOn: (c: string) => string[];
 };
 
@@ -18,11 +13,6 @@ export type Draft = {
 	verified: false;
 };
 
-/**
- * Meaning draft: "<gloss> (<char>) dan <gloss> (<char>): <meaning>."
- * Reading draft, only when it is true: a component that shares an on'yomi with the kanji,
- * preferring the one KanjiVG marks as phonetic ("青 dibaca セイ, dan 晴 juga dibaca セイ").
- */
 export function draftMnemonic(input: DraftInput): Draft {
 	const { decomposition: d, meaning } = input;
 	const named = d.components.filter((c) => c.meaningId);

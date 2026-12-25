@@ -8,11 +8,6 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { Loader } from "#/components/Loader";
 
-// Stroke-order animation (PRD §6.2 E, A-1..A-7). KanjiVG paths are drawn one after another
-// by moving stroke-dashoffset, so there is no canvas or video. One requestAnimationFrame
-// clock drives every stroke: separate Web Animations drifted apart on iOS Safari, where
-// some strokes appeared all at once instead of being drawn.
-
 const STROKE_MS = 650;
 const PALETTE = [
 	"#e53935",
@@ -26,7 +21,6 @@ const SPEEDS = [0.5, 1, 2] as const;
 
 type Phase = "loading" | "ready" | "none" | "error";
 
-/** `char` is shown as the fallback; `url` is its KanjiVG file, null when there is none. */
 export function StrokeAnimation({
 	char,
 	url,
@@ -34,15 +28,14 @@ export function StrokeAnimation({
 }: {
 	char: string;
 	url: string | null;
-	/** "kanji" or "huruf", for the labels. */
 	noun?: string;
 }) {
 	const host = useRef<HTMLDivElement>(null);
 	const strokes = useRef<{ path: SVGPathElement; len: number }[]>([]);
 	const total = useRef(0);
-	const cursor = useRef(0); // current time in ms along the whole timeline
-	const frame = useRef(0); // requestAnimationFrame id while playing
-	const last = useRef(0); // timestamp of the previous frame while playing
+	const cursor = useRef(0);
+	const frame = useRef(0);
+	const last = useRef(0);
 	const speedRef = useRef(1);
 
 	const [phase, setPhase] = useState<Phase>(url ? "loading" : "none");
@@ -51,20 +44,19 @@ export function StrokeAnimation({
 	const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
 	const [numbers, setNumbers] = useState(true);
 	const [markers, setMarkers] = useState(true);
-	const [current, setCurrent] = useState(0); // 1-based stroke being drawn, 0 = none
+	const [current, setCurrent] = useState(0);
 
 	const reduced = () =>
 		typeof window !== "undefined" &&
 		matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	// Load and mount the SVG.
 	useEffect(() => {
 		if (!url || !host.current) return;
 		let alive = true;
 		setPhase("loading");
 		fetch(url)
 			.then((r) => {
-				if (r.status === 404) return null; // no stroke data for this kanji
+				if (r.status === 404) return null;
 				if (!r.ok) throw new Error(String(r.status));
 				return r.text();
 			})
@@ -91,10 +83,8 @@ export function StrokeAnimation({
 			cancelAnimationFrame(frame.current);
 			strokes.current = [];
 		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [url, char, noun]);
 
-	// Build the per-stroke animations after the SVG is in the DOM.
 	function setupStrokes(svg: SVGSVGElement) {
 		cancelAnimationFrame(frame.current);
 
@@ -102,7 +92,6 @@ export function StrokeAnimation({
 			.filter((p) => /-s\d+$/.test(p.id))
 			.sort((a, b) => strokeIndex(a) - strokeIndex(b));
 
-		// Guides: a faint practice cross, drawn behind the strokes.
 		const guides = document.createElementNS("http://www.w3.org/2000/svg", "g");
 		guides.setAttribute("class", "guides");
 		guides.innerHTML =
@@ -119,7 +108,6 @@ export function StrokeAnimation({
 			p.style.strokeDasharray = "";
 		});
 
-		// Start-point markers (A-3): a dot where each stroke starts.
 		const markerLayer = document.createElementNS(
 			"http://www.w3.org/2000/svg",
 			"g",
@@ -159,20 +147,17 @@ export function StrokeAnimation({
 		apply(cursor.current);
 	}
 
-	/** Draws every stroke as it should look at time `t` on the timeline. */
 	function apply(t: number) {
 		cursor.current = Math.max(0, Math.min(total.current, t));
 		strokes.current.forEach(({ path, len }, i) => {
 			const p = Math.max(0, Math.min(1, cursor.current / STROKE_MS - i));
 			path.style.strokeDashoffset = String(len * (1 - easeInOut(p)));
 		});
-		// Strokes started so far: 0 at the beginning, n once stroke n has begun.
 		setCurrent(Math.ceil(cursor.current / STROKE_MS));
 	}
 
 	function play() {
 		if (phase !== "ready" || !strokes.current.length) return;
-		// Reduced motion: show the finished kanji; the step buttons still go stroke by stroke.
 		if (reduced()) return apply(total.current);
 		if (cursor.current >= total.current) apply(0);
 		setPlaying(true);
@@ -181,7 +166,6 @@ export function StrokeAnimation({
 		frame.current = requestAnimationFrame(tick);
 	}
 
-	// Advance by real elapsed time, so a slow frame delays the drawing instead of skipping strokes.
 	function tick(now: number) {
 		const dt = Math.min(now - last.current, 100);
 		last.current = now;
@@ -198,24 +182,20 @@ export function StrokeAnimation({
 		setPlaying(false);
 	}
 
-	// A-5: pause when the tab is hidden.
 	useEffect(() => {
 		const onVis = () => {
 			if (document.hidden && playing) pause();
 		};
 		document.addEventListener("visibilitychange", onVis);
 		return () => document.removeEventListener("visibilitychange", onVis);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [playing]);
 
-	// Speed applies to whatever is running.
 	useEffect(() => {
 		speedRef.current = speed;
 	}, [speed]);
 
 	useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-	// Toggle numbers and markers via DOM visibility, which is cheap.
 	useEffect(() => {
 		const svg = host.current?.querySelector("svg");
 		if (!svg) return;
@@ -235,7 +215,6 @@ export function StrokeAnimation({
 	const step = (dir: 1 | -1) => {
 		pause();
 		const idx = Math.floor(cursor.current / STROKE_MS);
-		// Step forward to the end of the next stroke; step back to the start of the current one, or the previous one if already at its start.
 		const atStart = cursor.current % STROKE_MS === 0;
 		const target =
 			dir === 1 ? (idx + 1) * STROKE_MS : (atStart ? idx - 1 : idx) * STROKE_MS;
@@ -366,7 +345,6 @@ export function StrokeAnimation({
 	);
 }
 
-/** CSS ease-in-out, close enough: slow start, slow finish. */
 function easeInOut(t: number): number {
 	return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 }

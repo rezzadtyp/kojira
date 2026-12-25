@@ -13,7 +13,6 @@ import {
 	reverseIndex,
 } from "#/lib/decomposition/resolve";
 
-// KanjiVG files (CC BY-SA 3.0, Ulrich Apel).
 const svg = (cp: string) =>
 	readFileSync(join(import.meta.dir, "fixtures/kanjivg", `${cp}.svg`), "utf8");
 const tree = (cp: string) => {
@@ -24,7 +23,7 @@ const tree = (cp: string) => {
 
 const ID: Record<string, string[]> = {
 	人: ["orang"],
-	亻: ["angka radikal 9"], // dictionary bookkeeping, not a meaning
+	亻: ["angka radikal 9"],
 	木: ["pohon"],
 	孝: ["bakti kepada orang tua"],
 	攴: ["memukul"],
@@ -55,7 +54,7 @@ describe("parseElementTree", () => {
 	});
 
 	test("split parts of one element are merged (語: 二 inside 五)", () => {
-		const go = tree("08a9e").children[1]!; // 吾
+		const go = tree("08a9e").children[1]!;
 		const five = go.children[0]!;
 		expect(five.element).toBe("五");
 		expect(five.children.filter((c) => c.element === "二").length).toBe(1);
@@ -69,7 +68,7 @@ describe("parseElementTree", () => {
 	test("componentChars lists every component and full form, not the kanji", () => {
 		const cs = componentChars(tree("06559"));
 		expect(cs).toContain("孝");
-		expect(cs).toContain("攴"); // full form of 攵
+		expect(cs).toContain("攴");
 		expect(cs).toContain("子");
 		expect(cs).not.toContain("教");
 	});
@@ -89,7 +88,6 @@ describe("resolveDecomposition", () => {
 		expect(nin!.character).toBe("亻");
 		expect(nin!.variantOf).toBe("人");
 		expect(nin!.role).toBe("radical");
-		// 亻's own dictionary entry is bookkeeping, so the full form 人 gives the meaning.
 		expect(nin!.meaningId).toBe("orang");
 		expect(nin!.strokeIndices).toEqual([1, 2]);
 		expect(ki!.strokeIndices).toEqual([3, 4, 5, 6]);

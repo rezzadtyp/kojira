@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { loadKanji } from "#/lib/kanji-store";
 
-/** Starts downloading kanji.json in the background after the first paint. */
 export function Prefetch() {
 	useEffect(() => {
 		const run = () => {

@@ -15,7 +15,6 @@ export const Route = createFileRoute("/sitemap.xml")({
 		handlers: {
 			GET: async ({ request }) => {
 				const origin = SITE_URL || new URL(request.url).origin;
-				// The dictionary is a static asset; read it the same way the client does.
 				const res = await fetch(
 					`${new URL(request.url).origin}/data/kanji.json`,
 				);
@@ -33,7 +32,6 @@ export const Route = createFileRoute("/sitemap.xml")({
 					...JLPT_KEYS.map((lv) =>
 						urlEntry(`${origin}/browse/${lv}`, 0.8, "weekly"),
 					),
-					// JLPT kanji first, then the rest by frequency; well under the 50,000 URL limit.
 					...kanji.map((k) =>
 						urlEntry(
 							`${origin}/kanji/${encodeURIComponent(k.c)}`,

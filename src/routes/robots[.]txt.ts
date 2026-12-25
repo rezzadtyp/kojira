@@ -9,9 +9,7 @@ export const Route = createFileRoute("/robots.txt")({
 				const body = [
 					"User-agent: *",
 					"Allow: /",
-					// Personal page: progress and settings live in the browser, nothing to index.
 					"Disallow: /me",
-					// Server functions and build internals.
 					"Disallow: /_serverFn/",
 					"",
 					`Sitemap: ${origin}/sitemap.xml`,

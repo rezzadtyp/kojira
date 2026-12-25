@@ -8,7 +8,6 @@ import { useKanji } from "#/lib/use-kanji";
 
 const MAX_HITS = 8;
 
-/** MagnifyingGlassIcon in the nav bar. Results open in a dropdown panel, not a new page. */
 export function SearchBox() {
 	const { list, error } = useKanji();
 	const [q, setQ] = useState("");
@@ -21,7 +20,6 @@ export function SearchBox() {
 		[list, q],
 	);
 
-	// Close the panel when the page changes, or when the user clicks or taps outside it.
 	useEffect(() => setOpen(false), [pathname]);
 	useEffect(() => {
 		const onDown = (e: MouseEvent) => {

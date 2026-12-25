@@ -1,14 +1,7 @@
-// Picks quiz kanji from the study history, favouring weak and long-unreviewed ones. Pure.
 import type { KanjiStats } from "#/lib/handwriting/history";
 
 const DAY = 86_400_000;
 
-/**
- * Selection weight of one kanji.
- * - Never written: 3 (new kanji come up often, but do not crowd out weak ones).
- * - Score: from 0.3 at 100 up to 2.3 at 0.
- * - Time since last attempt: ×1 today, up to ×3 after two weeks.
- */
 export function weightFor(stats: KanjiStats | undefined, now: number): number {
 	if (!stats) return 3;
 	const score = stats.recent ?? 50;
@@ -18,10 +11,6 @@ export function weightFor(stats: KanjiStats | undefined, now: number): number {
 	return scoreFactor * timeFactor;
 }
 
-/**
- * `n` distinct items, each drawn with probability proportional to its weight
- * (Efraimidis–Spirakis: keep the n largest u^(1/w)).
- */
 export function weightedSample<T>(
 	items: T[],
 	weight: (t: T) => number,

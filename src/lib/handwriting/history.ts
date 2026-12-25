@@ -1,10 +1,9 @@
-// Per-kanji handwriting attempts, kept in localStorage. Nothing leaves the device.
 import { useSyncExternalStore } from "react";
 
 export type QuizMode = "recall" | "blind" | "guided";
 
 export type Attempt = {
-	at: number; // epoch ms
+	at: number;
 	mode: QuizMode;
 	overall: number;
 	shape: number;
@@ -18,11 +17,8 @@ export type HandwritingHistory = Record<string, Attempt[]>;
 export type KanjiStats = {
 	attempts: number;
 	lastAt: number;
-	/** Average of the last few scored attempts (guided practice excluded), or null if none. */
 	recent: number | null;
-	/** Last score minus the one before it, or null with fewer than two. */
 	trend: number | null;
-	/** Scores of the last attempts, oldest first, for sparklines. */
 	series: number[];
 };
 
@@ -50,9 +46,7 @@ function save(next: HandwritingHistory) {
 	cache = next;
 	try {
 		localStorage.setItem(KEY, JSON.stringify(next));
-	} catch {
-		/* storage blocked: keep the history for this page */
-	}
+	} catch {}
 	for (const l of listeners) l();
 }
 
@@ -67,7 +61,6 @@ export const handwritingHistory = {
 	},
 	subscribe(l: () => void) {
 		listeners.add(l);
-		// Another tab wrote: drop the cache.
 		const onStorage = (e: StorageEvent) => {
 			if (e.key === KEY) {
 				cache = null;
@@ -82,7 +75,6 @@ export const handwritingHistory = {
 	},
 };
 
-/** Live view of the handwriting history; empty during server rendering. */
 export function useHandwritingHistory(): HandwritingHistory {
 	return useSyncExternalStore(
 		handwritingHistory.subscribe,
@@ -110,7 +102,6 @@ export function statsFor(list: Attempt[] | undefined): KanjiStats | undefined {
 	};
 }
 
-/** Average score per window, for the trend on the Saya page. */
 export function windowAverage(
 	h: HandwritingHistory,
 	fromMs: number,

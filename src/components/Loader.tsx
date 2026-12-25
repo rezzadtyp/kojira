@@ -1,4 +1,3 @@
-/** Loading indicator: the red kaiju head and its flame version take turns (crossfade). */
 export function Loader({ label, size = 140 }: { label?: string; size?: number }) {
 	return (
 		<div

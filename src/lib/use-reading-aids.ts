@@ -1,5 +1,3 @@
-// Whether example sentences and proverbs show furigana and romaji. Both on by default;
-// saved on the device and shared by every place that shows them.
 import { useCallback, useSyncExternalStore } from "react";
 
 export type ReadingAids = { furigana: boolean; romaji: boolean };
@@ -14,9 +12,7 @@ function read(): ReadingAids {
 	let raw: string | null = null;
 	try {
 		raw = localStorage.getItem(KEY);
-	} catch {
-		/* storage blocked: defaults */
-	}
+	} catch {}
 	if (cached && cached.raw === raw) return cached.value;
 	let value = DEFAULT;
 	try {
@@ -25,9 +21,7 @@ function read(): ReadingAids {
 			furigana: v?.furigana !== false,
 			romaji: v?.romaji !== false,
 		};
-	} catch {
-		/* bad value: defaults */
-	}
+	} catch {}
 	cached = { raw, value };
 	return value;
 }
@@ -49,9 +43,7 @@ export function useReadingAids(): [
 	const set = useCallback((next: Partial<ReadingAids>) => {
 		try {
 			localStorage.setItem(KEY, JSON.stringify({ ...read(), ...next }));
-		} catch {
-			/* not saved */
-		}
+		} catch {}
 		window.dispatchEvent(new Event(EVENT));
 	}, []);
 	return [aids, set];

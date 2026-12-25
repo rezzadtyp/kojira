@@ -1,17 +1,13 @@
 import { useEffect } from "react";
 
 const SOUND_URL = "/button-click.wav";
-// Anything that looks or behaves like a button, including links styled with .btn.
 const BUTTON_SELECTOR = 'button, [role="button"], .btn';
 
-/** Plays a click sound for every button press in the app, except buttons marked data-no-click-sound. */
 export function ClickSound() {
 	useEffect(() => {
 		let ctx: AudioContext | null = null;
 		let buffer: Promise<AudioBuffer | null> | null = null;
 
-		// Web Audio keeps latency low and lets rapid clicks overlap cleanly.
-		// The context is created on the first click, since browsers block audio before a user gesture.
 		const load = (audio: AudioContext) =>
 			fetch(SOUND_URL)
 				.then((res) => res.arrayBuffer())

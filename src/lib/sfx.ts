@@ -1,5 +1,3 @@
-// Short answer sounds (files in public/). Web Audio for low latency; browser only.
-
 const URLS = { correct: "/correct.wav", wrong: "/wrong.wav" } as const;
 export type Sfx = keyof typeof URLS;
 
@@ -26,12 +24,10 @@ function load(name: Sfx): Promise<AudioBuffer | null> {
 	return b;
 }
 
-/** Fetch and decode ahead of time, so the first answer sounds without delay. */
 export function preloadSfx(...names: Sfx[]) {
 	for (const n of names) void load(n);
 }
 
-/** Play a sound; call from a user gesture (click or key). Silent if audio is unavailable. */
 export async function playSfx(name: Sfx) {
 	const a = audio();
 	if (!a) return;

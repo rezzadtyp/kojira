@@ -1,24 +1,23 @@
 import idMeanings from "#/data/curated/id-meanings.json";
 import { katakanaToHiragana, romajiToHiragana } from "#/lib/romaji";
 
-// One record per kanji, as written by scripts/build-data.mjs.
 export type Kanji = {
-	c: string; // character
-	cp: string | null; // unicode codepoint, 5 hex digits (KanjiVG file name)
-	s: number | null; // stroke count
-	g: number | null; // school grade: 1-6 Kyōiku, 8 = Jōyō secondary, 9-10 = names (jinmeiyō)
-	f: number | null; // frequency rank
-	rad: number | null; // classical radical number
+	c: string;
+	cp: string | null;
+	s: number | null;
+	g: number | null;
+	f: number | null;
+	rad: number | null;
 	skip: string | null;
-	on: string[]; // on-yomi, hiragana, for search
-	onK: string[]; // on-yomi, display form (katakana)
-	kun: string[]; // kun-yomi, display form (okurigana marked with ".")
-	en: string[]; // English meanings (KANJIDIC2)
-	pr: string | null; // primary reading (AU-1), auto-picked, to be curated
-	id: null; // Indonesian meanings live in the curated file, not here
-	jl: number | null; // JLPT level: 5 = N5 ... 1 = N1, null = not in a level
-	jo: number | null; // position inside its JLPT level
-	svg: boolean; // has KanjiVG stroke data
+	on: string[];
+	onK: string[];
+	kun: string[];
+	en: string[];
+	pr: string | null;
+	id: null;
+	jl: number | null;
+	jo: number | null;
+	svg: boolean;
 };
 
 export type Example = { written: string; kana: string; meaning: string };
@@ -35,7 +34,6 @@ export const LEVEL_LABEL: Record<JlptKey, string> = {
 	other: "Di luar JLPT",
 };
 
-// Maps a level key to the numeric value stored in `jl`.
 export const LEVEL_NUM: Partial<Record<JlptKey, number>> = {
 	n5: 5,
 	n4: 4,
@@ -48,13 +46,11 @@ export function findKanji(list: Kanji[], ch: string): Kanji | undefined {
 	return list.find((k) => k.c === ch);
 }
 
-/** Indonesian meaning from the curated file, if one exists. */
 export function idMeaning(ch: string): string[] | null {
 	const v = (idMeanings as Record<string, string[]>)[ch];
 	return v && v.length ? v : null;
 }
 
-/** Kanji in one JLPT level tab, in curated order. `other` = not in any level, by frequency. */
 export function levelList(list: Kanji[], key: JlptKey): Kanji[] {
 	if (key === "other") {
 		return list
@@ -67,8 +63,6 @@ export function levelList(list: Kanji[], key: JlptKey): Kanji[] {
 		.sort((a, b) => (a.jo ?? 1e9) - (b.jo ?? 1e9));
 }
 
-// ---------- Search ----------
-
 export type Hit = {
 	k: Kanji;
 	score: number;
@@ -79,7 +73,6 @@ const CJK = /[一-龯㐀-䶿]/;
 const KANA = /[぀-ヿ]/;
 const KANJI_RE = /[一-龯㐀-䶿]/g;
 
-/** Kun-yomi stem without okurigana: "た.べる" -> "た". */
 const stem = (r: string) => r.split(".")[0];
 
 export function search(
@@ -90,7 +83,6 @@ export function search(
 	const q = raw.trim();
 	if (!q) return { hits: [], total: 0 };
 
-	// S-5: a string with kanji returns each kanji, in the order typed.
 	if (CJK.test(q)) {
 		const seen = new Set<string>();
 		const hits: Hit[] = [];
@@ -105,7 +97,6 @@ export function search(
 
 	const lower = q.toLowerCase();
 	const kanaQuery = KANA.test(q) ? katakanaToHiragana(q) : null;
-	// Romaji readings only make sense for Latin input; the same text may also be an English word.
 	const romajiQuery = /^[a-z'\- ]+$/i.test(q) ? romajiToHiragana(q) : null;
 	const readingQueries = [kanaQuery, romajiQuery].filter(
 		(x): x is string => !!x,
@@ -116,7 +107,6 @@ export function search(
 		let best = 0;
 		let why: Hit["why"] = "meaning";
 
-		// Meanings: Indonesian first (curated), then English.
 		const meanings = [
 			...(idMeaning(k.c) ?? []).map((m) => ({ m, boost: 10 })),
 			...k.en.map((m) => ({ m, boost: 0 })),
@@ -135,9 +125,7 @@ export function search(
 			}
 		}
 
-		// Readings: compare with the stem of each reading, so kun-yomi match without okurigana.
 		for (const rq of readingQueries) {
-			// Kun-yomi match both the stem ("た") and the whole word without okurigana ("たべる").
 			const readings = [
 				...k.on,
 				...k.kun.flatMap((r) => [stem(r), r.replace(/[.-]/g, "")]),
@@ -158,7 +146,6 @@ export function search(
 		if (best > 0) hits.push({ k, score: best, why });
 	}
 
-	// Same score: kanji in a JLPT level first, then by frequency.
 	hits.sort(
 		(a, b) =>
 			b.score - a.score ||
@@ -168,9 +155,6 @@ export function search(
 	return { hits: hits.slice(0, limit), total: hits.length };
 }
 
-// ---------- Stroke data ----------
-
-/** KanjiVG pinned to the release the data was built from (see scripts/build-data.mjs). */
 const KANJIVG_BASE =
 	"https://raw.githubusercontent.com/KanjiVG/kanjivg/r20260714/kanji";
 
@@ -178,7 +162,6 @@ export function kanjiSvgUrl(k: Kanji): string | null {
 	return k.cp && k.svg ? `${KANJIVG_BASE}/${k.cp}.svg` : null;
 }
 
-/** KanjiVG file of any single character, kana included (file names are 5-digit hex code points). */
 export function strokeSvgUrl(ch: string): string {
 	const cp = ch.codePointAt(0)?.toString(16).padStart(5, "0") ?? "";
 	return `${KANJIVG_BASE}/${cp}.svg`;

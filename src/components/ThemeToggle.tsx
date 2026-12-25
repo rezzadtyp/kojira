@@ -13,7 +13,6 @@ const META: Record<ThemePref, { label: string; Icon: typeof SunIcon }> = {
 };
 const ORDER: ThemePref[] = ["system", "light", "dark"];
 
-/** Applies the theme class to <html>. The same logic runs before first paint in __root. */
 export function applyTheme(pref: ThemePref) {
 	const dark =
 		pref === "dark" ||
@@ -30,7 +29,6 @@ export function useTheme() {
 		setPrefState(initial);
 		applyTheme(initial);
 
-		// Follow OS changes while on "system".
 		const mq = window.matchMedia("(prefers-color-scheme: dark)");
 		const onOs = () => {
 			if (prefs.getTheme() === "system") applyTheme("system");
@@ -48,7 +46,6 @@ export function useTheme() {
 	return { pref, setPref };
 }
 
-/** Cycles System → Light → Dark. */
 export function ThemeToggle() {
 	const { pref, setPref } = useTheme();
 	const { label, Icon } = META[pref];

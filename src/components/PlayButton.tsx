@@ -5,7 +5,6 @@ import { kanaToRomaji } from "#/lib/romaji";
 
 type Status = "idle" | "playing" | "failed";
 
-/** Button that speaks a reading. `reading` is the audio file name; children go before the icon. */
 export function PlayButton({
 	reading,
 	className,
@@ -18,13 +17,11 @@ export function PlayButton({
 	const [status, setStatus] = useState<Status>("idle");
 	const audio = useRef<HTMLAudioElement | null>(null);
 
-	// Leaving the page stops the sound.
 	useEffect(() => () => audio.current?.pause(), []);
 
 	const play = () => {
 		setStatus("playing");
 		const started = playReading(reading, (failed) => {
-			// Pressed again meanwhile: the newer clip owns the status.
 			if (audio.current !== started) return;
 			audio.current = null;
 			setStatus(failed ? "failed" : "idle");

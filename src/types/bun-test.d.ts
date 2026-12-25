@@ -1,4 +1,3 @@
-// Minimal types for `bun test` (tests/*.test.ts), so tsc passes without adding @types/bun.
 declare module "bun:test" {
 	type Matchers = {
 		toBe(v: unknown): void;
@@ -20,13 +19,11 @@ declare module "bun:test" {
 		timeoutMs?: number,
 	) => void;
 	export const test: TestFn & {
-		/** Runs the test only when `condition` holds; otherwise it is skipped. */
 		if(condition: boolean): TestFn;
 	};
 	export function expect(v: unknown): Matchers;
 }
 
 interface ImportMeta {
-	/** Directory of the current file (Bun). */
 	readonly dir: string;
 }

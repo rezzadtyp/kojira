@@ -27,18 +27,12 @@ import {
 	scoreStrokes,
 } from "#/lib/handwriting/score";
 
-/** In recall mode, a hint for the stroke appears after this many misses. */
 const AUTO_HINT = 3;
 
-/** A finished question: the first attempt's score, or 0 when skipped. */
 export type Answer = { ch: string; overall: number; skipped: boolean };
 
 type RefState = Reference | "loading" | "error";
 
-/**
- * One writing exercise: the pad, live or blind checking, hints, and the result. The first
- * finished attempt is recorded in the handwriting history; later ones are practice.
- */
 export function WritingExercise({
 	char,
 	load,
@@ -50,22 +44,17 @@ export function WritingExercise({
 	last = false,
 }: {
 	char: string;
-	/** Loads the stroke reference of `char`; called again when `char` changes. */
 	load: (char: string) => Promise<Reference | null>;
 	mode: QuizMode;
-	/** Shown above the pad. */
 	prompt?: ReactNode;
-	/** Shown before the reference loads, for the stroke counter. */
 	strokeCount?: number;
-	/** Under the answer of a skipped question. */
 	skippedNote?: ReactNode;
-	/** With it, a "next" button hands the recorded answer on; without it, the exercise just ends. */
 	onDone?: (a: Answer) => void;
 	last?: boolean;
 }) {
 	const [ref, setRef] = useState<RefState>("loading");
-	const [attempt, setAttempt] = useState(0); // reload key after a network error
-	const [strokes, setStrokes] = useState<Stroke[]>([]); // blind: all drawn; live: accepted
+	const [attempt, setAttempt] = useState(0);
+	const [strokes, setStrokes] = useState<Stroke[]>([]);
 	const [logs, setLogs] = useState<StrokeLog[]>([]);
 	const [hinted, setHinted] = useState<Set<number>>(new Set());
 	const [hintFor, setHintFor] = useState<number | null>(null);
@@ -74,7 +63,7 @@ export function WritingExercise({
 	const [message, setMessage] = useState("");
 	const [result, setResult] = useState<StrokeScoreResult | null>(null);
 	const [skipped, setSkipped] = useState(false);
-	const [answer, setAnswer] = useState<Answer | null>(null); // the first, recorded answer
+	const [answer, setAnswer] = useState<Answer | null>(null);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` is the retry key after a network error; `load` is read for the current `char` only
 	useEffect(() => {
@@ -94,7 +83,7 @@ export function WritingExercise({
 	const done = !!result || skipped;
 
 	const record = (r: StrokeScoreResult | null) => {
-		if (answer) return; // retries are practice
+		if (answer) return;
 		const a: Answer = { ch: char, overall: r?.overallScore ?? 0, skipped: !r };
 		handwritingHistory.record(char, {
 			at: Date.now(),
@@ -197,7 +186,6 @@ export function WritingExercise({
 		setSkipped(false);
 	};
 
-	// Ctrl/Cmd+Z undoes the last stroke.
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
 			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {

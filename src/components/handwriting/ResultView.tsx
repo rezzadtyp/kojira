@@ -4,7 +4,6 @@ import { BOX, type Stroke } from "#/lib/handwriting/geometry";
 import { pathStart } from "#/lib/handwriting/kanjivg";
 import type { StrokeScoreResult, StrokeVerdict } from "#/lib/handwriting/score";
 
-/** Verdict colours, always shown with a label (legend and feedback list), never alone. */
 export const VERDICT: Record<
 	StrokeVerdict | "extra",
 	{ color: string; label: string }
@@ -19,17 +18,12 @@ export const VERDICT: Record<
 
 type Layout = "side" | "layer";
 
-/**
- * After a check: the learner's strokes (coloured by verdict) next to, or on top of, the
- * KanjiVG strokes with numbered order badges, plus the scores and one line per stroke.
- */
 export function ResultView({
 	result,
 	drawn,
 	paths,
 }: {
 	result: StrokeScoreResult;
-	/** Drawn strokes, already aligned to the reference box. */
 	drawn: Stroke[];
 	paths: string[];
 }) {

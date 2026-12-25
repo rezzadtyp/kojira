@@ -1,6 +1,5 @@
 import { useReadingAids } from "#/lib/use-reading-aids";
 
-/** Two small switches: furigana and romaji on or off, for sentences and proverbs. */
 export function ReadingAidsToggle() {
 	const [aids, set] = useReadingAids();
 	return (

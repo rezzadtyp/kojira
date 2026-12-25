@@ -1,5 +1,3 @@
-// Small on-device state: theme, viewed kanji, recent searches. Nothing leaves the device.
-
 export type ThemePref = "system" | "light" | "dark";
 
 const KEYS = {
@@ -20,9 +18,7 @@ function read<T>(key: string, fallback: T): T {
 function write(key: string, value: unknown) {
 	try {
 		localStorage.setItem(key, JSON.stringify(value));
-	} catch {
-		/* storage blocked: keep working for this page */
-	}
+	} catch {}
 }
 
 export const prefs = {

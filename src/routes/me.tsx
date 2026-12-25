@@ -113,7 +113,6 @@ function SayaPage() {
 const REPO_URL = "https://github.com/rezzadtyp/kojira";
 const DONATE_URL = "https://teer.id/rusharz";
 
-/** Why Kojira exists, where its code lives, and how to support it. */
 function About() {
 	return (
 		<Section title="Tentang Kojira">
@@ -188,8 +187,6 @@ function DiscordContact() {
 	);
 }
 
-/** Discord's mark (via Simple Icons, CC0), in Discord blurple. */
-/** GitHub's mark (via Simple Icons, CC0); heroicons has no brand icons. */
 function GithubLogo() {
 	return (
 		<svg
@@ -218,7 +215,6 @@ function DiscordLogo() {
 
 const DAY = 86_400_000;
 
-/** Handwriting accuracy: this week against last week, from the quiz history on this device. */
 function HandwritingStats() {
 	const history = useHandwritingHistory();
 	const [now, setNow] = useState<number | null>(null);

@@ -4,11 +4,9 @@ import { pathStart } from "#/lib/handwriting/kanjivg";
 
 export type PadStroke = { points: Stroke; color?: string };
 
-/** Polyline points for an SVG element; a single tap becomes a dot. */
 export const polyPoints = (s: Stroke) =>
 	(s.length === 1 ? [s[0]!, s[0]!] : s).map((p) => `${p.x},${p.y}`).join(" ");
 
-/** The practice square: a border and a dashed cross, in KanjiVG's 109 box. */
 export function Grid() {
 	return (
 		<g stroke="currentColor" strokeOpacity=".14" strokeDasharray="3 4">
@@ -18,10 +16,6 @@ export function Grid() {
 	);
 }
 
-/**
- * Square writing pad using Pointer Events (touch-action: none, so drawing never scrolls the page).
- * The parent owns the strokes; the pad reports each finished stroke through `onStroke`.
- */
 export function HandwritingPad({
 	strokes,
 	onStroke,
@@ -34,13 +28,9 @@ export function HandwritingPad({
 }: {
 	strokes: PadStroke[];
 	onStroke: (s: Stroke) => void;
-	/** Faint underlay of the whole kanji with numbered start points (guided mode). */
 	ghost?: string[];
-	/** One reference stroke to show as a hint, with its start point. */
 	hint?: string | null;
-	/** A rejected stroke, shown in red for a moment. */
 	flash?: Stroke | null;
-	/** Changing this number shakes the pad once. */
 	shake?: number;
 	disabled?: boolean;
 	label: string;
@@ -66,7 +56,6 @@ export function HandwritingPad({
 	const move = (e: React.PointerEvent<SVGSVGElement>) => {
 		const s = live.current;
 		if (!s) return;
-		// Coalesced events keep fast strokes smooth on phones and pens.
 		const coalesced = e.nativeEvent.getCoalescedEvents?.() ?? [];
 		const events = coalesced.length ? coalesced : [e.nativeEvent];
 		const r = e.currentTarget.getBoundingClientRect();
@@ -155,7 +144,6 @@ export function HandwritingPad({
 	);
 }
 
-/** Faint kanji with numbered start points. */
 export function Ghost({ paths }: { paths: string[] }) {
 	return (
 		<g aria-hidden>

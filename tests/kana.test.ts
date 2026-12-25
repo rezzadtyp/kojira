@@ -82,7 +82,6 @@ describe("notes and look-alikes", () => {
 	});
 });
 
-// The stroke files come from the local KanjiVG copy when it is there (scripts/data-src is not committed).
 const KVG = join(import.meta.dir, "../scripts/data-src/kanjivg/kanji");
 test.if(existsSync(KVG))("KanjiVG has strokes for every writable letter", () => {
 	const missing = KANA.filter((k) => k.group !== "yoon")

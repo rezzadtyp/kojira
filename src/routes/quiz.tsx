@@ -71,9 +71,6 @@ const MODES: { value: QuizMode; label: string; note: string }[] = [
 	},
 ];
 
-/** Misses on one stroke before recall mode shows it. */
-
-/** What the quiz asks for: kanji from the study history, or one of the kana scripts. */
 type Material = "kanji" | Script;
 const MATERIALS: { value: Material; label: string }[] = [
 	{ value: "kanji", label: "Kanji" },
@@ -131,8 +128,6 @@ function QuizPage() {
 	const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
 	const [session, setSession] = useState<Session | null>(null);
 
-	// Study history and settings live in localStorage: read them after mount.
-	// A ?materi= link (from the kana pages) picks the material for this visit.
 	useEffect(() => {
 		setViewed(prefs.viewed());
 		const saved = readSettings();
@@ -142,9 +137,7 @@ function QuizPage() {
 		setSettings(s);
 		try {
 			localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
-		} catch {
-			/* not saved; still used for this visit */
-		}
+		} catch {}
 	};
 
 	const byChar = useMemo(
@@ -152,8 +145,6 @@ function QuizPage() {
 		[list],
 	);
 	const { material } = settings;
-	// Candidates: for kanji, those opened or written before that have KanjiVG strokes;
-	// for kana, every letter of the chosen set.
 	const pool = useMemo(() => {
 		if (material !== "kanji") {
 			const groups = KANA_SETS.find((x) => x.value === settings.kanaSet)
@@ -383,7 +374,6 @@ function Run({
 	const kana = kanji ? undefined : kanaOf(ch);
 	const missing = !k && !kana;
 	const total = session.chars.length;
-	// A kanji that left the dictionary counts as skipped rather than blocking the session.
 	useEffect(() => {
 		if (missing) onAnswer({ ch, overall: 0, skipped: true });
 	}, [missing, ch, onAnswer]);
@@ -486,7 +476,6 @@ function KanaQuestion({
 	onDone: (a: Answer) => void;
 	last: boolean;
 }) {
-	// じ/ぢ and ず/づ sound the same, so the row tells them apart.
 	const sameSound =
 		kana.group === "dakuten" && (kana.romaji === "ji" || kana.romaji === "zu");
 	return (
@@ -700,7 +689,6 @@ function Trend({ delta }: { delta: number }) {
 	);
 }
 
-/** Last scores, oldest to newest. */
 function Sparkline({ values }: { values: number[] }) {
 	const w = 56;
 	const h = 22;

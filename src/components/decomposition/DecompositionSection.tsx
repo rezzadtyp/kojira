@@ -31,10 +31,6 @@ const ROLE_LABEL: Record<KanjiComponent["role"], string | null> = {
 	component: null,
 };
 
-/**
- * "Komponen & jembatan keledai" on the kanji page: the components as chips that light up their
- * strokes, a detail panel per component, and the mnemonic with the learner's own override.
- */
 export function DecompositionSection({
 	k,
 	list,
@@ -48,7 +44,6 @@ export function DecompositionSection({
 	const [hover, setHover] = useState<KanjiComponent | null>(null);
 	const [selected, setSelected] = useState<KanjiComponent | null>(null);
 
-	// A new kanji starts with nothing selected.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: reset on kanji change only
 	useEffect(() => {
 		setHover(null);
@@ -115,8 +110,6 @@ export function DecompositionSection({
 	);
 }
 
-// ---------- Diagram ----------
-
 function StrokeDiagram({
 	kanji,
 	paths,
@@ -159,8 +152,6 @@ function StrokeDiagram({
 		</svg>
 	);
 }
-
-// ---------- Chips ----------
 
 function ComponentChips({
 	components,
@@ -273,8 +264,6 @@ function Chip({
 		</button>
 	);
 }
-
-// ---------- Component panel ----------
 
 function ComponentPanel({
 	c,
@@ -405,8 +394,6 @@ function ComponentPanel({
 	);
 }
 
-// ---------- Mnemonic ----------
-
 function Mnemonic({
 	k,
 	d,
@@ -421,7 +408,6 @@ function Mnemonic({
 	// biome-ignore lint/correctness/useExhaustiveDependencies: close the editor on kanji change
 	useEffect(() => setEditing(false), [k.c]);
 
-	// Developers see the automatic draft where no curated mnemonic exists yet.
 	const draft = useMemo(() => {
 		if (!import.meta.env.DEV || d.mnemonicId) return null;
 		const byChar = new Map(list.map((x) => [x.c, x]));
@@ -544,7 +530,6 @@ const CUE = {
 	mine: { label: "Versimu", Icon: PencilIcon, tone: "border-gold-edge bg-gold/15" },
 } as const;
 
-/** A labelled cue; meaning and reading cues look different, and the label says which is which. */
 function Cue({
 	kind,
 	children,

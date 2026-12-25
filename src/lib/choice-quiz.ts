@@ -1,8 +1,5 @@
-// Multiple-choice kanji quiz: random kanji from the chosen JLPT levels,
-// each with three wrong options that cannot also be read as right. Pure.
 import { idMeaning, type JlptKey, type Kanji, LEVEL_NUM } from "#/lib/kanji";
 
-/** What a question shows and what the learner picks. */
 export type ChoiceType = "arti" | "kanji" | "bacaan";
 export const CHOICE_TYPES: ChoiceType[] = ["arti", "kanji", "bacaan"];
 export type LevelKey = Exclude<JlptKey, "other">;
@@ -11,21 +8,17 @@ export const CHOICE_LEVELS: LevelKey[] = ["n5", "n4", "n3", "n2", "n1"];
 export type ChoiceQuestion = {
 	k: Kanji;
 	type: ChoiceType;
-	/** Four kanji; the option text depends on the type. */
 	options: Kanji[];
-	/** Index of `k` in `options`. */
 	answer: number;
 };
 
 const OPTIONS = 4;
 
-/** Every meaning word of a kanji, lowercased: Indonesian if curated, else English. */
 function meaningSet(k: Kanji): Set<string> {
 	const words = idMeaning(k.c) ?? k.en;
 	return new Set(words.map((w) => w.trim().toLowerCase()));
 }
 
-/** Every reading of a kanji in hiragana: on-yomi, kun-yomi with and without okurigana. */
 export function readingSet(k: Kanji): Set<string> {
 	const out = new Set<string>(k.on);
 	for (const r of k.kun) {
@@ -42,11 +35,6 @@ const overlaps = (a: Set<string>, b: Set<string>) => {
 	return false;
 };
 
-/**
- * Could `d` be picked as a correct answer to a question about `k`? Then it cannot be a wrong option.
- * - Meaning questions: the two share a meaning word.
- * - Reading questions: either's main reading is one of the other's readings.
- */
 export function confusable(k: Kanji, d: Kanji, type: ChoiceType): boolean {
 	if (d.c === k.c) return true;
 	if (type === "bacaan") {
@@ -66,18 +54,11 @@ export function shuffled<T>(xs: T[], rand: () => number = Math.random): T[] {
 	return a;
 }
 
-/** Kanji in the chosen levels that a question can be asked about. */
 export function choicePool(list: Kanji[], levels: LevelKey[]): Kanji[] {
 	const nums = new Set(levels.map((l) => LEVEL_NUM[l]));
 	return list.filter((k) => k.jl != null && nums.has(k.jl) && !!k.pr);
 }
 
-/**
- * One question about `k`. Wrong options come from the same JLPT level when it has enough,
- * else from the whole pool. For "pick the kanji", ones with a stroke count close to the
- * answer are preferred, so the shape alone does not give it away.
- * Null if not enough distinct options exist.
- */
 export function makeQuestion(
 	k: Kanji,
 	type: ChoiceType,
@@ -95,7 +76,6 @@ export function makeQuestion(
 		candidates = near.slice(0, Math.max(OPTIONS * 3, 12));
 	}
 
-	// The wrong options must also differ from each other in what is shown.
 	const shown = (d: Kanji) =>
 		type === "bacaan" ? (d.pr ?? "") : type === "kanji" ? d.c : meaningKey(d);
 	const picked: Kanji[] = [];
@@ -116,10 +96,6 @@ function meaningKey(k: Kanji): string {
 	return [...meaningSet(k)].slice(0, 3).join(",");
 }
 
-/**
- * `n` questions on distinct random kanji (uniform; study history plays no part).
- * `types` is the set to draw from per question; with several it is mixed.
- */
 export function buildQuiz(
 	pool: Kanji[],
 	n: number,

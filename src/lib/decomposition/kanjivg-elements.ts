@@ -1,4 +1,3 @@
-// Reads the element tree of a KanjiVG file: which component groups hold which strokes. Pure.
 import type { ElementNode } from "#/lib/decomposition/types";
 
 const TAG = /<g\b([^>]*)>|<\/g>|<path\b([^>]*?)\/?>/g;
@@ -10,15 +9,9 @@ function attrs(s: string): Record<string, string> {
 	return out;
 }
 
-/** KanjiVG names some shapes with no Unicode character "CDP-…"; they cannot be shown. */
 export const isShowable = (c: string | null): c is string =>
 	!!c && !c.startsWith("CDP") && !/^[⿰-⿻]/.test(c);
 
-/**
- * The kanji's root element with its nested components. Groups without an element are lifted
- * into their parent, and split parts of one element (kvg:part) are merged into one node.
- * Null when the file has no stroke groups.
- */
 export function parseElementTree(svg: string): ElementNode | null {
 	const root: ElementNode = node({});
 	const stack: ElementNode[] = [];
@@ -56,7 +49,6 @@ export function parseElementTree(svg: string): ElementNode | null {
 		}
 	}
 
-	// The first child of the StrokePaths group is the kanji itself.
 	const kanji = root.children[0];
 	if (!kanji) return null;
 	return tidy(kanji);
@@ -74,7 +66,6 @@ function node(a: Record<string, string>): ElementNode {
 	};
 }
 
-/** Every stroke under a node, sorted. */
 export function allStrokes(n: ElementNode): number[] {
 	return [...n.strokes, ...n.children.flatMap(allStrokes)].sort(
 		(a, b) => a - b,
@@ -82,7 +73,6 @@ export function allStrokes(n: ElementNode): number[] {
 }
 
 function tidy(n: ElementNode): ElementNode {
-	// Lift unnamed groups, then merge split parts of the same element.
 	const lifted: ElementNode[] = [];
 	for (const c of n.children.map(tidy)) {
 		if (c.element) lifted.push(c);
@@ -111,7 +101,6 @@ function tidy(n: ElementNode): ElementNode {
 	};
 }
 
-/** Every component character in the tree (and the full forms of variants), without the kanji itself. */
 export function componentChars(tree: ElementNode): string[] {
 	const out = new Set<string>();
 	const walk = (n: ElementNode) => {

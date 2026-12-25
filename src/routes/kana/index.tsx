@@ -37,7 +37,6 @@ export const Route = createFileRoute("/kana/")({
 const GROUPS: KanaGroup[] = ["dasar", "dakuten", "yoon"];
 const VOWELS = ["a", "i", "u", "e", "o"];
 
-/** A letter counts as learned once its recent written score passes. */
 function learned(h: HandwritingHistory, c: string): boolean {
 	const r = statsFor(h[c])?.recent;
 	return r != null && r >= PASS;
@@ -193,7 +192,6 @@ function KanaTile({ k, learned }: { k: Kana; learned: boolean }) {
 	);
 }
 
-/** Yōon are read here, not opened: they are written as two letters. */
 function YoonCell({ k }: { k: Kana }) {
 	return (
 		<div className="flex h-20 flex-col items-center justify-center gap-1 rounded-[var(--radius-tile)] bg-sunken px-1 text-center">

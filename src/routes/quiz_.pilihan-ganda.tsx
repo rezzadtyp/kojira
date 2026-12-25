@@ -99,7 +99,6 @@ function ChoicePage() {
 		try {
 			localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
 		} catch {
-			/* not saved; still used for this visit */
 		}
 	};
 
@@ -121,7 +120,6 @@ function ChoicePage() {
 			questions: buildQuiz(pool, settings.length, typesOf(settings.kind)),
 			picks: [],
 		});
-	// Wrong ones again, with fresh wrong options, in a new order.
 	const retry = (qs: ChoiceQuestion[]) => {
 		const full = list ? choicePool(list, CHOICE_LEVELS) : pool;
 		const questions = shuffled(qs).flatMap(
@@ -185,7 +183,6 @@ function Setup({
 	const note = KINDS.find((k) => k.value === settings.kind)?.note;
 	const toggleLevel = (l: LevelKey) => {
 		const on = settings.levels.includes(l);
-		// At least one level stays on.
 		if (on && settings.levels.length === 1) return;
 		const levels = CHOICE_LEVELS.filter((x) =>
 			x === l ? !on : settings.levels.includes(x),
@@ -290,7 +287,6 @@ function Run({
 	);
 	useEffect(() => preloadSfx("correct", "wrong"), []);
 
-	// Keys 1–4 pick an option.
 	useEffect(() => {
 		if (done) return;
 		const onKey = (e: KeyboardEvent) => {
@@ -301,7 +297,6 @@ function Run({
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
 	}, [done, q.options.length, choose]);
-	// After answering, Enter or Space goes on.
 	useEffect(() => {
 		if (done) next.current?.focus();
 	}, [done]);

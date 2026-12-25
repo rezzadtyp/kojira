@@ -29,8 +29,6 @@ type Mode = "kanji" | "peribahasa";
 const LEVELS = ["Semua", "N5", "N4", "N3", "N2", "N1"] as const;
 type LevelFilter = (typeof LEVELS)[number];
 
-// A card is a front and a back; the deck decides what goes on each side.
-// `char` is set for kanji cards, so the page can link to the detail view.
 type Card = { id: string; front: ReactNode; back: ReactNode; char?: string };
 
 function shuffled<T>(xs: T[]): T[] {
@@ -49,7 +47,6 @@ function KartuPage() {
 	const { list, error } = useKanji();
 	const proverbs = useMemo(() => allProverbs(), []);
 
-	// Build the deck in an effect, not during render, so server and browser HTML match.
 	const [deck, setDeck] = useState<Card[] | null>(null);
 	useEffect(() => {
 		if (mode === "kanji") {
@@ -66,7 +63,6 @@ function KartuPage() {
 	const [i, setI] = useState(0);
 	const [flipped, setFlipped] = useState(false);
 
-	// Start from the first card whenever the deck is rebuilt.
 	useEffect(() => {
 		setI(0);
 		setFlipped(false);
@@ -224,7 +220,6 @@ function KartuPage() {
 	);
 }
 
-/** Kanji in the chosen level, or every JLPT kanji for "Semua". */
 function kanjiPool(list: Kanji[], level: LevelFilter): Kanji[] {
 	if (level === "Semua") return list.filter((k) => k.jl != null);
 	return levelList(list, level.toLowerCase() as JlptKey);
@@ -234,7 +229,6 @@ function kanjiCard(k: Kanji): Card {
 	const id = idMeaning(k.c);
 	const meanings = id ?? k.en;
 	const lvKey = levelKeyOf(k);
-	// Translation first: the front asks "what is this?", the back reveals the kanji.
 	return {
 		id: k.c,
 		char: k.c,

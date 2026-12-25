@@ -74,7 +74,7 @@ function KanaDetail() {
 
 function KanaView({ k }: { k: Kana }) {
 	const [mode, setMode] = useState<QuizMode>("guided");
-	const [round, setRound] = useState(0); // remounts the pad for a fresh attempt
+	const [round, setRound] = useState(0);
 	const other = counterpart(k.c);
 	const { prev, next } = neighbours(k.c);
 	const note = noteFor(k.c);

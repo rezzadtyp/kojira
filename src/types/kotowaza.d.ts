@@ -1,4 +1,3 @@
-// kotowaza@1.0.1 ships no type definitions. Only the parts the app uses are declared here.
 declare module "kotowaza" {
 	export type Proverb = {
 		id: string;
