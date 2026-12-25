@@ -214,6 +214,10 @@
     font-size: 0.9375rem;
     white-space: nowrap;
   }
+  .chip[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
   .chip[aria-pressed='true'],
   .chip.is-on {
     background: var(--color-brand-strong);
@@ -321,10 +325,18 @@
   100% { opacity: 0; }
 }
 .pad-flash { animation: pad-flash 700ms ease-out forwards; }
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.sheet-in { animation: sheet-in 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes tile-pop {
+  from { transform: scale(0.85); }
+}
+.tile-pop { animation: tile-pop 160ms cubic-bezier(0.34, 1.4, 0.64, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   .loader-a, .loader-b { animation: none; }
-  .pad-shake { animation: none; }
+  .pad-shake, .sheet-in, .tile-pop { animation: none; }
   .loader-b { opacity: 0; }
   .press,
   .progress > i {

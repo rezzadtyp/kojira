@@ -21,6 +21,7 @@ import { Route as ComponentCharRouteImport } from './routes/component/$char'
 import { Route as KanaIndexRouteImport } from './routes/kana/index'
 import { Route as KanaCharRouteImport } from './routes/kana/$char'
 import { Route as KanjiCharRouteImport } from './routes/kanji/$char'
+import { Route as QuizJlptRouteImport } from './routes/quiz_.jlpt'
 import { Route as QuizPilihanGandaRouteImport } from './routes/quiz_.pilihan-ganda'
 
 const IndexRoute = IndexRouteImport.update({
@@ -83,6 +84,11 @@ const KanjiCharRoute = KanjiCharRouteImport.update({
   path: '/kanji/$char',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizJlptRoute = QuizJlptRouteImport.update({
+  id: '/quiz_/jlpt',
+  path: '/quiz/jlpt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizPilihanGandaRoute = QuizPilihanGandaRouteImport.update({
   id: '/quiz_/pilihan-ganda',
   path: '/quiz/pilihan-ganda',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/component/$char': typeof ComponentCharRoute
   '/kana/$char': typeof KanaCharRoute
   '/kanji/$char': typeof KanjiCharRoute
+  '/quiz/jlpt': typeof QuizJlptRoute
   '/quiz/pilihan-ganda': typeof QuizPilihanGandaRoute
   '/browse/': typeof BrowseIndexRoute
   '/kana/': typeof KanaIndexRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/component/$char': typeof ComponentCharRoute
   '/kana/$char': typeof KanaCharRoute
   '/kanji/$char': typeof KanjiCharRoute
+  '/quiz/jlpt': typeof QuizJlptRoute
   '/quiz/pilihan-ganda': typeof QuizPilihanGandaRoute
   '/browse': typeof BrowseIndexRoute
   '/kana': typeof KanaIndexRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/component/$char': typeof ComponentCharRoute
   '/kana/$char': typeof KanaCharRoute
   '/kanji/$char': typeof KanjiCharRoute
+  '/quiz_/jlpt': typeof QuizJlptRoute
   '/quiz_/pilihan-ganda': typeof QuizPilihanGandaRoute
   '/browse/': typeof BrowseIndexRoute
   '/kana/': typeof KanaIndexRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/component/$char'
     | '/kana/$char'
     | '/kanji/$char'
+    | '/quiz/jlpt'
     | '/quiz/pilihan-ganda'
     | '/browse/'
     | '/kana/'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/component/$char'
     | '/kana/$char'
     | '/kanji/$char'
+    | '/quiz/jlpt'
     | '/quiz/pilihan-ganda'
     | '/browse'
     | '/kana'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/component/$char'
     | '/kana/$char'
     | '/kanji/$char'
+    | '/quiz_/jlpt'
     | '/quiz_/pilihan-ganda'
     | '/browse/'
     | '/kana/'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ComponentCharRoute: typeof ComponentCharRoute
   KanaCharRoute: typeof KanaCharRoute
   KanjiCharRoute: typeof KanjiCharRoute
+  QuizJlptRoute: typeof QuizJlptRoute
   QuizPilihanGandaRoute: typeof QuizPilihanGandaRoute
   BrowseIndexRoute: typeof BrowseIndexRoute
   KanaIndexRoute: typeof KanaIndexRoute
@@ -285,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KanjiCharRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz_/jlpt': {
+      id: '/quiz_/jlpt'
+      path: '/quiz/jlpt'
+      fullPath: '/quiz/jlpt'
+      preLoaderRoute: typeof QuizJlptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz_/pilihan-ganda': {
       id: '/quiz_/pilihan-ganda'
       path: '/quiz/pilihan-ganda'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComponentCharRoute: ComponentCharRoute,
   KanaCharRoute: KanaCharRoute,
   KanjiCharRoute: KanjiCharRoute,
+  QuizJlptRoute: QuizJlptRoute,
   QuizPilihanGandaRoute: QuizPilihanGandaRoute,
   BrowseIndexRoute: BrowseIndexRoute,
   KanaIndexRoute: KanaIndexRoute,

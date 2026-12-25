@@ -36,7 +36,7 @@ Kojira's look is **Playful Red**: a chunky, game-like learning app in red. It wa
 
 - `.tile`: surface, 2px `line` border, 4px bottom edge, 16px radius. Grids reflow in whole fixed-height tiles (`h-28`).
 - `.btn`, `.btn-primary`, `.btn-icon`: 44px high, 14px radius.
-- `.chip` (+ `.is-on` or `aria-pressed="true"`): 40px choice pill; selected = `brand-strong` fill.
+- `.chip` (+ `.is-on` or `aria-pressed="true"`): 40px choice pill; selected = `brand-strong` fill; `aria-disabled="true"` = 45% opacity.
 - `.badge`: 24px level or info pill.
 - `.progress > i`: gold bar in a translucent track of the current text colour.
 - Navigation: top bar (logo, search, tabs on desktop, theme toggle); phones get a four-tab bottom bar (Kanji, Kartu, Kuis, Saya). Active item = `brand-soft` fill + `brand-line` border + `brand-text`.
@@ -45,6 +45,7 @@ Kojira's look is **Playful Red**: a chunky, game-like learning app in red. It wa
 
 - Presses: 90ms ease-out edge collapse.
 - Handwriting quiz: a wrong stroke shakes the pad (320ms, off with reduced motion) and fades out in red (700ms). Stroke verdicts use green / amber / purple / red, always with a text label.
+- JLPT test: feedback slides up 16px in the action bar (220ms), placed words pop in (160ms), a wrong choice reuses the pad shake. All off with reduced motion.
 - The one authored moment is the flashcard flip: 450ms, slight overshoot (`cubic-bezier(0.34, 1.4, 0.64, 1)`).
 - Loader: `loader-1.svg` and `loader-2.svg` crossfade every 1.2s.
 - `prefers-reduced-motion` turns off press transitions, progress easing, the flip and the loader animation.

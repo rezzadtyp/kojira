@@ -20,6 +20,7 @@ Dibangun dengan TanStack Start (React), Tailwind CSS v4, paket `kotowaza` untuk 
 - **Hiragana dan katakana**: tabel huruf, catatan ejaan, huruf yang mirip dan sering tertukar, serta latihan menulis.
 - **Kuis menulis**: tulis kanji atau kana dengan tangan, lalu dapat skor bentuk, urutan, dan arah goresan langsung di perangkat. Soal diambil dari riwayat belajarmu, dengan tiga mode: Ingat, Bebas, dan Dipandu.
 - **Kuis pilihan ganda**: kanji acak dari tingkat JLPT pilihanmu. Tebak arti, kanji, atau cara bacanya.
+- **Tes JLPT N5**: 67 soal kosakata, tata bahasa, bacaan, dan menyimak. Pilih Latihan (langsung diperiksa, soal yang salah muncul lagi) atau Simulasi (berbatas waktu, dengan perkiraan nilai).
 - **Kartu hafalan** untuk kanji dan peribahasa, dengan filter tingkat JLPT.
 - **Peribahasa Jepang** lengkap dengan furigana dan arti bahasa Indonesia.
 - **Tema terang dan gelap**. Progres disimpan di perangkat, tanpa perlu akun.

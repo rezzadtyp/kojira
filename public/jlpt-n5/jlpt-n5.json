@@ -1,0 +1,1509 @@
+{
+  "id": "jlpt-n5-2024-07",
+  "title": "2024年7月 日本語能力試験 N5",
+  "level": "N5",
+  "year": 2024,
+  "month": 7,
+  "answersFrom": "'jlpt-n5-2024-07 answer.pdf' (unofficial, by Yuuki Bui). Two exceptions: bunpou-dokkai-4 is 4 (が), because the key's number says 2 but its explanation says が; bunpou-dokkai-22 is not in the key and was worked out by Claude. Listening examples: answers are the ones spoken in the recording.",
+  "sections": [
+    {
+      "id": "moji-goi",
+      "title": "言語知識",
+      "parts": [
+        {
+          "number": 1,
+          "instruction": "____の ことばは ひらがなで どう かきますか。1・2・3・4から いちばん いいものを ひとつ えらんで ください。",
+          "questions": [
+            {
+              "id": "moji-goi-1",
+              "number": 1,
+              "text": "いま <underline>店の</underline> まえにいます。",
+              "choices": [
+                "いえ",
+                "えき",
+                "みせ",
+                "へや"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "moji-goi-2",
+              "number": 2,
+              "text": "たなかさんは いま <underline>外国</underline>に います。",
+              "choices": [
+                "がいしゃ",
+                "かいしゃ",
+                "かいこく",
+                "がいこく"
+              ],
+              "answer": 4
+            },
+            {
+              "id": "moji-goi-3",
+              "number": 3,
+              "text": "さとうさんは <underline>話</underline>が じょうずです。",
+              "choices": [
+                "うた",
+                "はなし",
+                "え",
+                "じ"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "moji-goi-4",
+              "number": 4,
+              "text": "はやしさんも <underline>読んで</underline> ください。",
+              "choices": [
+                "あそんで",
+                "ならんで",
+                "よんで",
+                "えらんで"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "moji-goi-5",
+              "number": 5,
+              "text": "あたらしい こうえんは まちの <underline>北がわ</underline> にあります。",
+              "choices": [
+                "ひがしがわ",
+                "みなみがわ",
+                "にしがわ",
+                "きたがわ"
+              ],
+              "answer": 4
+            },
+            {
+              "id": "moji-goi-6",
+              "number": 6,
+              "text": "わたしは <underline>九月</underline>に けっこんします。",
+              "choices": [
+                "くがつ",
+                "きゅうがつ",
+                "くげつ",
+                "きゅうげつ"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "moji-goi-7",
+              "number": 7,
+              "text": "きのう <underline>来なかった</underline> ひとは だれですか。",
+              "choices": [
+                "きなかった",
+                "こなかった",
+                "いなかった",
+                "ねなかった"
+              ],
+              "answer": 2
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "instruction": "____のことばを どう かきますか。1・2・3・4から いちばん いいものを ひとつ えらんで ください。",
+          "questions": [
+            {
+              "id": "moji-goi-8",
+              "number": 8,
+              "text": "<underline>てんき</underline>が わるいですから、うちに いましょう。",
+              "choices": [
+                "天汽",
+                "矢気",
+                "天気",
+                "矢汽"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "moji-goi-9",
+              "number": 9,
+              "text": "あちらの <underline>そら</underline>を みてください。",
+              "choices": [
+                "犬",
+                "花",
+                "山",
+                "空"
+              ],
+              "answer": 4
+            },
+            {
+              "id": "moji-goi-10",
+              "number": 10,
+              "text": "さとうさんも <underline>たって</underline>ください。",
+              "choices": [
+                "立って",
+                "食って",
+                "位って",
+                "喰って"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "moji-goi-11",
+              "number": 11,
+              "text": "<underline>がくせい</underline>は なんにん いますか。",
+              "choices": [
+                "先生",
+                "学生",
+                "学主",
+                "先主"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "moji-goi-12",
+              "number": 12,
+              "text": "かいだんを <underline>おりて</underline> ください。",
+              "choices": [
+                "上りて",
+                "止りて",
+                "不りて",
+                "下りて"
+              ],
+              "answer": 4
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "instruction": "（　）に なにを いれますか。1・2・3・4から いちばん いいものを ひとつ えらんで ください。",
+          "questions": [
+            {
+              "id": "moji-goi-13",
+              "number": 13,
+              "text": "えいがの （　） を 2まい かいました。",
+              "choices": [
+                "ケーキ",
+                "チケット",
+                "ギター",
+                "タクシー"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "moji-goi-14",
+              "number": 14,
+              "text": "びょういんは うちから （　） ですから、バスで いきます。",
+              "choices": [
+                "ながい",
+                "おおい",
+                "おそい",
+                "とおい"
+              ],
+              "answer": 4
+            },
+            {
+              "id": "moji-goi-15",
+              "number": 15,
+              "text": "きょうは いもうとの 12（　） のたんじょうびです。",
+              "choices": [
+                "ねん",
+                "さい",
+                "だい",
+                "えん"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "moji-goi-16",
+              "number": 16,
+              "text": "（　） を わすれましたから、おかねを もって いません。",
+              "choices": [
+                "かぎ",
+                "とけい",
+                "さいふ",
+                "かさ"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "moji-goi-17",
+              "number": 17,
+              "text": "りょこうの ときは くろい くつを （　）。",
+              "choices": [
+                "はきます",
+                "つけます",
+                "かけます",
+                "かぶります"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "moji-goi-18",
+              "number": 18,
+              "text": "きょうは じゅぎょうの あと、すぐ いえに （　）。",
+              "choices": [
+                "かえります",
+                "すみます",
+                "あるきます",
+                "でかけます"
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "instruction": "____の ぶんと だいたい おなじ いみの ぶんが あります。1・2・3・4から いちばん いいものを ひとつ えらんで ください。",
+          "questions": [
+            {
+              "id": "moji-goi-19",
+              "number": 19,
+              "text": "<underline>けさ、はやしさんに あいました。</underline>",
+              "choices": [
+                "きのうの あさ、はやしさんに あいました。",
+                "きょうの ひる、はやしさんに あいました。",
+                "きょうの あさ、はやしさんに あいました。",
+                "きのうの ひる、はやしさんに あいました。"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "moji-goi-20",
+              "number": 20,
+              "text": "<underline>この かんじは かんたんです。</underline>",
+              "choices": [
+                "この かんじは やさしいです。",
+                "この かんじは むずかしいです。",
+                "この かんじは おもしろいです。",
+                "この かんじは つまらないです。"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "moji-goi-21",
+              "number": 21,
+              "text": "<underline>たなかさんは リーさんに さくぶんを おしえました。</underline>",
+              "choices": [
+                "リーさんは たなかさんに さくぶんを わたしました。",
+                "たなかさんは リーさんに さくぶんを ならいました。",
+                "たなかさんは リーさんに さくぶんを わたしました。",
+                "リーさんは たなかさんに さくぶんを ならいました。"
+              ],
+              "answer": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bunpou-dokkai",
+      "title": "ぶんぽう・どっかい",
+      "parts": [
+        {
+          "number": 1,
+          "instruction": "（　）に 何を 入れますか。1・2・3・4から いちばん いい ものを ひとつえらんで ください。",
+          "questions": [
+            {
+              "id": "bunpou-dokkai-1",
+              "number": 1,
+              "text": "<ruby>私<rt>わたし</rt></ruby>は 一か<ruby>月<rt>げつ</rt></ruby> （　） 2<ruby>回<rt>かい</rt></ruby>、ギターを <ruby>習<rt>なら</rt></ruby>っています。",
+              "choices": [
+                "も",
+                "が",
+                "を",
+                "に"
+              ],
+              "answer": 4
+            },
+            {
+              "id": "bunpou-dokkai-2",
+              "number": 2,
+              "text": "<ruby>日曜日<rt>にちようび</rt></ruby>に<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby> （　） さんぽをします。",
+              "choices": [
+                "へ",
+                "も",
+                "や",
+                "ぐらい"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "bunpou-dokkai-3",
+              "number": 3,
+              "text": "<ruby>私<rt>わたし</rt></ruby>の <ruby>母<rt>はは</rt></ruby>は <ruby>銀行<rt>ぎんこう</rt></ruby> （　） はたらいています。",
+              "choices": [
+                "が",
+                "で",
+                "へ",
+                "に"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "bunpou-dokkai-4",
+              "number": 4,
+              "text": "<ruby>私<rt>わたし</rt></ruby>は <ruby>新<rt>あたら</rt></ruby>しい カメラ （　） ほしいです。",
+              "choices": [
+                "で",
+                "か",
+                "に",
+                "が"
+              ],
+              "answer": 4
+            },
+            {
+              "id": "bunpou-dokkai-5",
+              "number": 5,
+              "text": "きのう <ruby>私<rt>わたし</rt></ruby>は デパートに 行きましたが、（　） <ruby>買<rt>か</rt></ruby>いませんでした。",
+              "choices": [
+                "何を",
+                "何も",
+                "何か",
+                "何に"
+              ],
+              "answer": 2
+            },
+            {
+              "id": "bunpou-dokkai-6",
+              "number": 6,
+              "text": "A<ruby>食堂<rt>しょくどう</rt></ruby>の ラーメンは、<ruby>大学<rt>だいがく</rt></ruby>の <ruby>食堂<rt>しょくどう</rt></ruby>のラーメンより （　） おいしいです。",
+              "choices": [
+                "あまり",
+                "すぐ",
+                "ずっと",
+                "いちばん"
+              ],
+              "answer": 3
+            },
+            {
+              "id": "bunpou-dokkai-7",
+              "number": 7,
+              "text": "(店で)\nA「このペンは （　） ですか。」\nB「100円です。」",
+              "choices": [
+                "いくら",
+                "いくつ",
+                "どれ",
+                "どうして"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "bunpou-dokkai-8",
+              "number": 8,
+              "text": "きのうの<ruby>夜<rt>よる</rt></ruby>、（　） <ruby>前<rt>まえ</rt></ruby>に <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みました。",
+              "choices": [
+                "ねる",
+                "ねて",
+                "ねた",
+                "ねている"
+              ],
+              "answer": 1
+            },
+            {
+              "id": "bunpou-dokkai-9",
+              "number": 9,
+              "text": "リー「<ruby>林<rt>はやし</rt></ruby>さん、にもつが<ruby>多<rt>おお</rt></ruby>いですね。<ruby>少<rt>すこ</rt></ruby>し（　）。」\n<ruby>林<rt>はやし</rt></ruby>「あ、すみません。おねがいします。」",
+              "choices": [
+                "<ruby>持<rt>も</rt></ruby>っていませんか",
+                "<ruby>持<rt>も</rt></ruby>たないでください",
+                "もちましたね",
+                "<ruby>持<rt>も</rt></ruby>ちましょうか。"
+              ],
+              "answer": 4
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "instruction": "つぎの文の <underline>★</underline> に入る ものは どれですか。1・2・3・4から いちばん いい ものを <ruby>一<rt>ひと</rt></ruby>つ えらんで ください。",
+          "questions": [
+            {
+              "id": "bunpou-dokkai-10",
+              "number": 10,
+              "text": "<ruby>私<rt>わたし</rt></ruby>は たんじょうびに ____ <underline>★</underline> ____ ____ <ruby>使<rt>つか</rt></ruby>っています。",
+              "choices": [
+                "くれた",
+                "<ruby>毎日<rt>まいにち</rt></ruby>",
+                "カメラを",
+                "そふが"
+              ],
+              "answer": 1,
+              "order": [
+                4,
+                1,
+                3,
+                2
+              ]
+            },
+            {
+              "id": "bunpou-dokkai-11",
+              "number": 11,
+              "text": "こうえん ____ ____ <underline>★</underline> ____ たくさんいます。",
+              "choices": [
+                "<ruby>鳥<rt>とり</rt></ruby>",
+                "に",
+                "は",
+                "が"
+              ],
+              "answer": 1,
+              "order": [
+                2,
+                3,
+                1,
+                4
+              ]
+            },
+            {
+              "id": "bunpou-dokkai-12",
+              "number": 12,
+              "text": "<ruby>今年<rt>ことし</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby> ____ ____ <underline>★</underline> ____ <ruby>山<rt>やま</rt></ruby>に<ruby>行<rt>い</rt></ruby>きます。",
+              "choices": [
+                "海",
+                "では",
+                "は",
+                "なくて"
+              ],
+              "answer": 2,
+              "order": [
+                3,
+                1,
+                2,
+                4
+              ]
+            },
+            {
+              "id": "bunpou-dokkai-13",
+              "number": 13,
+              "text": "<ruby>私<rt>わたし</rt></ruby>は <ruby>毎朝<rt>まいあさ</rt></ruby> へやを ____ ____ <underline>★</underline> ____ <ruby>出<rt>で</rt></ruby>ます。",
+              "choices": [
+                "を",
+                "から",
+                "<ruby>家<rt>いえ</rt></ruby>",
+                "そうじして"
+              ],
+              "answer": 3,
+              "order": [
+                4,
+                2,
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "instruction": "14 から 17 に 何を 入れますか。ぶんしょうの いみを 考えて、1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+          "intro": "りゅうがくせいの ブラウンさんと レーさんは さくぶんを <ruby>書<rt>か</rt></ruby>いて、クラスの みんなの <ruby>前<rt>まえ</rt></ruby>で <ruby>読<rt>よ</rt></ruby>みました。",
+          "passages": [
+            {
+              "id": "p3-1",
+              "title": "(1) ブラウンさんのさくぶん",
+              "text": "<ruby>先週<rt>せんしゅう</rt></ruby>の <ruby>日曜日<rt>にちようび</rt></ruby>に <ruby>私<rt>わたし</rt></ruby>ははじめて <ruby>日本<rt>にほん</rt></ruby>の えいがかんで えいがを <ruby>見<rt>み</rt></ruby>ました。<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>く（14）<ruby>新<rt>あたら</rt></ruby>しい えいがかんで <ruby>見<rt>み</rt></ruby>ました。えいがかんは <ruby>広<rt>ひろ</rt></ruby>くて、とても きれいでした。また（15）。"
+            },
+            {
+              "id": "p3-2",
+              "title": "(2) レーさんのさくぶん",
+              "text": "<ruby>私<rt>わたし</rt></ruby>は <ruby>先週<rt>せんしゅう</rt></ruby>の <ruby>土曜日<rt>どようび</rt></ruby>に うちで ともだちと りょうりをしました。<ruby>私<rt>わたし</rt></ruby>たちは <ruby>二<rt>ふた</rt></ruby>つの りょうりを<ruby>作<rt>つく</rt></ruby>りました。はじめは、おにぎりを<ruby>作<rt>つく</rt></ruby>りました。（16）、やさいの みそしるを <ruby>作<rt>つく</rt></ruby>りました。おにぎりは 少し むずかしかったです。でも、みそしるは （17）。ともだちと <ruby>作<rt>つく</rt></ruby>ったおにぎりと みそしるは おいしかったです。"
+            }
+          ],
+          "questions": [
+            {
+              "id": "bunpou-dokkai-14",
+              "number": 14,
+              "text": null,
+              "choices": [
+                "も",
+                "は",
+                "の",
+                "と"
+              ],
+              "answer": 3,
+              "passageId": "p3-1"
+            },
+            {
+              "id": "bunpou-dokkai-15",
+              "number": 15,
+              "text": null,
+              "choices": [
+                "<ruby>行<rt>い</rt></ruby>ってください",
+                "<ruby>行<rt>い</rt></ruby>きたいです",
+                "<ruby>来<rt>き</rt></ruby>てください",
+                "<ruby>来<rt>き</rt></ruby>たいです"
+              ],
+              "answer": 2,
+              "passageId": "p3-1"
+            },
+            {
+              "id": "bunpou-dokkai-16",
+              "number": 16,
+              "text": null,
+              "choices": [
+                "いつも",
+                "もう",
+                "しかし",
+                "それから"
+              ],
+              "answer": 4,
+              "passageId": "p3-2"
+            },
+            {
+              "id": "bunpou-dokkai-17",
+              "number": 17,
+              "text": null,
+              "choices": [
+                "かんたんでした",
+                "かんたんだったからです",
+                "かんたんではありませんでした",
+                "かんたんではなかったからです"
+              ],
+              "answer": 1,
+              "passageId": "p3-2"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "instruction": "つぎの ぶんしょうを よんで、しつもんに こたえて ください。こたえは、1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+          "passages": [
+            {
+              "id": "p4-1",
+              "title": "(1)",
+              "text": "(<ruby>会社<rt>かいしゃ</rt></ruby>で)\nムムさんは <ruby>同<rt>おな</rt></ruby>じ <ruby>会社<rt>かいしゃ</rt></ruby>の <ruby>大友<rt>おおとも</rt></ruby>さんに メールを しました。\n\n大友さん\n<ruby>机<rt>つくえ</rt></ruby>の <ruby>上<rt>うえ</rt></ruby>の おかしを ありがとう。<ruby>旅行<rt>りょこう</rt></ruby>は どうでしたか。\n<ruby>今<rt>いま</rt></ruby>、<ruby>大友<rt>おおとも</rt></ruby>さんの ところに 行きましたが、いませんでしたから、メールをしました。\nおいしかったです。ごちそうさまでした。\nムム"
+            },
+            {
+              "id": "p4-2",
+              "title": "(2)",
+              "text": "<ruby>学生<rt>がくせい</rt></ruby>の ころ、<ruby>私<rt>わたし</rt></ruby>は いつも <ruby>友<rt>とも</rt></ruby>だちと <ruby>話<rt>はな</rt></ruby>しながら <ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>学校<rt>がっこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>っていました。<ruby>今<rt>いま</rt></ruby>は <ruby>一人<rt>ひとり</rt></ruby>で <ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>に <ruby>行<rt>い</rt></ruby>きます。<ruby>会社<rt>かいしゃ</rt></ruby>まで 1<ruby>時間<rt>じかん</rt></ruby>、<ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みながら <ruby>行<rt>い</rt></ruby>きます。<ruby>今<rt>いま</rt></ruby>は <ruby>本<rt>ほん</rt></ruby>が <ruby>私<rt>わたし</rt></ruby>の<ruby>友<rt>とも</rt></ruby>だちです。"
+            }
+          ],
+          "questions": [
+            {
+              "id": "bunpou-dokkai-18",
+              "number": 18,
+              "text": "このメールで、ムムさんは <ruby>大友<rt>おおとも</rt></ruby>さんに <ruby>何<rt>なに</rt></ruby>が<ruby>言<rt>い</rt></ruby>いたいですか。",
+              "choices": [
+                "おかしを ありがとうございます。",
+                "わたしも <ruby>旅行<rt>りょこう</rt></ruby>に <ruby>行<rt>い</rt></ruby>きたいです。",
+                "<ruby>今<rt>いま</rt></ruby>、<ruby>大友<rt>おおとも</rt></ruby>さんは どこに いますか。",
+                "わたしも おかしが <ruby>好<rt>す</rt></ruby>きです。"
+              ],
+              "answer": 1,
+              "passageId": "p4-1"
+            },
+            {
+              "id": "bunpou-dokkai-19",
+              "number": 19,
+              "text": "「<ruby>私<rt>わたし</rt></ruby>」は<ruby>今<rt>いま</rt></ruby>、<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>何<rt>なに</rt></ruby>をしますか。",
+              "choices": [
+                "<ruby>友<rt>とも</rt></ruby>だちと<ruby>話<rt>はな</rt></ruby>します。",
+                "<ruby>友<rt>とも</rt></ruby>だちと<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+                "<ruby>一人<rt>ひとり</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。",
+                "<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>話<rt>はな</rt></ruby>します。"
+              ],
+              "answer": 3,
+              "passageId": "p4-2"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "instruction": "つぎの ぶんしょうを よんで、しつもんに こたえて ください。こたえは、1・2・3・4から いちばん いい ものを ひとつ えらんで ください。",
+          "intro": "これは ランさんが <ruby>書<rt>か</rt></ruby>いたさくぶんです。",
+          "passages": [
+            {
+              "id": "p5-1",
+              "title": "<ruby>青木山<rt>あおきやま</rt></ruby>に のぼりました",
+              "author": "ラン",
+              "text": "きのう、はじめて <ruby>青木山<rt>あおきやま</rt></ruby>に のぼりました。<ruby>山<rt>やま</rt></ruby>の <ruby>上<rt>うえ</rt></ruby>の さくらが <ruby>見<rt>み</rt></ruby>たかったからです。\n<ruby>山<rt>やま</rt></ruby>の <ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>から <ruby>山<rt>やま</rt></ruby>の <ruby>上<rt>うえ</rt></ruby>まで 2<ruby>時間<rt>じかん</rt></ruby> かかります。<ruby>私<rt>わたし</rt></ruby>は 15<ruby>分<rt>ぶ</rt></ruby>ぐらい のぼって、すぐに つかれました。でも、<ruby>山<rt>やま</rt></ruby>で <ruby>会<rt>あ</rt></ruby>った <ruby>人<rt>ひと</rt></ruby>たちが みんな、<ruby>私<rt>わたし</rt></ruby>に <ruby>元気<rt>げんき</rt></ruby>な<ruby>声<rt>こえ</rt></ruby>で「こんにちは。」と <ruby>言<rt>い</rt></ruby>いました。ちょっと ①<underline>うれしかった</underline>です。\n1<ruby>時<rt>じ</rt></ruby>ごろ <ruby>山<rt>やま</rt></ruby>の <ruby>上<rt>うえ</rt></ruby>に <ruby>着<rt>つ</rt></ruby>きました。さくらの <ruby>木<rt>き</rt></ruby>は ありましたが、<ruby>花<rt>はな</rt></ruby>は ありませんでした。<ruby>近<rt>ちか</rt></ruby>くに いた <ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に「さくらの <ruby>花<rt>はな</rt></ruby>は まだですか。」と 聞きました。女の人は「山の 上は 寒いですから、花は まだですよ。来月のはじめごろは きれいですよ。」と言いました。\nですから、②<underline><ruby>来月<rt>らいげつ</rt></ruby>また<ruby>行<rt>い</rt></ruby>きたい</underline>です。"
+            }
+          ],
+          "questions": [
+            {
+              "id": "bunpou-dokkai-20",
+              "number": 20,
+              "text": "どうして ①<underline>うれしかった</underline>ですか",
+              "choices": [
+                "はじめて <ruby>青木山<rt>あおきやま</rt></ruby>に のぼったから。",
+                "山で ぜんぜん つかれなかったから。",
+                "<ruby>山<rt>やま</rt></ruby>で <ruby>会<rt>あ</rt></ruby>った <ruby>人<rt>ひと</rt></ruby>たちと いっしょに <ruby>山<rt>やま</rt></ruby>に のぼったから。",
+                "<ruby>山<rt>やま</rt></ruby>で <ruby>会<rt>あ</rt></ruby>った <ruby>人<rt>ひと</rt></ruby>たちが 「<ruby>私<rt>わたし</rt></ruby>」に 「こんにちは。」と <ruby>言<rt>い</rt></ruby>ったから。"
+              ],
+              "answer": 4,
+              "passageId": "p5-1"
+            },
+            {
+              "id": "bunpou-dokkai-21",
+              "number": 21,
+              "text": "どうして ②<underline><ruby>来月<rt>らいげつ</rt></ruby>また<ruby>行<rt>い</rt></ruby>きたい</underline>ですか。",
+              "choices": [
+                "さくらの <ruby>花<rt>はな</rt></ruby>が <ruby>見<rt>み</rt></ruby>たいから。",
+                "さくらではない ほかの<ruby>花<rt>はな</rt></ruby>も <ruby>見<rt>み</rt></ruby>たいから。",
+                "<ruby>山<rt>やま</rt></ruby>で <ruby>会<rt>あ</rt></ruby>った <ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に また<ruby>会<rt>あ</rt></ruby>いたいから。",
+                "<ruby>山<rt>やま</rt></ruby>で もっと たくさんの<ruby>人<rt>ひと</rt></ruby>と <ruby>話<rt>はな</rt></ruby>したいから。"
+              ],
+              "answer": 1,
+              "passageId": "p5-1"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "instruction": "みぎの ページを <ruby>見<rt>み</rt></ruby>て、<ruby>下<rt>した</rt></ruby>の しつもんに こたえて ください。こたえは、1・2・3・4から いちばん いい ものを <ruby>一<rt>ひと</rt></ruby>つ えらんで ください。",
+          "passages": [
+            {
+              "id": "p6-1",
+              "title": "「Yuuki やすい！」",
+              "text": "なかいの<ruby>町<rt>ちょう</rt></ruby> <ruby>今週<rt>こんしゅう</rt></ruby>の <ruby>安<rt>やす</rt></ruby>い <ruby>店<rt>みせ</rt></ruby>\n12月13日(金)・14日(土)・15日(日)\n<ruby>今週<rt>こんしゅう</rt></ruby>は <ruby>下<rt>した</rt></ruby>の <ruby>四<rt>よっ</rt></ruby>つの <ruby>店<rt>みせ</rt></ruby>が <ruby>安<rt>やす</rt></ruby>いですよ",
+              "shops": [
+                {
+                  "number": 1,
+                  "name": "<ruby>六八<rt>ろくはち</rt></ruby>くだもの",
+                  "phone": "722-7868",
+                  "items": [
+                    {
+                      "day": "13日(金)",
+                      "item": "みかん",
+                      "price": 198
+                    },
+                    {
+                      "day": "14日(土)",
+                      "item": "バナナ",
+                      "price": 89
+                    },
+                    {
+                      "day": "15日(日)",
+                      "item": "いちご",
+                      "price": 300
+                    }
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "とりの たかだ",
+                  "phone": "722-0193",
+                  "items": [
+                    {
+                      "day": "13日(金)",
+                      "item": "とり<ruby>肉<rt>にく</rt></ruby>",
+                      "price": 150
+                    },
+                    {
+                      "day": "14日(土)",
+                      "item": "たまご",
+                      "price": 99
+                    },
+                    {
+                      "day": "15日(日)",
+                      "item": "とり<ruby>肉<rt>にく</rt></ruby>",
+                      "price": 150
+                    }
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "すずきスーパー",
+                  "phone": "725-8531",
+                  "items": [
+                    {
+                      "day": "13日(金)",
+                      "item": "ジュース",
+                      "price": 50
+                    },
+                    {
+                      "day": "14日(土)",
+                      "item": "とうふ",
+                      "price": 48
+                    },
+                    {
+                      "day": "15日(日)",
+                      "item": "チョコレート",
+                      "price": 88
+                    }
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "スーパーやまだ",
+                  "phone": "721-9040",
+                  "items": [
+                    {
+                      "day": "13日(金)",
+                      "item": "りんご",
+                      "price": 50
+                    },
+                    {
+                      "day": "14日(土)",
+                      "item": "ぎゅうにゅう",
+                      "price": 120
+                    },
+                    {
+                      "day": "15日(日)",
+                      "item": "アイスクリーム",
+                      "price": 80
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "id": "bunpou-dokkai-22",
+              "number": 22,
+              "text": "ダトさんは、たまごと りんごを <ruby>安<rt>やす</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>に <ruby>買<rt>か</rt></ruby>いたいです。いつ どの<ruby>店<rt>みせ</rt></ruby>へ <ruby>行<rt>い</rt></ruby>きますか。",
+              "choices": [
+                "13日に④、14日に②",
+                "13日に④、15日に①",
+                "14日に②、15日に①",
+                "14日に②、15日に④"
+              ],
+              "answer": 1,
+              "passageId": "p6-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choukai",
+      "title": "ちょうかい",
+      "parts": [
+        {
+          "number": 1,
+          "instruction": "もんだい1では、まず しつもんを きいて ください。それから はなしを きいて、もんだいようしの 1から4の なかから、いちばん いい ものを ひとつ えらんで ください。",
+          "example": {
+            "id": "choukai-1-example",
+            "number": 0,
+            "text": "学生は今日、うちでどこを勉強しますか。",
+            "choices": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "answer": 3,
+            "choicesIn": "image",
+            "image": "images/choukai-1-example.png",
+            "situation": "クラスで先生が話しています。",
+            "script": [
+              {
+                "speaker": "先生",
+                "text": "では、今日は20ページまで終わりましたから、21ページは宿題ですね。"
+              },
+              {
+                "speaker": "学生",
+                "text": "全部ですか。"
+              },
+              {
+                "speaker": "先生",
+                "text": "いえ、21ページの1番です。2番はクラスでします。"
+              }
+            ],
+            "audio": "audio/choukai-1-example.mp3"
+          },
+          "questions": [
+            {
+              "id": "choukai-1-1",
+              "number": 1,
+              "text": "店の人は何をいくつ持って来ますか。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "choicesIn": "image",
+              "image": "images/choukai-1-1.png",
+              "audio": "audio/choukai-1-1.mp3",
+              "situation": "レストランで女の人と店の人が話しています。",
+              "script": [
+                {
+                  "speaker": "女",
+                  "text": "すみません。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "はい。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "スパゲティを2つとリンゴジュースを1つお願いします。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "はい、スパゲッティとリンゴジュースを2つですね。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "いいえ、ジュースは1つです。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "失礼しました。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-1-2",
+              "number": 2,
+              "text": "男の留学生は女の学生に何色の箱をあげますか。",
+              "choices": [
+                "みどり",
+                "あお",
+                "きいろ",
+                "ちゃいろ"
+              ],
+              "answer": 1,
+              "choicesIn": "text",
+              "image": null,
+              "audio": "audio/choukai-1-2.mp3",
+              "situation": "男の留学生と女の学生が話しています。",
+              "script": [
+                {
+                  "speaker": "男",
+                  "text": "これは僕の国のチョコレートです。4つの箱の中から1つ選んでください。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "ありがとうございます。箱の色は緑と青と黄色と茶色4つありますね。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "はい。でも中は全部同じチョコです。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "じゃ、緑をください。かわいい箱だから、後で箱を使いたいです。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-1-3",
+              "number": 3,
+              "text": "男の学生はいつ宿題を出しますか。",
+              "choices": [
+                "かようび",
+                "すいようび",
+                "もくようび",
+                "きんようび"
+              ],
+              "answer": 2,
+              "choicesIn": "text",
+              "image": null,
+              "audio": "audio/choukai-1-3.mp3",
+              "situation": "教室で男の学生と先生が話しています。",
+              "script": [
+                {
+                  "speaker": "男",
+                  "text": "先生、この宿題はいつまでですか。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "うん…今日は火曜日ですから、木曜日の授業の時に出してください。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "あのう、私は木曜日病院に行きます。すみません、休みます。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "あ、そうですか。じゃ、明日出してください。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "はい、わかりました。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-1-4",
+              "number": 4,
+              "text": "女の人はいくら渡しますか。",
+              "choices": [
+                "300えん",
+                "500えん",
+                "600えん",
+                "800えん"
+              ],
+              "answer": 2,
+              "choicesIn": "text",
+              "image": null,
+              "audio": "audio/choukai-1-4.mp3",
+              "situation": "プールの入り口で、女の人と男の人が話しています。",
+              "script": [
+                {
+                  "speaker": "女",
+                  "text": "プールのチケットを大人1枚、子供2枚、お願いします。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "大人は1人500円です。今日は子供の日だから、子供はチケットはいりません。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "そうですか。あ、ちょうどあります。いつもは 子供はいくらですか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "子供は1人300円です。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-1-5",
+              "number": 5,
+              "text": "男の人は今からどこへ行きますか。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 3,
+              "choicesIn": "image",
+              "image": "images/choukai-1-5.png",
+              "audio": "audio/choukai-1-5.mp3",
+              "situation": "電話で男の人と女の人が話しています。",
+              "script": [
+                {
+                  "speaker": "男",
+                  "text": "もしもし、今デパートに着きました。どこにいますか。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "今3階です。帽子を見ています。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "帽子ですね。すぐ行きます"
+                },
+                {
+                  "speaker": "女",
+                  "text": "あ、今から1階に行きます。傘を見たいです。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "はい、傘ですね。うん…どこにありますか。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "じゃ、1階のカバンの店に来てください。入り口の近くにありますよ。私も行きます。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "わかりました。買い物の後でお茶を飲みましょう。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "はい。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-1-6",
+              "number": 6,
+              "text": "学生は明日、家から何を持って行きますか。",
+              "choices": [
+                "ノートとペン",
+                "ノートとひるごはん",
+                "ペンとのみもの",
+                "のみものとひるごはん"
+              ],
+              "answer": 3,
+              "choicesIn": "text",
+              "image": null,
+              "audio": "audio/choukai-1-6.mp3",
+              "situation": "教室で先生が学生に話しています。",
+              "script": [
+                {
+                  "speaker": null,
+                  "text": "皆さん、明日はバスで古い町を見に行きます。町の人からいろいろ話を聞いて、ノートにメモしましょう。ノートは明日、教室で渡します。ペンは自分のを持って来てくださいね。ええ、それから暑いですから、飲み物を忘れないでください。昼ごはんは街の食堂で食べますから、要りませんよ。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-1-7",
+              "number": 7,
+              "text": "学生は夜10時から鍵をどう開けますか。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 4,
+              "choicesIn": "image",
+              "image": "images/choukai-1-7.png",
+              "audio": "audio/choukai-1-7.mp3",
+              "situation": "アパートの門で、男の人が今日から住む学生に話しています。",
+              "script": [
+                {
+                  "speaker": null,
+                  "text": "この門は夜10時から朝6時まで鍵がかかります。鍵の開け方は一番上の黒いボタンを押して、それから1006を押します。番号は鍵が閉まる時間と開く時間です。外の人に番号を教えないでくださいね。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "instruction": "もんだい2では、まず しつもんを きいてください。そのあと、もんだいようしを 見て ください。読む 時間が あります。それから 話を 聞いて、もんだいようしの 1から4の 中から、いちばん いい ものを 一つ えらんで ください。",
+          "example": {
+            "id": "choukai-2-example",
+            "number": 0,
+            "text": "男の人は昨日、どこへ行きましたか。男の人です。",
+            "choices": [
+              "としょかん",
+              "えき",
+              "デパート",
+              "レストラン"
+            ],
+            "answer": 3,
+            "choicesIn": "text",
+            "image": null,
+            "situation": "男の人と女の人が話しています。",
+            "script": [
+              {
+                "speaker": "男",
+                "text": "山田さん、昨日どこかへ行きましたか。"
+              },
+              {
+                "speaker": "女",
+                "text": "図書館へ行きました。"
+              },
+              {
+                "speaker": "男",
+                "text": "駅のそばの図書館ですか。"
+              },
+              {
+                "speaker": "女",
+                "text": "はい。"
+              },
+              {
+                "speaker": "男",
+                "text": "僕は山川デパートへ行って、買い物をしました。"
+              },
+              {
+                "speaker": "女",
+                "text": "え、私も昨日の夜、山川デパートのレストランへ行きましたよ。"
+              },
+              {
+                "speaker": "男",
+                "text": "そうですか。"
+              }
+            ],
+            "audio": "audio/choukai-2-example.mp3"
+          },
+          "questions": [
+            {
+              "id": "choukai-2-1",
+              "number": 1,
+              "text": "女の学生はどのスポーツが一番好きですか。女の学生です。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 1,
+              "choicesIn": "image",
+              "image": "images/choukai-2-1.png",
+              "audio": "audio/choukai-2-1.mp3",
+              "situation": "男の学生と女の学生が話しています。",
+              "script": [
+                {
+                  "speaker": "男",
+                  "text": "鈴木さんはどんなスポーツが好きですか。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "テニスが一番好きです。毎日練習をしています。木村さんはどんなスポーツが好きですか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "バスケットボールとサッカーが好きです。それからよく公園を走っています。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "あ、そうですか。私も時々走っています。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-2-2",
+              "number": 2,
+              "text": "男の人が描いた絵はどれですか。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 4,
+              "choicesIn": "image",
+              "image": "images/choukai-2-2.png",
+              "audio": "audio/choukai-2-2.mp3",
+              "situation": "絵の教室で、女の人と男の人が話しています。",
+              "script": [
+                {
+                  "speaker": "女",
+                  "text": "高橋さんの絵はどれですか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "あれです。山と川を描いた絵です。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "あの橋の絵ですか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "いいえ、川の横に大きな木のある絵です。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "ああ、あれですか。いい絵ですね。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-2-3",
+              "number": 3,
+              "text": "2人は山田さんに何をあげますか。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 4,
+              "choicesIn": "image",
+              "image": "images/choukai-2-3.png",
+              "audio": "audio/choukai-2-3.mp3",
+              "situation": "男の人と女の人が話しています。",
+              "script": [
+                {
+                  "speaker": "男",
+                  "text": "来月、山田さんが結婚しますから、一緒に何かプレゼントをあげませんか。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "いいですね。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "何をあげましょうか。コーヒーカップ…あ、スプーンもいいですね。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "そうですね。どちらもいいですが…山田さんは花をよく買いますから、花瓶はどうですか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "ああ、いいですね。そうしましょう。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-2-4",
+              "number": 4,
+              "text": "2人は今日どこで昼ご飯を食べますか。",
+              "choices": [
+                "かいしゃのしょくどう",
+                "ラーメンや",
+                "うどんや",
+                "カレーや"
+              ],
+              "answer": 3,
+              "choicesIn": "text",
+              "image": null,
+              "audio": "audio/choukai-2-4.mp3",
+              "situation": "会社で男の人と女の人が話しています。",
+              "script": [
+                {
+                  "speaker": "男",
+                  "text": "昼だね。会社の食堂に行く？"
+                },
+                {
+                  "speaker": "女",
+                  "text": "一緒に行く。今日は寒いから、ラーメンかうどんが食べたい。カレーもいいね。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "先週、会社の近くにできた うどん屋には行った？会社の食堂よりずっと安くて美味しかったよ。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "知らなかった。行きたい。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "じゃ、今日行く？"
+                },
+                {
+                  "speaker": "女",
+                  "text": "うん。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-2-5",
+              "number": 5,
+              "text": "2人は来週の土曜日何をしますか。来週の土曜日です。",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": 2,
+              "choicesIn": "image",
+              "image": "images/choukai-2-5.png",
+              "audio": "audio/choukai-2-5.mp3",
+              "situation": "女の人と男の人が話しています。",
+              "script": [
+                {
+                  "speaker": "女",
+                  "text": "休みの日はいつも何をしていますか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "図書館に行ったり、買い物に行ったりしています。サラさんは？"
+                },
+                {
+                  "speaker": "女",
+                  "text": "映画館によく行きます。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "僕も映画が好きです。今週の土曜日、一緒に行きませんか。"
+                },
+                {
+                  "speaker": "女",
+                  "text": "すみません。今週は日曜に山に行きますから、土曜は友達と靴を買いに行きます。来週の土曜はどうですか。"
+                },
+                {
+                  "speaker": "男",
+                  "text": "はい、行きましょう。"
+                }
+              ]
+            },
+            {
+              "id": "choukai-2-6",
+              "number": 6,
+              "text": "次の授業は初めにテキストの何課を勉強しますか。",
+              "choices": [
+                "だい4かい",
+                "だい5かい",
+                "だい6かい",
+                "だい7かい"
+              ],
+              "answer": 4,
+              "choicesIn": "text",
+              "image": null,
+              "audio": "audio/choukai-2-6.mp3",
+              "situation": "教室で先生が話しています。",
+              "script": [
+                {
+                  "speaker": null,
+                  "text": "今日の授業はここまでです。えー、次の授業は明後日、4日ですね。今日はテキストの5課と6課を勉強しました。えー、6課は練習問題が全部終わりませんでしたが、次の授業は7課から始めます。それから、6課と7課の練習問題を一緒にやります。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "instruction": "もんだい3では、えを みながら しつもんを きいて ください。やじるし(→)の ひとは なんと いいますか。1から3の なかから、いちばん いいものを ひとつ えらんで ください。",
+          "example": {
+            "id": "choukai-3-example",
+            "number": 0,
+            "text": "レストランでお店の人を呼びます。何と言いますか。",
+            "choices": [
+              "いらっしゃいませ",
+              "失礼しました",
+              "すみません"
+            ],
+            "answer": 3,
+            "choicesIn": "audio",
+            "image": "images/choukai-3-example.png",
+            "audio": "audio/choukai-3-example.mp3"
+          },
+          "questions": [
+            {
+              "id": "choukai-3-1",
+              "number": 1,
+              "text": "時計を忘れました。今の時間が知りたいです。友達に何と言いますか。",
+              "choices": [
+                "今何時？",
+                "今時間がある？",
+                "今10時だよ"
+              ],
+              "answer": 1,
+              "choicesIn": "audio",
+              "image": "images/choukai-3-1.png",
+              "audio": "audio/choukai-3-1.mp3"
+            },
+            {
+              "id": "choukai-3-2",
+              "number": 2,
+              "text": "友達の誕生日です。何と言いますか。",
+              "choices": [
+                "おめでとう",
+                "どうぞよろしく",
+                "どういたしまして"
+              ],
+              "answer": 1,
+              "choicesIn": "audio",
+              "image": "images/choukai-3-2.png",
+              "audio": "audio/choukai-3-2.mp3"
+            },
+            {
+              "id": "choukai-3-3",
+              "number": 3,
+              "text": "漢字の読み方がわかりません。友達に何と言いますか。",
+              "choices": [
+                "どの漢字を読みますか",
+                "これは何と読みますか",
+                "辞書を見ましたか"
+              ],
+              "answer": 2,
+              "choicesIn": "audio",
+              "image": "images/choukai-3-3.png",
+              "audio": "audio/choukai-3-3.mp3"
+            },
+            {
+              "id": "choukai-3-4",
+              "number": 4,
+              "text": "会社で傘がない人がいます。傘を1つ貸します。何と言いますか。",
+              "choices": [
+                "これを1つください",
+                "黒い傘が欲しいですか",
+                "この傘を使ってください"
+              ],
+              "answer": 3,
+              "choicesIn": "audio",
+              "image": "images/choukai-3-4.png",
+              "audio": "audio/choukai-3-4.mp3"
+            },
+            {
+              "id": "choukai-3-5",
+              "number": 5,
+              "text": "交番の前に人がたくさんいます。自分は何も知りません。何と言いますか。",
+              "choices": [
+                "何かありましたか",
+                "これはどうしますか",
+                "何が難しいですか"
+              ],
+              "answer": 1,
+              "choicesIn": "audio",
+              "image": "images/choukai-3-5.png",
+              "audio": "audio/choukai-3-5.mp3"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "instruction": "もんだい4では、えなどが ありません。まず ぶんを きいて ください。それから、その へんじを きいて、1から3の なかから、いちばん いいものを ひとつ えらんで ください。",
+          "questions": [
+            {
+              "id": "choukai-4-1",
+              "number": 1,
+              "text": "山田さんは毎日、学校まで何で来ますか。",
+              "choices": [
+                "八時に来ます",
+                "自転車です",
+                "毎日来ています"
+              ],
+              "answer": 2,
+              "choicesIn": "audio",
+              "image": null,
+              "audio": "audio/choukai-4-1.mp3"
+            },
+            {
+              "id": "choukai-4-2",
+              "number": 2,
+              "text": "すみません、近くに本屋はありますか。",
+              "choices": [
+                "あっ、5冊ありますよ",
+                "あっ、雑誌の隣ですよ",
+                "あっ、あのデパートの前ですよ"
+              ],
+              "answer": 3,
+              "choicesIn": "audio",
+              "image": null,
+              "audio": "audio/choukai-4-2.mp3"
+            },
+            {
+              "id": "choukai-4-3",
+              "number": 3,
+              "text": "あそこにいる方はどなたですか。",
+              "choices": [
+                "あの方です",
+                "あそこにいます",
+                "田中さんです"
+              ],
+              "answer": 3,
+              "choicesIn": "audio",
+              "image": null,
+              "audio": "audio/choukai-4-3.mp3"
+            },
+            {
+              "id": "choukai-4-4",
+              "number": 4,
+              "text": "クッキーを作って持って来たよ、食べる？",
+              "choices": [
+                "ときどき作るよ",
+                "ありがとう、もらうよ",
+                "今食べていないよ"
+              ],
+              "answer": 2,
+              "choicesIn": "audio",
+              "image": null,
+              "audio": "audio/choukai-4-4.mp3"
+            },
+            {
+              "id": "choukai-4-5",
+              "number": 5,
+              "text": "李さんは日本に来てどのくらいですか。",
+              "choices": [
+                "ちょうど1年です",
+                "八時間かかります",
+                "二回来ました"
+              ],
+              "answer": 1,
+              "choicesIn": "audio",
+              "image": null,
+              "audio": "audio/choukai-4-5.mp3"
+            },
+            {
+              "id": "choukai-4-6",
+              "number": 6,
+              "text": "お仕事は何ですか。",
+              "choices": [
+                "学校の先生がいます",
+                "仕事をしています",
+                "銀行に勤めています"
+              ],
+              "answer": 3,
+              "choicesIn": "audio",
+              "image": null,
+              "audio": "audio/choukai-4-6.mp3"
+            }
+          ],
+          "example": {
+            "id": "choukai-4-example",
+            "number": 0,
+            "text": "お国はどちらですか。",
+            "choices": [
+              "あちらです",
+              "アメリカです",
+              "部屋です"
+            ],
+            "answer": 2,
+            "choicesIn": "audio",
+            "image": null,
+            "audio": "audio/choukai-4-example.mp3"
+          }
+        }
+      ]
+    }
+  ],
+  "listeningScriptFrom": "'jlpt-n5-2024-07 script choukai.pdf' (unofficial, by Yuuki Bui). The four examples are not in it: they were transcribed from the audio by speech recognition and corrected by Claude."
+}
