@@ -1,4 +1,4 @@
-const AUDIO_BASE = "https://pub-f7406b8292a5493e85457232f78c13e2.r2.dev/audio/ja";
+const AUDIO_BASE = import.meta.env.VITE_CDN_URL!;
 
 let current: HTMLAudioElement | null = null;
 
