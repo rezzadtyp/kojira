@@ -1,6 +1,9 @@
 export const SECTION_IDS = ["moji-goi", "bunpou-dokkai", "choukai"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
+export const TEST_LEVELS = ["n5", "n4"] as const;
+export type TestLevel = (typeof TEST_LEVELS)[number];
+
 export type ScriptLine = { speaker: string | null; text: string };
 
 export type Question = {
@@ -16,6 +19,7 @@ export type Question = {
 	audio?: string;
 	situation?: string;
 	script?: ScriptLine[];
+	table?: { columns: string[]; rows: string[][] };
 };
 
 export type Shop = {
@@ -27,7 +31,7 @@ export type Shop = {
 
 export type Passage = {
 	id: string;
-	title: string;
+	title?: string;
 	author?: string;
 	text: string;
 	shops?: Shop[];
@@ -52,6 +56,7 @@ export type JlptTest = {
 
 export type Item = {
 	id: string;
+	level: TestLevel;
 	section: SectionId;
 	part: Part;
 	q: Question;

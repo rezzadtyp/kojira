@@ -12,47 +12,77 @@ import {
 	startPractice,
 	submitSection,
 } from "#/lib/jlpt/session";
-import { chosen, estimate, isRight, itemsOf, tally } from "#/lib/jlpt/test";
-import type { Item, JlptTest, Picks } from "#/lib/jlpt/types";
+import {
+	chosen,
+	estimate,
+	isRight,
+	itemsOf,
+	LEVELS,
+	partTitle,
+	tally,
+} from "#/lib/jlpt/test";
+import type { Item, JlptTest, Picks, TestLevel } from "#/lib/jlpt/types";
 
-const DIR = join(import.meta.dir, "../public/jlpt-n5");
-const TEST: JlptTest = JSON.parse(
-	readFileSync(join(DIR, "jlpt-n5.json"), "utf8"),
-);
-const ITEMS = itemsOf(TEST);
+const dirOf = (level: TestLevel) =>
+	join(import.meta.dir, `../public/jlpt-${level}`);
+const load = (level: TestLevel): Item[] => {
+	const test: JlptTest = JSON.parse(
+		readFileSync(join(dirOf(level), LEVELS[level].file), "utf8"),
+	);
+	return itemsOf(level, test);
+};
+const ITEMS = load("n5");
+const N4 = load("n4");
 const item = (id: string): Item => ITEMS.find((i) => i.id === id)!;
 const rightPick = ({ q }: Item) => q.order ?? [q.answer];
 const allRight = (items: Item[]): Picks =>
 	Object.fromEntries(items.map((i) => [i.id, rightPick(i)]));
 
-describe("jlpt test data", () => {
-	test("has every question of the three sections", () => {
-		const count = (s: string) => ITEMS.filter((i) => i.section === s).length;
-		expect(count("moji-goi")).toBe(21);
-		expect(count("bunpou-dokkai")).toBe(22);
-		expect(count("choukai")).toBe(24);
-	});
+for (const [level, items, counts] of [
+	["n5", ITEMS, [21, 22, 24]],
+	["n4", N4, [28, 29, 28]],
+] as const)
+	describe(`jlpt ${level} test data`, () => {
+		test("has every question of the three sections", () => {
+			const count = (s: string) => items.filter((i) => i.section === s).length;
+			expect(["moji-goi", "bunpou-dokkai", "choukai"].map(count)).toEqual([
+				...counts,
+			]);
+		});
 
-	test("every answer key and every word order marks its own question right", () => {
-		for (const i of ITEMS) expect([i.id, isRight(i.q, rightPick(i))]).toEqual([i.id, true]);
-	});
+		test("every answer key and every word order marks its own question right", () => {
+			for (const i of items) expect([i.id, isRight(i.q, rightPick(i))]).toEqual([i.id, true]);
+		});
 
-	test("every audio clip and image exists", () => {
-		for (const { q, part } of ITEMS)
-			for (const x of [q, part.example])
-				for (const path of [x?.audio, x?.image])
-					if (path) expect([path, existsSync(join(DIR, path))]).toEqual([path, true]);
-	});
+		test("every audio clip and image exists", () => {
+			for (const { q, part } of items)
+				for (const x of [q, part.example])
+					for (const path of [x?.audio, x?.image])
+						if (path) expect([path, existsSync(join(dirOf(level), path))]).toEqual([path, true]);
+		});
 
-	test("questions without text have their numbered blank in the passage", () => {
-		for (const { q, passage } of ITEMS.filter((i) => i.q.text === null))
-			expect(
-				parseMarkup(passage?.text ?? "", `（${q.number}）`).filter(
-					(t) => t.kind === "blank",
-				).length,
-			).toBe(1);
+		test("questions without text have their numbered blank in the passage", () => {
+			for (const { q, passage } of items.filter((i) => i.q.text === null))
+				expect(
+					parseMarkup(passage?.text ?? "", `（${q.number}）`).filter(
+						(t) => t.kind === "blank",
+					).length,
+				).toBe(1);
+		});
+
+		test("every part has a title and no tag is left over in any text", () => {
+			expect(items.filter((i) => !partTitle(i))).toEqual([]);
+			const texts = items.flatMap((i) => [
+				i.q.text ?? "",
+				...i.q.choices,
+				i.part.instruction,
+				i.part.intro ?? "",
+				i.passage?.title ?? "",
+				i.passage?.text ?? "",
+			]);
+			expect(texts.filter((t) => /[<>]/.test(plainText(t)))).toEqual([]);
+		});
 	});
-});
 
 describe("markup", () => {
 	test("reads furigana, underlines and blanks", () => {
@@ -67,17 +97,6 @@ describe("markup", () => {
 			{ kind: "blank", underline: false },
 			{ kind: "text", text: "。", underline: false },
 		]);
-	});
-
-	test("no tag is left over in any text of the test", () => {
-		const texts = ITEMS.flatMap((i) => [
-			i.q.text ?? "",
-			...i.q.choices,
-			i.part.instruction,
-			i.part.intro ?? "",
-			i.passage?.text ?? "",
-		]);
-		expect(texts.filter((t) => /[<>]/.test(plainText(t)))).toEqual([]);
 	});
 
 	test("finds the starred slot", () => {
@@ -98,19 +117,44 @@ describe("answers", () => {
 	});
 
 	test("a full score passes, no answers fail, silence in listening fails", () => {
-		expect(estimate(ITEMS, allRight(ITEMS))).toEqual({
+		expect(estimate("n5", ITEMS, allRight(ITEMS))).toEqual({
 			language: 120,
 			listening: 60,
 			total: 180,
 			passed: true,
 		});
-		expect(estimate(ITEMS, {}).total).toBe(0);
+		expect(estimate("n5", ITEMS, {}).total).toBe(0);
 		const noListening = estimate(
+			"n5",
 			ITEMS,
 			allRight(ITEMS.filter((i) => i.section !== "choukai")),
 		);
 		expect(noListening.total).toBe(120);
 		expect(noListening.passed).toBe(false);
+	});
+});
+
+describe("n4 rules", () => {
+	test("the sections take 25, 55 and 35 minutes", () => {
+		const first = startExam();
+		const second = submitSection(first);
+		const third = submitSection(second);
+		expect(
+			[first, second, third].map((s) => beginSection("n4", s, 0).endsAt),
+		).toEqual([25 * 60_000, 55 * 60_000, 35 * 60_000]);
+	});
+
+	test("86 points pass N5 but not N4", () => {
+		const language = N4.filter((i) => i.section !== "choukai").slice(0, 31);
+		const listening = N4.filter((i) => i.section === "choukai").slice(0, 10);
+		const picks = allRight([...language, ...listening]);
+		expect(estimate("n4", N4, picks)).toEqual({
+			language: 65,
+			listening: 21,
+			total: 86,
+			passed: false,
+		});
+		expect(estimate("n5", N4, picks).passed).toBe(true);
 	});
 });
 
@@ -139,11 +183,11 @@ describe("practice", () => {
 
 describe("simulation", () => {
 	test("each section gets its own clock and the third one ends the test", () => {
-		let s = beginSection(startExam(), 1000);
+		let s = beginSection("n5", startExam(), 1000);
 		expect(s.endsAt).toBe(1000 + 20 * 60_000);
 		s = submitSection(s);
 		expect(s.endsAt).toBeNull();
-		expect(beginSection(s, 0).endsAt).toBe(40 * 60_000);
+		expect(beginSection("n5", s, 0).endsAt).toBe(40 * 60_000);
 		s = submitSection(s);
 		expect(isFinished(s)).toBe(false);
 		expect(isFinished(submitSection(s))).toBe(true);
@@ -158,7 +202,7 @@ describe("saved session", () => {
 			[1],
 		);
 		expect(parseSession(JSON.stringify(p), ITEMS)).toEqual(p);
-		const e = { ...beginSection(startExam(), 5), heard: ["choukai-1-1"] };
+		const e = { ...beginSection("n5", startExam(), 5), heard: ["choukai-1-1"] };
 		expect(parseSession(JSON.stringify(e), ITEMS)).toEqual(e);
 	});
 

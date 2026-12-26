@@ -11,19 +11,26 @@ import type { Session } from "#/lib/jlpt/session";
 import {
 	estimate,
 	isRight,
-	PASS,
+	LEVELS,
 	partTitle,
 	SECTIONS,
 	tally,
 } from "#/lib/jlpt/test";
-import { type Item, type Pick, SECTION_IDS } from "#/lib/jlpt/types";
+import {
+	type Item,
+	type Pick,
+	SECTION_IDS,
+	type TestLevel,
+} from "#/lib/jlpt/types";
 
 export function Results({
+	level,
 	session,
 	items,
 	onNew,
 	onRetry,
 }: {
+	level: TestLevel;
 	session: Session;
 	items: Item[];
 	onNew: () => void;
@@ -40,7 +47,7 @@ export function Results({
 	return (
 		<section className="flex flex-col gap-4">
 			{session.mode === "simulasi" ? (
-				<ExamScore items={asked} picks={picks} />
+				<ExamScore level={level} items={asked} picks={picks} />
 			) : (
 				<div className="tile flex flex-col items-center gap-1 p-6 text-center">
 					<span className="text-[2.5rem] font-black leading-none tabular-nums text-brand">
@@ -101,20 +108,25 @@ export function Results({
 }
 
 function ExamScore({
+	level,
 	items,
 	picks,
 }: {
+	level: TestLevel;
 	items: Item[];
 	picks: Session["picks"];
 }) {
-	const e = estimate(items, picks);
+	const { label, pass } = LEVELS[level];
+	const e = estimate(level, items, picks);
 	return (
 		<div className="tile flex flex-col items-center gap-2 p-6 text-center">
 			<span className="text-[2.5rem] font-black leading-none tabular-nums text-brand">
 				{e.total}/180
 			</span>
 			<span className="t-section text-ink">
-				{e.passed ? "Perkiraan: lulus N5" : "Perkiraan: belum lulus N5"}
+				{e.passed
+					? `Perkiraan: lulus ${label}`
+					: `Perkiraan: belum lulus ${label}`}
 			</span>
 			<dl className="grid w-full grid-cols-2 gap-2">
 				{[
@@ -122,13 +134,13 @@ function ExamScore({
 						name: "Kosakata, tata bahasa, bacaan",
 						score: e.language,
 						max: 120,
-						min: PASS.language,
+						min: pass.language,
 					},
 					{
 						name: "Menyimak",
 						score: e.listening,
 						max: 60,
-						min: PASS.listening,
+						min: pass.listening,
 					},
 				].map((x) => (
 					<div
@@ -144,7 +156,7 @@ function ExamScore({
 				))}
 			</dl>
 			<p className="t-meta">
-				Lulus jika total minimal {PASS.total} dan kedua nilai mencapai batasnya.
+				Lulus jika total minimal {pass.total} dan kedua nilai mencapai batasnya.
 				JLPT asli memakai skala nilai sendiri, jadi angka ini hanya perkiraan.
 			</p>
 		</div>

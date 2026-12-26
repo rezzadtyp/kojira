@@ -14,17 +14,24 @@ import {
 } from "#/components/jlpt/QuestionView";
 import { SectionName } from "#/components/jlpt/SectionName";
 import { beginSection, type Exam, submitSection } from "#/lib/jlpt/session";
-import { assetUrl, partTitle, SECTIONS, sectionAt } from "#/lib/jlpt/test";
-import { type Item, SECTION_IDS } from "#/lib/jlpt/types";
+import {
+	assetUrl,
+	LEVELS,
+	partTitle,
+	SECTIONS,
+	sectionAt,
+} from "#/lib/jlpt/test";
+import { type Item, SECTION_IDS, type TestLevel } from "#/lib/jlpt/types";
 
 type Props = {
+	level: TestLevel;
 	session: Exam;
 	items: Item[];
 	onChange: (s: Exam) => void;
 	onQuit: () => void;
 };
 
-export function ExamRun({ session, items, onChange, onQuit }: Props) {
+export function ExamRun({ level, session, items, onChange, onQuit }: Props) {
 	const [timedOut, setTimedOut] = useState(false);
 	const section = sectionAt(session.step);
 	if (!section) return null;
@@ -49,8 +56,8 @@ export function ExamRun({ session, items, onChange, onQuit }: Props) {
 				<p className="font-bold text-ink">{SECTIONS[section].note}</p>
 				<ul className="t-meta flex list-disc flex-col gap-1 pl-5">
 					<li>
-						{own.length} soal, {SECTIONS[section].minutes} menit. Waktu tetap
-						berjalan walau halaman ditutup.
+						{own.length} soal, {LEVELS[level].minutes[section]} menit. Waktu
+						tetap berjalan walau halaman ditutup.
 					</li>
 					{section === "choukai" ? (
 						<li>
@@ -67,7 +74,7 @@ export function ExamRun({ session, items, onChange, onQuit }: Props) {
 						className="btn btn-primary press flex-1"
 						onClick={() => {
 							setTimedOut(false);
-							onChange(beginSection(session, Date.now()));
+							onChange(beginSection(level, session, Date.now()));
 						}}
 					>
 						Mulai sesi
@@ -133,7 +140,7 @@ function SectionRun({
 	onChange,
 	onQuit,
 	onTimeUp,
-}: Props & { endsAt: number; onTimeUp: () => void }) {
+}: Omit<Props, "level"> & { endsAt: number; onTimeUp: () => void }) {
 	const [seen, setSeen] = useState<string[]>([]);
 	const item = items[session.at];
 	const answered = items.filter((i) =>
@@ -205,12 +212,12 @@ function PartIntro({ item, onStart }: { item: Item; onStart: () => void }) {
 					<h3 className="font-extrabold text-ink">Contoh</h3>
 					{example.image && (
 						<img
-							src={assetUrl(example.image)}
+							src={assetUrl(item.level, example.image)}
 							alt="Gambar contoh soal"
 							className="max-h-[36dvh] w-full rounded-xl border-2 border-line bg-snow object-contain p-2"
 						/>
 					)}
-					<AudioClip src={assetUrl(example.audio)} />
+					<AudioClip src={assetUrl(item.level, example.audio)} />
 					<p className="t-meta">Jawaban contoh: {example.answer}</p>
 				</div>
 			)}

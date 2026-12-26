@@ -1,6 +1,6 @@
 import { shuffled } from "#/lib/choice-quiz";
-import { isRight, SECTIONS, sectionAt } from "#/lib/jlpt/test";
-import type { Item, Pick, Picks, SectionId } from "#/lib/jlpt/types";
+import { isRight, LEVELS, sectionAt } from "#/lib/jlpt/test";
+import type { Item, Pick, Picks, SectionId, TestLevel } from "#/lib/jlpt/types";
 
 export type Practice = {
 	mode: "latihan";
@@ -60,10 +60,10 @@ export const startExam = (): Exam => ({
 	heard: [],
 });
 
-export function beginSection(s: Exam, now: number): Exam {
+export function beginSection(level: TestLevel, s: Exam, now: number): Exam {
 	const section = sectionAt(s.step);
 	if (!section) return s;
-	return { ...s, at: 0, endsAt: now + SECTIONS[section].minutes * 60_000 };
+	return { ...s, at: 0, endsAt: now + LEVELS[level].minutes[section] * 60_000 };
 }
 
 export const submitSection = (s: Exam): Exam => ({
@@ -76,7 +76,10 @@ export const submitSection = (s: Exam): Exam => ({
 export const isFinished = (s: Session) =>
 	s.mode === "latihan" ? s.queue.length === 0 : sectionAt(s.step) === null;
 
-const KEY = "kojira.jlpt.session";
+const KEYS: Record<TestLevel, string> = {
+	n5: "kojira.jlpt.session",
+	n4: "kojira.jlpt.session.n4",
+};
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
 	typeof v === "object" && v !== null && !Array.isArray(v);
@@ -118,17 +121,17 @@ export function parseSession(
 	return null;
 }
 
-export function readSession(items: Item[]): Session | null {
+export function readSession(level: TestLevel, items: Item[]): Session | null {
 	try {
-		return parseSession(localStorage.getItem(KEY), items);
+		return parseSession(localStorage.getItem(KEYS[level]), items);
 	} catch {
 		return null;
 	}
 }
 
-export function writeSession(s: Session | null) {
+export function writeSession(level: TestLevel, s: Session | null) {
 	try {
-		if (s) localStorage.setItem(KEY, JSON.stringify(s));
-		else localStorage.removeItem(KEY);
+		if (s) localStorage.setItem(KEYS[level], JSON.stringify(s));
+		else localStorage.removeItem(KEYS[level]);
 	} catch {}
 }

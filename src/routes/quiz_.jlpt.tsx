@@ -16,18 +16,25 @@ import {
 	startPractice,
 	writeSession,
 } from "#/lib/jlpt/session";
-import { itemsOf, loadTest, SECTIONS } from "#/lib/jlpt/test";
+import { itemsOf, LEVELS, loadTest } from "#/lib/jlpt/test";
 import {
 	type Item,
 	type JlptTest,
 	SECTION_IDS,
 	type SectionId,
+	TEST_LEVELS,
+	type TestLevel,
 } from "#/lib/jlpt/types";
 
 export const Route = createFileRoute("/quiz_/jlpt")({
-	head: () => ({
+	validateSearch: (s: Record<string, unknown>): { level?: TestLevel } => ({
+		level: TEST_LEVELS.find((l) => l === s.level),
+	}),
+	head: ({ match }) => ({
 		meta: [
-			{ title: "Simulasi tes JLPT N5 · Kojira" },
+			{
+				title: `Simulasi tes JLPT ${LEVELS[match.search.level ?? "n5"].label} · Kojira`,
+			},
 			{ name: "robots", content: "noindex, follow" },
 		],
 	}),
@@ -35,37 +42,38 @@ export const Route = createFileRoute("/quiz_/jlpt")({
 });
 
 function JlptPage() {
+	const { level = "n5" } = Route.useSearch();
+	return <LevelTest key={level} level={level} />;
+}
+
+function LevelTest({ level }: { level: TestLevel }) {
+	const { label } = LEVELS[level];
 	const [test, setTest] = useState<JlptTest | null>(null);
 	const [error, setError] = useState(false);
 	const [session, setSession] = useState<Session | null>(null);
 	const [open, setOpen] = useState(false);
-	const items = useMemo(() => (test ? itemsOf(test) : []), [test]);
+	const items = useMemo(
+		() => (test ? itemsOf(level, test) : []),
+		[level, test],
+	);
 
 	useEffect(() => {
 		let alive = true;
-		loadTest()
+		loadTest(level)
 			.then((t) => {
 				if (!alive) return;
 				setTest(t);
-				setSession(readSession(itemsOf(t)));
+				setSession(readSession(level, itemsOf(level, t)));
 			})
 			.catch(() => alive && setError(true));
 		return () => {
 			alive = false;
 		};
-	}, []);
-
-	if (error)
-		return (
-			<p className="rounded-[var(--radius-tile)] bg-brand-soft p-4 font-bold text-brand-text">
-				Soal gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
-			</p>
-		);
-	if (!test) return <Loader label="Menyiapkan soal…" />;
+	}, [level]);
 
 	const change = (s: Session | null) => {
 		setSession(s);
-		writeSession(s);
+		writeSession(level, s);
 	};
 	const start = (s: Session) => {
 		change(s);
@@ -80,26 +88,37 @@ function JlptPage() {
 				<>
 					<QuizTabs current="jlpt" />
 					<header>
-						<h1 className="t-title text-ink">JLPT N5</h1>
+						<h1 className="t-title text-ink">JLPT {label}</h1>
 					</header>
-					<LevelTabs current="n5" />
-					{session && (
-						<Resume
-							session={session}
-							onOpen={() => setOpen(true)}
-							onDrop={() => change(null)}
-						/>
+					<LevelTabs current={level} />
+					{error ? (
+						<p className="rounded-[var(--radius-tile)] bg-brand-soft p-4 font-bold text-brand-text">
+							Soal gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
+						</p>
+					) : !test ? (
+						<Loader label="Menyiapkan soal…" />
+					) : (
+						<>
+							{session && (
+								<Resume
+									session={session}
+									onOpen={() => setOpen(true)}
+									onDrop={() => change(null)}
+								/>
+							)}
+							<PracticeSetup items={items} onStart={start} />
+							<ExamSetup level={level} onStart={() => start(startExam())} />
+						</>
 					)}
-					<PracticeSetup items={items} onStart={start} />
-					<ExamSetup onStart={() => start(startExam())} />
 				</>
 			) : (
 				<>
 					<h1 className="sr-only">
-						{session.mode === "latihan" ? "Latihan" : "Simulasi"} JLPT N5
+						{session.mode === "latihan" ? "Latihan" : "Simulasi"} JLPT {label}
 					</h1>
 					{isFinished(session) ? (
 						<Results
+							level={level}
 							session={session}
 							items={items}
 							onNew={quit}
@@ -114,6 +133,7 @@ function JlptPage() {
 						/>
 					) : (
 						<ExamRun
+							level={level}
 							session={session}
 							items={items}
 							onChange={change}
@@ -223,7 +243,13 @@ function PracticeSetup({
 	);
 }
 
-function ExamSetup({ onStart }: { onStart: () => void }) {
+function ExamSetup({
+	level,
+	onStart,
+}: {
+	level: TestLevel;
+	onStart: () => void;
+}) {
 	return (
 		<section className="tile flex flex-col gap-4 p-5 sm:p-6">
 			<div>
@@ -238,7 +264,7 @@ function ExamSetup({ onStart }: { onStart: () => void }) {
 					<li key={id} className="flex justify-between gap-3">
 						<SectionName id={id} />
 						<span className="shrink-0 tabular-nums text-ink-soft">
-							{SECTIONS[id].minutes} menit
+							{LEVELS[level].minutes[id]} menit
 						</span>
 					</li>
 				))}

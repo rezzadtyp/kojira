@@ -86,7 +86,7 @@ export function QuestionView({
 			)}
 			{q.image && (
 				<img
-					src={assetUrl(q.image)}
+					src={assetUrl(item.level, q.image)}
 					alt={
 						q.choicesIn === "image"
 							? "Gambar soal dengan pilihan bernomor 1 sampai 4"
@@ -97,7 +97,7 @@ export function QuestionView({
 			)}
 			{q.audio && (
 				<AudioClip
-					src={assetUrl(q.audio)}
+					src={assetUrl(item.level, q.audio)}
 					autoPlay={playback.kind === "sekali" || playback.autoPlay}
 					once={playback.kind === "sekali" ? playback : undefined}
 					stopped={reveal}
@@ -116,6 +116,7 @@ export function QuestionView({
 							<Marked text={q.text} blank={BLANK} fill={fill} />
 						</p>
 					)}
+					{q.table && <QuestionTable table={q.table} />}
 					<Choices q={q} pick={pick} onPick={onPick} reveal={reveal} />
 				</>
 			)}
@@ -146,9 +147,11 @@ function PassageCard({
 					<Marked text={intro} />
 				</p>
 			)}
-			<h3 className="font-extrabold">
-				<Marked text={passage.title} />
-			</h3>
+			{passage.title && (
+				<h3 className="font-extrabold">
+					<Marked text={passage.title} />
+				</h3>
+			)}
 			{passage.author && (
 				<p className="text-right text-sm">
 					<Marked text={passage.author} />
@@ -188,6 +191,42 @@ function PassageCard({
 				</ul>
 			)}
 		</article>
+	);
+}
+
+function QuestionTable({ table }: { table: NonNullable<Question["table"]> }) {
+	const cell = "border-2 border-line p-2 text-left align-top";
+	return (
+		<div className="overflow-x-auto">
+			<table
+				lang="ja"
+				className="w-full border-collapse bg-surface font-kanji text-sm leading-[1.8] text-ink"
+			>
+				<thead>
+					<tr>
+						{table.columns.map((c) => (
+							<th key={c} scope="col" className={`${cell} bg-sunken`}>
+								{c}
+							</th>
+						))}
+					</tr>
+				</thead>
+				<tbody>
+					{table.rows.map(([name, ...cells]) => (
+						<tr key={name}>
+							<th scope="row" className={`${cell} whitespace-nowrap`}>
+								{name}
+							</th>
+							{cells.map((c, i) => (
+								<td key={table.columns[i + 1]} className={cell}>
+									{c}
+								</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 	);
 }
 

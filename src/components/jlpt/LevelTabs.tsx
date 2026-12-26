@@ -1,14 +1,14 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
+import type { TestLevel } from "#/lib/jlpt/types";
 
 const LEVELS = [
 	{ id: "n5", label: "N5", ready: true },
-	{ id: "n4", label: "N4", ready: false },
+	{ id: "n4", label: "N4", ready: true },
 	{ id: "n3", label: "N3", ready: false },
 	{ id: "n2", label: "N2", ready: false },
 	{ id: "n1", label: "N1", ready: false },
 ] as const;
-
-export type TestLevel = Extract<(typeof LEVELS)[number], { ready: true }>["id"];
 
 export function LevelTabs({ current }: { current: TestLevel }) {
 	const tipId = useId();
@@ -27,17 +27,20 @@ export function LevelTabs({ current }: { current: TestLevel }) {
 	}, [tip]);
 
 	return (
-		<fieldset className="grid grid-cols-5 gap-2" aria-label="Level tes">
+		<nav className="grid grid-cols-5 gap-2" aria-label="Level tes">
 			{LEVELS.map((l) =>
 				l.ready ? (
-					<button
+					<Link
 						key={l.id}
-						type="button"
-						aria-pressed={l.id === current}
-						className="chip press w-full !px-0"
+						to="/quiz/jlpt"
+						search={l.id === "n5" ? {} : { level: l.id }}
+						replace
+						resetScroll={false}
+						aria-current={l.id === current ? "page" : undefined}
+						className={`chip press w-full !px-0 ${l.id === current ? "is-on" : ""}`}
 					>
 						{l.label}
-					</button>
+					</Link>
 				) : (
 					<div key={l.id} className="relative">
 						<button
@@ -63,6 +66,6 @@ export function LevelTabs({ current }: { current: TestLevel }) {
 					</div>
 				),
 			)}
-		</fieldset>
+		</nav>
 	);
 }
