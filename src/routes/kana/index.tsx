@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PencilSquareIcon } from "@heroicons/react/24/outline";
+import { BrowseTabs } from "#/components/BrowseTabs";
 import { LevelTabs } from "#/components/LevelView";
 import {
 	type HandwritingHistory,
@@ -52,6 +53,7 @@ function KanaChart() {
 
 	return (
 		<div className="flex flex-col gap-5">
+			<BrowseTabs />
 			<LevelTabs current="kana" />
 
 			<div

@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
-import { type ReactNode, useEffect, useMemo } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { LevelBadge, levelKeyOf } from "#/components/KanjiTile";
 import { DecompositionSection } from "#/components/decomposition/DecompositionSection";
 import { Furigana } from "#/components/Furigana";
 import { Loader } from "#/components/Loader";
 import { PlayButton } from "#/components/PlayButton";
 import { ReadingAidsToggle } from "#/components/ReadingAidsToggle";
+import { VocabRow } from "#/components/VocabRow";
 import { StrokeAnimation } from "#/components/StrokeAnimation";
 import {
 	idMeaning,
@@ -25,6 +26,7 @@ import { kanaToRomaji, katakanaToHiragana } from "#/lib/romaji";
 import { pageHead } from "#/lib/site";
 import { useReadingAids } from "#/lib/use-reading-aids";
 import { useKanji } from "#/lib/use-kanji";
+import { useVocab, VOCAB_LEVELS, vocabId, vocabWith } from "#/lib/vocab";
 
 type Search = { from?: JlptKey };
 
@@ -211,6 +213,8 @@ function KanjiView({
 				<ReadingCard title="Kun-yomi" note="Bacaan Jepang" items={k.kun} />
 			</div>
 
+			<Words key={k.c} ch={k.c} />
+
 			<Sentences ch={k.c} list={list} />
 
 			<Section title="Komponen">
@@ -260,6 +264,38 @@ function KanjiView({
 				</Section>
 			)}
 		</article>
+	);
+}
+
+const WORDS_SHOWN = 8;
+
+function Words({ ch }: { ch: string }) {
+	const { list } = useVocab(VOCAB_LEVELS);
+	const [all, setAll] = useState(false);
+	const words = useMemo(() => (list ? vocabWith(list, ch) : []), [list, ch]);
+	if (!words.length) return null;
+	return (
+		<Section title="Kosakata" action={<ReadingAidsToggle />}>
+			<ul className="grid gap-3 md:grid-cols-2">
+				{(all ? words : words.slice(0, WORDS_SHOWN)).map((v) => (
+					<li
+						key={`${v.level}${vocabId(v)}`}
+						className="rounded-[var(--radius-tile)] bg-sunken p-4"
+					>
+						<VocabRow v={v} mark={ch} badge />
+					</li>
+				))}
+			</ul>
+			{!all && words.length > WORDS_SHOWN && (
+				<button
+					type="button"
+					onClick={() => setAll(true)}
+					className="btn press mx-auto mt-4 flex"
+				>
+					Lihat semua ({words.length})
+				</button>
+			)}
+		</Section>
 	);
 }
 

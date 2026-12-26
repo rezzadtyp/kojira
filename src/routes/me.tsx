@@ -95,6 +95,10 @@ function SayaPage() {
 						(MIT).
 					</li>
 					<li>
+						Kosakata JLPT N5–N1 dan artinya dari{" "}
+						<strong className="text-ink">Jepang.org</strong>.
+					</li>
+					<li>
 						Urutan goresan dan komponen kanji dari{" "}
 						<strong className="text-ink">KanjiVG</strong> (Ulrich Apel), lisensi
 						CC BY-SA 3.0.

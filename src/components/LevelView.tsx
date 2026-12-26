@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { BrowseTabs } from "#/components/BrowseTabs";
 import { KanjiTile } from "#/components/KanjiTile";
 import { Loader } from "#/components/Loader";
 import { JLPT_KEYS, type JlptKey, LEVEL_LABEL, levelList } from "#/lib/kanji";
@@ -66,6 +67,7 @@ export function LevelView({
 
 	return (
 		<div className="flex flex-col gap-5">
+			<BrowseTabs current="kanji" level={level} />
 			<LevelTabs current={level} />
 
 			<section

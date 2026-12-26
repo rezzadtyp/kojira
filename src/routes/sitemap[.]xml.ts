@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { KANA } from "#/lib/kana";
 import { JLPT_KEYS, type Kanji } from "#/lib/kanji";
 import { SITE_URL } from "#/lib/site";
+import { VOCAB_LEVELS } from "#/lib/vocab";
 
 const escapeXml = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -31,6 +32,9 @@ export const Route = createFileRoute("/sitemap.xml")({
 					),
 					...JLPT_KEYS.map((lv) =>
 						urlEntry(`${origin}/browse/${lv}`, 0.8, "weekly"),
+					),
+					...VOCAB_LEVELS.map((lv) =>
+						urlEntry(`${origin}/kotoba/${lv}`, 0.8, "weekly"),
 					),
 					...kanji.map((k) =>
 						urlEntry(

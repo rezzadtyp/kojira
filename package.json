@@ -15,6 +15,7 @@
     "check": "biome check",
     "test": "bun test tests/",
     "data:components": "bun scripts/build-components.ts",
+    "data:kotoba": "bun scripts/build-kotoba.ts",
     "data:draft-mnemonics": "bun scripts/draft-mnemonics.ts"
   },
   "dependencies": {

@@ -13,7 +13,7 @@ const TABS: {
   label: string;
   Icon: ComponentType<{ className?: string }>;
 }[] = [
-  { to: "/", label: "Kanji", Icon: BookText },
+  { to: "/", label: "Kamus", Icon: BookText },
   { to: "/cards", label: "Kartu", Icon: Zap },
   { to: "/quiz", label: "Kuis", Icon: Brush },
   { to: "/me", label: "Saya", Icon: Cog },
@@ -26,7 +26,8 @@ export function AppNav() {
       ? pathname === "/" ||
         pathname.startsWith("/browse") ||
         pathname.startsWith("/kanji") ||
-        pathname.startsWith("/kana")
+        pathname.startsWith("/kana") ||
+        pathname.startsWith("/kotoba")
       : pathname.startsWith(to);
   const ON = "!border-brand-line !bg-brand-soft !text-brand-text";
 

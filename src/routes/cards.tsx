@@ -13,6 +13,14 @@ import { allProverbs, type Proverb, proverbFurigana } from "#/lib/proverbs";
 import { kanaToRomaji } from "#/lib/romaji";
 import { pageHead } from "#/lib/site";
 import { useKanji } from "#/lib/use-kanji";
+import {
+	useVocab,
+	VOCAB_LEVELS,
+	type Vocab,
+	type VocabLevel,
+	vocabId,
+	vocabWord,
+} from "#/lib/vocab";
 
 export const Route = createFileRoute("/cards")({
 	head: () =>
@@ -20,12 +28,17 @@ export const Route = createFileRoute("/cards")({
 			title: "Flash Cards · Kojira",
 			path: "/cards",
 			description:
-				"Latihan kartu hafalan kanji JLPT N5 sampai N1: tebak arti dan cara baca kanji.",
+				"Latihan kartu hafalan kanji dan kotoba JLPT N5 sampai N1: tebak arti dan cara bacanya.",
 		}),
 	component: KartuPage,
 });
 
-type Mode = "kanji" | "peribahasa";
+type Mode = "kanji" | "kotoba" | "peribahasa";
+const MODE_LABEL: Record<Mode, string> = {
+	kanji: "Kanji",
+	kotoba: "Kotoba",
+	peribahasa: "Peribahasa",
+};
 const LEVELS = ["Semua", "N5", "N4", "N3", "N2", "N1"] as const;
 type LevelFilter = (typeof LEVELS)[number];
 
@@ -46,6 +59,13 @@ function KartuPage() {
 	const [seed, setSeed] = useState(0);
 	const { list, error } = useKanji();
 	const proverbs = useMemo(() => allProverbs(), []);
+	const vocab = useVocab(
+		mode !== "kotoba"
+			? []
+			: level === "Semua"
+				? VOCAB_LEVELS
+				: [level.toLowerCase() as VocabLevel],
+	);
 
 	const [deck, setDeck] = useState<Card[] | null>(null);
 	useEffect(() => {
@@ -53,12 +73,14 @@ function KartuPage() {
 			if (!list) return;
 			const pool = kanjiPool(list, level);
 			setDeck(shuffled(pool.map(kanjiCard)));
+		} else if (mode === "kotoba") {
+			setDeck(vocab.list && shuffled(vocab.list).map(vocabCard));
 		} else {
 			const pool =
 				level === "Semua" ? proverbs : proverbs.filter((p) => p.jlpt === level);
 			setDeck(shuffled(pool.map(proverbCard)));
 		}
-	}, [mode, level, seed, list, proverbs]);
+	}, [mode, level, seed, list, proverbs, vocab.list]);
 
 	const [i, setI] = useState(0);
 	const [flipped, setFlipped] = useState(false);
@@ -93,7 +115,7 @@ function KartuPage() {
 		return () => window.removeEventListener("keydown", onKey);
 	});
 
-	if (mode === "kanji" && error)
+	if ((mode === "kanji" && error) || (mode === "kotoba" && vocab.error))
 		return (
 			<p className="rounded-[var(--radius-tile)] bg-brand-soft p-4 font-bold text-brand-text">
 				Kamus gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
@@ -115,19 +137,19 @@ function KartuPage() {
 
 			<div className="flex flex-col gap-3">
 				<div
-					className="grid grid-cols-2 gap-2"
+					className="grid grid-cols-3 gap-2"
 					role="group"
 					aria-label="Jenis kartu"
 				>
-					{(["kanji", "peribahasa"] as Mode[]).map((m) => (
+					{(["kanji", "kotoba", "peribahasa"] as Mode[]).map((m) => (
 						<button
 							key={m}
 							type="button"
 							aria-pressed={mode === m}
 							onClick={() => setMode(m)}
-							className="chip press w-full"
+							className="chip press w-full !px-1"
 						>
-							{m === "kanji" ? "Kanji" : "Peribahasa"}
+							{MODE_LABEL[m]}
 						</button>
 					))}
 				</div>
@@ -271,6 +293,42 @@ function kanjiCard(k: Kanji): Card {
 				{k.s != null && (
 					<span className="text-sm font-bold text-white/85">{k.s} goresan</span>
 				)}
+			</>
+		),
+	};
+}
+
+function vocabCard(v: Vocab): Card {
+	const word = vocabWord(v);
+	return {
+		id: `${v.level}${vocabId(v)}`,
+		front: (
+			<>
+				<span className="line-clamp-6 text-[1.75rem] font-black leading-tight text-ink">
+					{v.arti}
+				</span>
+				<LevelBadge level={v.level} />
+			</>
+		),
+		back: (
+			<>
+				<span
+					lang="ja"
+					className={`font-kanji leading-tight ${word.length <= 3 ? "text-[4.5rem]" : word.length <= 6 ? "text-[2.75rem]" : "text-[1.75rem]"}`}
+				>
+					{word}
+				</span>
+				{v.kanji.length > 1 && (
+					<span lang="ja" className="font-kanji text-lg font-bold">
+						Juga ditulis {v.kanji.slice(1).join("・")}
+					</span>
+				)}
+				{(v.kanji.length > 0 || v.kana.length > 1) && (
+					<span lang="ja" className="font-kanji text-2xl font-bold">
+						{v.kana.join("・")}
+					</span>
+				)}
+				<span className="font-bold text-white/85">{v.romaji.join(", ")}</span>
 			</>
 		),
 	};

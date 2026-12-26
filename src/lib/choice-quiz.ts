@@ -1,22 +1,39 @@
 import { idMeaning, type JlptKey, type Kanji, LEVEL_NUM } from "#/lib/kanji";
+import { meaningParts, type Vocab, vocabId, vocabWord } from "#/lib/vocab";
 
 export type ChoiceType = "arti" | "kanji" | "bacaan";
 export const CHOICE_TYPES: ChoiceType[] = ["arti", "kanji", "bacaan"];
 export type LevelKey = Exclude<JlptKey, "other">;
 export const CHOICE_LEVELS: LevelKey[] = ["n5", "n4", "n3", "n2", "n1"];
 
-export type ChoiceQuestion = {
-	k: Kanji;
+export type ChoiceItem = Kanji | Vocab;
+export const isVocab = (x: ChoiceItem): x is Vocab => "kana" in x;
+export const itemId = (x: ChoiceItem) =>
+	isVocab(x) ? `${x.level}${vocabId(x)}` : x.c;
+
+export type ChoiceQuestion<T extends ChoiceItem = Kanji> = {
+	k: T;
 	type: ChoiceType;
-	options: Kanji[];
+	options: T[];
 	answer: number;
 };
 
 const OPTIONS = 4;
 
-function meaningSet(k: Kanji): Set<string> {
-	const words = idMeaning(k.c) ?? k.en;
-	return new Set(words.map((w) => w.trim().toLowerCase()));
+const meaningCache = new WeakMap<ChoiceItem, Set<string>>();
+
+function meaningSet(k: ChoiceItem): Set<string> {
+	const hit = meaningCache.get(k);
+	if (hit) return hit;
+	const words = isVocab(k) ? meaningParts(k.arti) : (idMeaning(k.c) ?? k.en);
+	const out = new Set(
+		words.map((w) => {
+			const word = w.trim().toLowerCase();
+			return isVocab(k) ? word.replace(/^untuk /, "") : word;
+		}),
+	);
+	meaningCache.set(k, out);
+	return out;
 }
 
 export function readingSet(k: Kanji): Set<string> {
@@ -35,7 +52,23 @@ const overlaps = (a: Set<string>, b: Set<string>) => {
 	return false;
 };
 
-export function confusable(k: Kanji, d: Kanji, type: ChoiceType): boolean {
+function vocabConfusable(k: Vocab, d: Vocab, type: ChoiceType): boolean {
+	if (itemId(k) === itemId(d)) return true;
+	if (type === "bacaan" && !d.kanji.length) return true;
+	return (
+		k.kanji.some((w) => d.kanji.includes(w)) ||
+		k.kana.some((r) => d.kana.includes(r)) ||
+		overlaps(meaningSet(k), meaningSet(d))
+	);
+}
+
+export function confusable(
+	k: ChoiceItem,
+	d: ChoiceItem,
+	type: ChoiceType,
+): boolean {
+	if (isVocab(k) || isVocab(d))
+		return !isVocab(k) || !isVocab(d) || vocabConfusable(k, d, type);
 	if (d.c === k.c) return true;
 	if (type === "bacaan") {
 		return (
@@ -59,26 +92,62 @@ export function choicePool(list: Kanji[], levels: LevelKey[]): Kanji[] {
 	return list.filter((k) => k.jl != null && nums.has(k.jl) && !!k.pr);
 }
 
-export function makeQuestion(
-	k: Kanji,
+export function canAsk(k: ChoiceItem, type: ChoiceType): boolean {
+	return !isVocab(k) || type !== "bacaan" || k.kanji.length > 0;
+}
+
+const levelOf = (x: ChoiceItem) => (isVocab(x) ? LEVEL_NUM[x.level] : x.jl);
+
+function shapeGap(k: ChoiceItem, type: ChoiceType) {
+	if (!isVocab(k)) {
+		const strokes = k.s;
+		if (type !== "kanji" || strokes == null) return null;
+		return (d: ChoiceItem) =>
+			isVocab(d) ? 99 : Math.abs((d.s ?? 99) - strokes);
+	}
+	if (type === "arti") return null;
+	const face = (v: Vocab) =>
+		type === "bacaan" ? (v.kana[0] ?? "") : vocabWord(v);
+	const mine = face(k);
+	const tail = (s: string) => (/[ぁ-ん]$/.test(s) ? s.slice(-1) : "");
+	return (d: ChoiceItem) => {
+		if (!isVocab(d)) return 99;
+		return (
+			Math.abs(face(d).length - mine.length) +
+			(tail(vocabWord(d)) === tail(vocabWord(k)) ? 0 : 3) +
+			(d.kanji.length > 0 === k.kanji.length > 0 ? 0 : 3)
+		);
+	};
+}
+
+function shownText(d: ChoiceItem, type: ChoiceType): string {
+	if (type === "arti") return meaningKey(d);
+	if (isVocab(d)) return type === "bacaan" ? (d.kana[0] ?? "") : vocabWord(d);
+	return type === "bacaan" ? (d.pr ?? "") : d.c;
+}
+
+export function makeQuestion<T extends ChoiceItem>(
+	k: T,
 	type: ChoiceType,
-	pool: Kanji[],
+	pool: T[],
 	rand: () => number = Math.random,
-): ChoiceQuestion | null {
-	const ok = (d: Kanji) => !confusable(k, d, type);
-	const sameLevel = pool.filter((d) => d.jl === k.jl && ok(d));
+): ChoiceQuestion<T> | null {
+	if (!canAsk(k, type)) return null;
+	const ok = (d: T) => !confusable(k, d, type);
+	const sameLevel = pool.filter((d) => levelOf(d) === levelOf(k) && ok(d));
 	let candidates =
 		sameLevel.length >= OPTIONS * 3 ? sameLevel : pool.filter(ok);
-	const strokes = k.s;
-	if (type === "kanji" && strokes != null) {
-		const gap = (d: Kanji) => Math.abs((d.s ?? 99) - strokes);
-		const near = shuffled(candidates, rand).sort((a, b) => gap(a) - gap(b));
+	const gap = shapeGap(k, type);
+	if (gap) {
+		const near = shuffled(candidates, rand)
+			.map((d) => ({ d, by: gap(d) }))
+			.sort((a, b) => a.by - b.by)
+			.map((x) => x.d);
 		candidates = near.slice(0, Math.max(OPTIONS * 3, 12));
 	}
 
-	const shown = (d: Kanji) =>
-		type === "bacaan" ? (d.pr ?? "") : type === "kanji" ? d.c : meaningKey(d);
-	const picked: Kanji[] = [];
+	const shown = (d: T) => shownText(d, type);
+	const picked: T[] = [];
 	const seen = new Set([shown(k)]);
 	for (const d of shuffled(candidates, rand)) {
 		if (picked.length === OPTIONS - 1) break;
@@ -92,20 +161,22 @@ export function makeQuestion(
 	return { k, type, options, answer: options.indexOf(k) };
 }
 
-function meaningKey(k: Kanji): string {
+function meaningKey(k: ChoiceItem): string {
 	return [...meaningSet(k)].slice(0, 3).join(",");
 }
 
-export function buildQuiz(
-	pool: Kanji[],
+export function buildQuiz<T extends ChoiceItem>(
+	pool: T[],
 	n: number,
 	types: ChoiceType[],
 	rand: () => number = Math.random,
-): ChoiceQuestion[] {
-	const out: ChoiceQuestion[] = [];
+): ChoiceQuestion<T>[] {
+	const out: ChoiceQuestion<T>[] = [];
 	for (const k of shuffled(pool, rand)) {
 		if (out.length === n) break;
-		const type = types[Math.floor(rand() * types.length)] ?? "arti";
+		const fit = types.filter((t) => canAsk(k, t));
+		const type = fit[Math.floor(rand() * fit.length)];
+		if (!type) continue;
 		const q = makeQuestion(k, type, pool, rand);
 		if (q) out.push(q);
 	}

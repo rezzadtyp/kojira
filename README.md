@@ -19,9 +19,11 @@ Dibangun dengan TanStack Start (React), Tailwind CSS v4, paket `kotowaza` untuk 
 - **Komponen dan jembatan keledai**: lihat bagian penyusun kanji, kanji lain yang memakai komponen yang sama, dan mnemonik. Kamu juga bisa menulis mnemonikmu sendiri.
 - **Hiragana dan katakana**: tabel huruf, catatan ejaan, huruf yang mirip dan sering tertukar, serta latihan menulis.
 - **Kuis menulis**: tulis kanji atau kana dengan tangan, lalu dapat skor bentuk, urutan, dan arah goresan langsung di perangkat. Soal diambil dari riwayat belajarmu, dengan tiga mode: Ingat, Bebas, dan Dipandu.
-- **Kuis pilihan ganda**: kanji acak dari tingkat JLPT pilihanmu. Tebak arti, kanji, atau cara bacanya.
+- **Kuis mengetik**: ketik bacaan atau kata Jepang dengan huruf Latin, otomatis berubah menjadi hiragana atau katakana (`nn` menjadi ん).
+- **Kuis pilihan ganda**: kanji atau kotoba acak dari tingkat JLPT pilihanmu. Tebak arti, tulisan, atau cara bacanya.
 - **Tes JLPT N5 dan N4**: 67 soal (N5) dan 85 soal (N4) kosakata, tata bahasa, bacaan, dan menyimak. Pilih Latihan (langsung diperiksa, soal yang salah muncul lagi) atau Simulasi (berbatas waktu, dengan perkiraan nilai).
-- **Kartu hafalan** untuk kanji dan peribahasa, dengan filter tingkat JLPT.
+- **Kotoba JLPT N5 sampai N1**: cara baca, romaji, dan arti bahasa Indonesia, dengan pencarian dan filter baris kana. Halaman kanji juga menampilkan kosakata yang memakai kanji itu.
+- **Kartu hafalan** untuk kanji, kotoba, dan peribahasa, dengan filter tingkat JLPT.
 - **Peribahasa Jepang** lengkap dengan furigana dan arti bahasa Indonesia.
 - **Tema terang dan gelap**. Progres disimpan di perangkat, tanpa perlu akun.
 
@@ -44,6 +46,10 @@ Kamus kanji ada di satu berkas statis, `public/data/kanji.json` (sekitar 2,9 MB)
 
 Folder `scripts/data-src/` tidak masuk repositori (lihat `.gitignore`). Jalankan `node scripts/build-data.mjs` untuk membuat ulang `kanji.json`.
 
+## Data kotoba
+
+Daftar mentah ada di `scripts/kotoba-raw/` (satu berkas per tingkat). Jalankan `bun run data:kotoba` untuk membuat ulang `public/data/kotoba/`. Skrip ini memisahkan kata yang punya beberapa bentuk, menyimpan tiap kata hanya di tingkat termudahnya, dan mencetak entri rusak yang perlu diperbaiki di berkas mentah.
+
 ## Peribahasa dan kartu
 
 `kotowaza` (MIT) berisi 70 peribahasa Jepang dengan arti bahasa Indonesia dan Inggris, tingkat JLPT, dan tag. Dipakai di:
@@ -57,6 +63,7 @@ Folder `scripts/data-src/` tidak masuk repositori (lihat `.gitignore`). Jalankan
 
 ## Lisensi data
 
+- Kotoba JLPT dan artinya: Jepang.org. Lisensinya belum dikonfirmasi.
 - KANJIDIC2: EDRDG, CC BY-SA 4.0.
 - `kotowaza`: MIT, oleh Septian Ganendra S. K. (Jepang.org).
 - Tingkat JLPT: Jonathan Waller, JLPT Resources.

@@ -18,19 +18,24 @@ import { PlayButton } from "#/components/PlayButton";
 import { QuizTabs } from "#/components/QuizTabs";
 import {
 	buildQuiz,
+	canAsk,
 	CHOICE_LEVELS,
 	CHOICE_TYPES,
+	type ChoiceItem,
 	type ChoiceQuestion,
 	type ChoiceType,
 	choicePool,
+	isVocab,
+	itemId,
 	type LevelKey,
 	makeQuestion,
 	shuffled,
 } from "#/lib/choice-quiz";
-import { type Kanji, LEVEL_LABEL } from "#/lib/kanji";
+import { LEVEL_LABEL } from "#/lib/kanji";
 import { kanaToRomaji } from "#/lib/romaji";
 import { playSfx, preloadSfx } from "#/lib/sfx";
 import { useKanji } from "#/lib/use-kanji";
+import { meaningParts, useVocab, vocabWord } from "#/lib/vocab";
 
 export const Route = createFileRoute("/quiz_/pilihan-ganda")({
 	head: () => ({
@@ -45,8 +50,17 @@ export const Route = createFileRoute("/quiz_/pilihan-ganda")({
 const LENGTHS = [10, 20, 30] as const;
 type Length = (typeof LENGTHS)[number];
 
+type Question = ChoiceQuestion<ChoiceItem>;
+
+type Material = "kanji" | "kotoba";
+const MATERIALS: { value: Material; label: string }[] = [
+	{ value: "kanji", label: "Kanji" },
+	{ value: "kotoba", label: "Kotoba" },
+];
+
 type Kind = ChoiceType | "campur";
-const KINDS: { value: Kind; label: string; note: string }[] = [
+type KindOption = { value: Kind; label: string; note: string };
+const KINDS: KindOption[] = [
 	{ value: "campur", label: "Campur", note: "Arti, kanji, dan bacaan diacak." },
 	{ value: "arti", label: "Arti", note: "Lihat kanjinya, pilih artinya." },
 	{ value: "kanji", label: "Kanji", note: "Lihat artinya, pilih kanjinya." },
@@ -56,10 +70,26 @@ const KINDS: { value: Kind; label: string; note: string }[] = [
 		note: "Lihat kanjinya, pilih cara bacanya.",
 	},
 ];
+const VOCAB_KINDS: KindOption[] = [
+	{ value: "campur", label: "Campur", note: "Arti, kata, dan bacaan diacak." },
+	{ value: "arti", label: "Arti", note: "Lihat katanya, pilih artinya." },
+	{ value: "kanji", label: "Kata", note: "Lihat artinya, pilih katanya." },
+	{
+		value: "bacaan",
+		label: "Bacaan",
+		note: "Lihat kata berkanji, pilih cara bacanya.",
+	},
+];
 
-type Settings = { levels: LevelKey[]; length: Length; kind: Kind };
+type Settings = {
+	material: Material;
+	levels: LevelKey[];
+	length: Length;
+	kind: Kind;
+};
 const SETTINGS_KEY = "kojira.choice.settings";
 const DEFAULT_SETTINGS: Settings = {
+	material: "kanji",
 	levels: ["n5"],
 	length: 10,
 	kind: "campur",
@@ -72,6 +102,7 @@ function readSettings(): Settings {
 			? CHOICE_LEVELS.filter((l) => v.levels.includes(l))
 			: [];
 		return {
+			material: v?.material === "kotoba" ? "kotoba" : "kanji",
 			levels: levels.length ? levels : DEFAULT_SETTINGS.levels,
 			length: LENGTHS.includes(v?.length) ? v.length : DEFAULT_SETTINGS.length,
 			kind: KINDS.some((k) => k.value === v?.kind)
@@ -86,10 +117,46 @@ function readSettings(): Settings {
 const typesOf = (kind: Kind): ChoiceType[] =>
 	kind === "campur" ? CHOICE_TYPES : [kind];
 
-type Session = { questions: ChoiceQuestion[]; picks: number[] };
+type Face = {
+	word: string;
+	reading: string | null;
+	readings: string;
+	romaji: string;
+	readingRomaji: string;
+	meaning: string;
+	level: ReturnType<typeof levelKeyOf>;
+};
+
+function faceOf(x: ChoiceItem): Face {
+	if (isVocab(x))
+		return {
+			word: vocabWord(x),
+			reading: x.kana[0] ?? null,
+			readings: x.kana.join("・"),
+			romaji: x.romaji.join(", "),
+			readingRomaji: x.romaji[0] ?? "",
+			meaning: meaningParts(x.arti).slice(0, 3).join(", "),
+			level: x.level,
+		};
+	const romaji = kanaToRomaji(x.pr ?? "");
+	return {
+		word: x.c,
+		reading: x.pr,
+		readings: x.pr ?? "",
+		romaji,
+		readingRomaji: romaji,
+		meaning: meaningLine(x).text,
+		level: levelKeyOf(x),
+	};
+}
+
+const wordSize = (word: string, sizes: [string, string, string]) =>
+	word.length <= 2 ? sizes[0] : word.length <= 5 ? sizes[1] : sizes[2];
+
+type Session = { questions: Question[]; picks: number[] };
 
 function ChoicePage() {
-	const { list, error } = useKanji();
+	const kanji = useKanji();
 	const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
 	const [session, setSession] = useState<Session | null>(null);
 
@@ -102,10 +169,17 @@ function ChoicePage() {
 		}
 	};
 
-	const pool = useMemo(
-		() => (list ? choicePool(list, settings.levels) : null),
-		[list, settings.levels],
-	);
+	const kotoba = settings.material === "kotoba";
+	const vocab = useVocab(kotoba ? settings.levels : []);
+	const error = kotoba ? vocab.error : kanji.error;
+	const pool = useMemo((): ChoiceItem[] | null => {
+		const types = typesOf(settings.kind);
+		if (kotoba)
+			return (
+				vocab.list?.filter((v) => types.some((t) => canAsk(v, t))) ?? null
+			);
+		return kanji.list ? choicePool(kanji.list, settings.levels) : null;
+	}, [kotoba, vocab.list, kanji.list, settings.levels, settings.kind]);
 
 	if (error)
 		return (
@@ -113,15 +187,18 @@ function ChoicePage() {
 				Kamus gagal dimuat. Periksa koneksi, lalu muat ulang halaman.
 			</p>
 		);
-	if (!pool) return <Loader label="Menyiapkan kuis…" />;
+	if (!pool && !kotoba) return <Loader label="Menyiapkan kuis…" />;
 
 	const startNew = () =>
+		pool &&
 		setSession({
 			questions: buildQuiz(pool, settings.length, typesOf(settings.kind)),
 			picks: [],
 		});
-	const retry = (qs: ChoiceQuestion[]) => {
-		const full = list ? choicePool(list, CHOICE_LEVELS) : pool;
+	const retry = (qs: Question[]) => {
+		if (!pool) return;
+		const full: ChoiceItem[] =
+			!kotoba && kanji.list ? choicePool(kanji.list, CHOICE_LEVELS) : pool;
 		const questions = shuffled(qs).flatMap(
 			(q) => makeQuestion(q.k, q.type, full) ?? [],
 		);
@@ -136,7 +213,7 @@ function ChoicePage() {
 			<header>
 				<h1 className="t-title text-ink">Kuis pilihan ganda</h1>
 				<p className="t-meta mt-1">
-					Kanji diacak dari level JLPT yang kamu pilih. Pilih satu dari empat
+					{kotoba ? "Kotoba" : "Kanji"} diacak dari level JLPT yang kamu pilih. Pilih satu dari empat
 					jawaban.
 				</p>
 			</header>
@@ -145,7 +222,7 @@ function ChoicePage() {
 				<Setup
 					settings={settings}
 					onChange={changeSettings}
-					poolSize={pool.length}
+					poolSize={pool?.length ?? null}
 					onStart={startNew}
 				/>
 			) : current ? (
@@ -177,10 +254,12 @@ function Setup({
 }: {
 	settings: Settings;
 	onChange: (s: Settings) => void;
-	poolSize: number;
+	poolSize: number | null;
 	onStart: () => void;
 }) {
-	const note = KINDS.find((k) => k.value === settings.kind)?.note;
+	const kotoba = settings.material === "kotoba";
+	const kinds = kotoba ? VOCAB_KINDS : KINDS;
+	const note = kinds.find((k) => k.value === settings.kind)?.note;
 	const toggleLevel = (l: LevelKey) => {
 		const on = settings.levels.includes(l);
 		if (on && settings.levels.length === 1) return;
@@ -191,6 +270,26 @@ function Setup({
 	};
 	return (
 		<section className="tile flex flex-col gap-5 p-5 sm:p-6">
+			<div>
+				<h2 className="t-section text-ink">Materi</h2>
+				<div
+					className="mt-3 grid grid-cols-2 gap-2"
+					role="group"
+					aria-label="Materi"
+				>
+					{MATERIALS.map((m) => (
+						<button
+							key={m.value}
+							type="button"
+							aria-pressed={settings.material === m.value}
+							onClick={() => onChange({ ...settings, material: m.value })}
+							className="chip press w-full"
+						>
+							{m.label}
+						</button>
+					))}
+				</div>
+			</div>
 			<div>
 				<h2 className="t-section text-ink">Level JLPT</h2>
 				<div
@@ -211,7 +310,10 @@ function Setup({
 					))}
 				</div>
 				<p className="t-meta mt-2">
-					Bisa pilih lebih dari satu. {poolSize} kanji dalam pilihan ini.
+					Bisa pilih lebih dari satu.{" "}
+					{poolSize == null
+						? "Memuat kata…"
+						: `${poolSize} ${kotoba ? "kata" : "kanji"} dalam pilihan ini.`}
 				</p>
 			</div>
 			<div>
@@ -241,7 +343,7 @@ function Setup({
 					role="group"
 					aria-label="Jenis soal"
 				>
-					{KINDS.map((k) => (
+					{kinds.map((k) => (
 						<button
 							key={k.value}
 							type="button"
@@ -255,7 +357,12 @@ function Setup({
 				</div>
 				<p className="t-meta mt-2">{note}</p>
 			</div>
-			<button type="button" className="btn btn-primary press" onClick={onStart}>
+			<button
+				type="button"
+				className="btn btn-primary press"
+				disabled={!poolSize}
+				onClick={onStart}
+			>
 				Mulai
 			</button>
 		</section>
@@ -269,7 +376,7 @@ function Run({
 	onQuit,
 }: {
 	session: Session;
-	q: ChoiceQuestion;
+	q: Question;
 	onPick: (i: number) => void;
 	onQuit: () => void;
 }) {
@@ -344,7 +451,7 @@ function Run({
 								: "opacity-50";
 					return (
 						<button
-							key={o.c}
+							key={itemId(o)}
 							type="button"
 							disabled={done}
 							onClick={() => choose(j)}
@@ -384,55 +491,67 @@ function Run({
 	);
 }
 
-function Prompt({ q }: { q: ChoiceQuestion }) {
+function Prompt({ q }: { q: Question }) {
 	const { k, type } = q;
+	const face = faceOf(k);
+	const thing = isVocab(k) ? "kata" : "kanji";
 	return (
 		<div className="tile flex flex-col items-center gap-2 p-5 text-center">
 			<span className="t-meta">
 				{type === "arti"
-					? "Apa arti kanji ini?"
+					? `Apa arti ${thing} ini?`
 					: type === "bacaan"
-						? "Bagaimana cara baca kanji ini?"
-						: "Kanji mana yang artinya"}
+						? `Bagaimana cara baca ${thing} ini?`
+						: `${isVocab(k) ? "Kata" : "Kanji"} mana yang artinya`}
 			</span>
 			{type === "kanji" ? (
 				<span className="text-[1.75rem] font-black leading-tight text-ink">
-					{meaningLine(k).text}
+					{face.meaning}
 				</span>
 			) : (
-				<span className="font-kanji text-[5rem] leading-none text-ink">
-					{k.c}
+				<span
+					lang="ja"
+					className={`font-kanji leading-none text-ink ${wordSize(face.word, ["text-[5rem]", "text-[3.25rem]", "text-[2rem]"])}`}
+				>
+					{face.word}
 				</span>
 			)}
-			<LevelBadge level={levelKeyOf(k)} />
+			<LevelBadge level={face.level} />
 		</div>
 	);
 }
 
-function optionLabel(k: Kanji, type: ChoiceType): string {
-	if (type === "kanji") return k.c;
-	if (type === "bacaan") return `${k.pr} (${kanaToRomaji(k.pr ?? "")})`;
-	return meaningLine(k).text;
+function optionLabel(k: ChoiceItem, type: ChoiceType): string {
+	const face = faceOf(k);
+	if (type === "kanji") return face.word;
+	if (type === "bacaan") return `${face.reading} (${face.readingRomaji})`;
+	return face.meaning;
 }
 
-function OptionText({ k, type }: { k: Kanji; type: ChoiceType }) {
+function OptionText({ k, type }: { k: ChoiceItem; type: ChoiceType }) {
+	const face = faceOf(k);
 	if (type === "kanji")
 		return (
-			<span className="flex-1 text-center font-kanji text-[2.5rem] leading-none">
-				{k.c}
+			<span
+				lang="ja"
+				className={`min-w-0 flex-1 text-center font-kanji leading-none ${wordSize(face.word, ["text-[2.5rem]", "text-2xl", "text-base"])}`}
+			>
+				{face.word}
 			</span>
 		);
 	if (type === "bacaan")
 		return (
 			<span className="flex min-w-0 flex-1 flex-col items-center">
-				<span className="font-kanji text-2xl font-bold leading-tight">
-					{k.pr}
+				<span
+					className={`font-kanji font-bold leading-tight ${(face.reading ?? "").length > 4 ? "text-lg" : "text-2xl"}`}
+				>
+					{face.reading}
 				</span>
-				<span className="t-meta">{kanaToRomaji(k.pr ?? "")}</span>
+				<span className="t-meta">{face.readingRomaji}</span>
 			</span>
 		);
 	return (
-		<span className="min-w-0 flex-1 font-extrabold">{meaningLine(k).text}</span>
+		<span className="min-w-0 flex-1 font-extrabold">{face.meaning}</span>
 	);
 }
 
@@ -441,33 +560,41 @@ function Feedback({
 	correct,
 	children,
 }: {
-	q: ChoiceQuestion;
+	q: Question;
 	correct: boolean;
 	children: ReactNode;
 }) {
 	const { k } = q;
+	const face = faceOf(k);
+	const audio = isVocab(k) ? null : k.pr;
 	return (
 		<div className="tile flex flex-col gap-3 p-4" aria-live="polite">
 			<div className="flex items-center gap-3">
-				<span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-sunken font-kanji text-[2rem] leading-none text-ink">
-					{k.c}
-				</span>
+				{!isVocab(k) && (
+					<span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-sunken font-kanji text-[2rem] leading-none text-ink">
+						{face.word}
+					</span>
+				)}
 				<span className="min-w-0 flex-1">
 					<span
 						className={`block font-black ${correct ? "text-n5-edge" : "text-brand-text"}`}
 					>
 						{correct ? "Benar!" : "Kurang tepat"}
 					</span>
+					{isVocab(k) && (
+						<span lang="ja" className="block font-kanji text-xl text-ink">
+							{face.word}
+						</span>
+					)}
 					<span className="block truncate font-extrabold text-ink">
-						{meaningLine(k).text}
+						{face.meaning}
 					</span>
 					<span className="t-meta">
-						<span className="font-kanji">{k.pr}</span> ·{" "}
-						{kanaToRomaji(k.pr ?? "")}
+						<span className="font-kanji">{face.readings}</span> · {face.romaji}
 					</span>
 				</span>
-				{k.pr && (
-					<PlayButton key={k.pr} reading={k.pr} className="btn !h-9 !px-3">
+				{audio && (
+					<PlayButton key={audio} reading={audio} className="btn !h-9 !px-3">
 						Dengar
 					</PlayButton>
 				)}
@@ -483,7 +610,7 @@ function Summary({
 	onNew,
 }: {
 	session: Session;
-	onRetry: (qs: ChoiceQuestion[]) => void;
+	onRetry: (qs: Question[]) => void;
 	onNew: () => void;
 }) {
 	const { questions, picks } = session;
@@ -502,54 +629,9 @@ function Summary({
 			</div>
 
 			<ul className="flex flex-col gap-2">
-				{questions.map((q, i) => {
-					const ok = picks[i] === q.answer;
-					const pick = q.options[picks[i] ?? -1];
-					return (
-						<li key={q.k.c}>
-							<Link
-								to="/kanji/$char"
-								params={{ char: q.k.c }}
-								className="tile press flex items-center gap-3 p-3"
-							>
-								<span
-									className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl font-kanji text-[1.75rem] leading-none ${ok ? "bg-sunken text-ink" : "bg-brand-soft text-brand-text"}`}
-								>
-									{q.k.c}
-								</span>
-								<span className="min-w-0 flex-1">
-									<span className="block truncate font-extrabold text-ink">
-										{meaningLine(q.k).text}
-									</span>
-									<span className="t-meta block truncate">
-										<span className="font-kanji">{q.k.pr}</span> ·{" "}
-										{kanaToRomaji(q.k.pr ?? "")}
-										{!ok && pick && (
-											<> · kamu pilih {optionLabel(pick, q.type)}</>
-										)}
-									</span>
-								</span>
-								{ok ? (
-									<CheckIcon
-										className="h-6 w-6 shrink-0 text-n5-edge"
-										strokeWidth={3.5}
-										role="img"
-										aria-hidden={false}
-										aria-label="Benar"
-									/>
-								) : (
-									<XMarkIcon
-										className="h-6 w-6 shrink-0 text-brand-text"
-										strokeWidth={3.5}
-										role="img"
-										aria-hidden={false}
-										aria-label="Salah"
-									/>
-								)}
-							</Link>
-						</li>
-					);
-				})}
+				{questions.map((q, i) => (
+					<SummaryRow key={itemId(q.k)} q={q} pick={picks[i] ?? -1} />
+				))}
 			</ul>
 
 			<div className="flex flex-wrap justify-center gap-2">
@@ -567,5 +649,54 @@ function Summary({
 				)}
 			</div>
 		</section>
+	);
+}
+
+function SummaryRow({ q, pick }: { q: Question; pick: number }) {
+	const ok = pick === q.answer;
+	const chosen = q.options[pick];
+	const face = faceOf(q.k);
+	const vocab = isVocab(q.k);
+	const Mark = ok ? CheckIcon : XMarkIcon;
+	const body = (
+		<>
+			<span
+				lang="ja"
+				className={`grid h-12 shrink-0 place-items-center rounded-xl font-kanji leading-none ${vocab ? `min-w-12 max-w-[45%] px-2 ${wordSize(face.word, ["text-xl", "text-lg", "text-sm"])}` : "w-12 text-[1.75rem]"} ${ok ? "bg-sunken text-ink" : "bg-brand-soft text-brand-text"}`}
+			>
+				{face.word}
+			</span>
+			<span className="min-w-0 flex-1">
+				<span className="block truncate font-extrabold text-ink">
+					{face.meaning}
+				</span>
+				<span className="t-meta block truncate">
+					<span className="font-kanji">{face.readings}</span> · {face.romaji}
+					{!ok && chosen && <> · kamu pilih {optionLabel(chosen, q.type)}</>}
+				</span>
+			</span>
+			<Mark
+				className={`h-6 w-6 shrink-0 ${ok ? "text-n5-edge" : "text-brand-text"}`}
+				strokeWidth={3.5}
+				role="img"
+				aria-hidden={false}
+				aria-label={ok ? "Benar" : "Salah"}
+			/>
+		</>
+	);
+	return (
+		<li>
+			{isVocab(q.k) ? (
+				<div className="tile flex items-center gap-3 p-3">{body}</div>
+			) : (
+				<Link
+					to="/kanji/$char"
+					params={{ char: q.k.c }}
+					className="tile press flex items-center gap-3 p-3"
+				>
+					{body}
+				</Link>
+			)}
+		</li>
 	);
 }
