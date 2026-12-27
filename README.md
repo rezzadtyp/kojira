@@ -61,6 +61,10 @@ Daftar mentah ada di `scripts/kotoba-raw/` (satu berkas per tingkat). Jalankan `
 
 `src/data/curated/id-meanings.json` berisi arti bahasa Indonesia per kanji (`{ "日": ["matahari", "hari"] }`). Saat ini masih kosong. Kanji tanpa terjemahan menampilkan arti bahasa Inggris dengan label yang jelas.
 
+## Lisensi
+
+Kode Kojira memakai lisensi [MIT](./LICENSE). Lisensi ini tidak mencakup data pihak ketiga di bawah, maupun soal, gambar, dan audio tes JLPT di `public/jlpt-*`. Semua itu tetap mengikuti hak cipta dan lisensi sumbernya.
+
 ## Lisensi data
 
 - Kotoba JLPT dan artinya: Jepang.org. Lisensinya belum dikonfirmasi.
