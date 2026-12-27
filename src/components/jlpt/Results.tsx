@@ -128,21 +128,10 @@ function ExamScore({
 					? `Perkiraan: lulus ${label}`
 					: `Perkiraan: belum lulus ${label}`}
 			</span>
-			<dl className="grid w-full grid-cols-2 gap-2">
-				{[
-					{
-						name: "Kosakata, tata bahasa, bacaan",
-						score: e.language,
-						max: 120,
-						min: pass.language,
-					},
-					{
-						name: "Menyimak",
-						score: e.listening,
-						max: 60,
-						min: pass.listening,
-					},
-				].map((x) => (
+			<dl
+				className={`grid w-full gap-2 ${e.scores.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}
+			>
+				{e.scores.map((x) => (
 					<div
 						key={x.name}
 						className="flex flex-col justify-between rounded-xl bg-sunken p-3"
@@ -156,8 +145,8 @@ function ExamScore({
 				))}
 			</dl>
 			<p className="t-meta">
-				Lulus jika total minimal {pass.total} dan kedua nilai mencapai batasnya.
-				JLPT asli memakai skala nilai sendiri, jadi angka ini hanya perkiraan.
+				Lulus jika total minimal {pass} dan setiap nilai mencapai batasnya. JLPT
+				asli memakai skala nilai sendiri, jadi angka ini hanya perkiraan.
 			</p>
 		</div>
 	);

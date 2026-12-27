@@ -1,7 +1,7 @@
 export const SECTION_IDS = ["moji-goi", "bunpou-dokkai", "choukai"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
-export const TEST_LEVELS = ["n5", "n4"] as const;
+export const TEST_LEVELS = ["n5", "n4", "n3"] as const;
 export type TestLevel = (typeof TEST_LEVELS)[number];
 
 export type ScriptLine = { speaker: string | null; text: string };

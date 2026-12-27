@@ -33,6 +33,7 @@ const load = (level: TestLevel): Item[] => {
 };
 const ITEMS = load("n5");
 const N4 = load("n4");
+const N3 = load("n3");
 const item = (id: string): Item => ITEMS.find((i) => i.id === id)!;
 const rightPick = ({ q }: Item) => q.order ?? [q.answer];
 const allRight = (items: Item[]): Picks =>
@@ -41,6 +42,7 @@ const allRight = (items: Item[]): Picks =>
 for (const [level, items, counts] of [
 	["n5", ITEMS, [21, 22, 24]],
 	["n4", N4, [28, 29, 28]],
+	["n3", N3, [35, 38, 28]],
 ] as const)
 	describe(`jlpt ${level} test data`, () => {
 		test("has every question of the three sections", () => {
@@ -117,12 +119,10 @@ describe("answers", () => {
 	});
 
 	test("a full score passes, no answers fail, silence in listening fails", () => {
-		expect(estimate("n5", ITEMS, allRight(ITEMS))).toEqual({
-			language: 120,
-			listening: 60,
-			total: 180,
-			passed: true,
-		});
+		const full = estimate("n5", ITEMS, allRight(ITEMS));
+		expect(full.scores.map((s) => s.score)).toEqual([120, 60]);
+		expect(full.total).toBe(180);
+		expect(full.passed).toBe(true);
 		expect(estimate("n5", ITEMS, {}).total).toBe(0);
 		const noListening = estimate(
 			"n5",
@@ -148,13 +148,43 @@ describe("n4 rules", () => {
 		const language = N4.filter((i) => i.section !== "choukai").slice(0, 31);
 		const listening = N4.filter((i) => i.section === "choukai").slice(0, 10);
 		const picks = allRight([...language, ...listening]);
-		expect(estimate("n4", N4, picks)).toEqual({
-			language: 65,
-			listening: 21,
-			total: 86,
-			passed: false,
-		});
+		const n4 = estimate("n4", N4, picks);
+		expect(n4.scores.map((s) => s.score)).toEqual([65, 21]);
+		expect(n4.total).toBe(86);
+		expect(n4.passed).toBe(false);
 		expect(estimate("n5", N4, picks).passed).toBe(true);
+	});
+});
+
+describe("n3 rules", () => {
+	test("the sections take 30, 70 and 40 minutes", () => {
+		const first = startExam();
+		const second = submitSection(first);
+		const third = submitSection(second);
+		expect(
+			[first, second, third].map((s) => beginSection("n3", s, 0).endsAt),
+		).toEqual([30 * 60_000, 70 * 60_000, 40 * 60_000]);
+	});
+
+	test("reading is scored on its own and can fail the test alone", () => {
+		const full = estimate("n3", N3, allRight(N3));
+		expect(full.scores.map((s) => s.score)).toEqual([60, 60, 60]);
+		expect(full.passed).toBe(true);
+		const reading = Array.from({ length: 16 }, (_, i) => `bunpou-dokkai-${i + 23}`);
+		const noReading = estimate(
+			"n3",
+			N3,
+			allRight(N3.filter((i) => !reading.includes(i.id))),
+		);
+		expect(noReading.scores.map((s) => s.score)).toEqual([60, 0, 60]);
+		expect(noReading.total).toBe(120);
+		expect(noReading.passed).toBe(false);
+	});
+
+	test("listening part 3 asks for the main point, part 5 for a reply", () => {
+		const title = (id: string) => partTitle(N3.find((i) => i.id === id)!);
+		expect(title("choukai-3-1")).toBe("Apa inti pembicaraannya?");
+		expect(title("choukai-5-1")).toBe("Pilih balasan yang paling tepat");
 	});
 });
 

@@ -10,11 +10,93 @@ import {
 	type TestLevel,
 } from "#/lib/jlpt/types";
 
+type Score = {
+	name: string;
+	max: number;
+	min: number;
+	covers: (item: Item) => boolean;
+};
+
+type PartTitles = Record<SectionId, string[]>;
+
 type LevelSpec = {
 	label: string;
 	file: string;
 	minutes: Record<SectionId, number>;
-	pass: { total: number; language: number; listening: number };
+	pass: number;
+	scores: Score[];
+	partTitles: PartTitles;
+};
+
+const isListening = (i: Item) => i.section === "choukai";
+const isN3Reading = (i: Item) =>
+	i.section === "bunpou-dokkai" && i.part.number >= 4;
+
+const LISTENING: Score = {
+	name: "Menyimak",
+	max: 60,
+	min: 19,
+	covers: isListening,
+};
+
+const BASIC_SCORES: Score[] = [
+	{
+		name: "Kosakata, tata bahasa, bacaan",
+		max: 120,
+		min: 38,
+		covers: (i) => !isListening(i),
+	},
+	LISTENING,
+];
+
+const BASIC_TITLES: PartTitles = {
+	"moji-goi": [
+		"Bagaimana cara baca kata bergaris bawah?",
+		"Bagaimana menulis kata bergaris bawah?",
+		"Kata apa yang cocok untuk mengisi kalimat?",
+		"Kalimat mana yang artinya hampir sama?",
+		"Kalimat mana yang memakai kata ini dengan tepat?",
+	],
+	"bunpou-dokkai": [
+		"Apa yang cocok untuk mengisi kalimat?",
+		"Susun kalimatnya",
+		"Isi bagian kosong dalam teks",
+		"Baca teks pendek, lalu jawab",
+		"Baca karangan, lalu jawab",
+		"Cari informasi di selebaran",
+	],
+	choukai: [
+		"Dengarkan, lalu pilih yang harus dilakukan",
+		"Dengarkan, lalu pilih jawaban yang tepat",
+		"Apa yang dikatakan orang bertanda panah?",
+		"Pilih balasan yang paling tepat",
+	],
+};
+
+const N3_TITLES: PartTitles = {
+	"moji-goi": [
+		"Bagaimana cara baca kata bergaris bawah?",
+		"Bagaimana menulis kata bergaris bawah?",
+		"Kata apa yang cocok untuk mengisi kalimat?",
+		"Kata mana yang artinya paling dekat?",
+		"Kalimat mana yang memakai kata ini dengan tepat?",
+	],
+	"bunpou-dokkai": [
+		"Apa yang cocok untuk mengisi kalimat?",
+		"Susun kalimatnya",
+		"Isi bagian kosong dalam teks",
+		"Baca teks pendek, lalu jawab",
+		"Baca teks sedang, lalu jawab",
+		"Baca teks panjang, lalu jawab",
+		"Cari informasi di pengumuman",
+	],
+	choukai: [
+		"Dengarkan, lalu pilih yang harus dilakukan",
+		"Dengarkan, lalu pilih jawaban yang tepat",
+		"Apa inti pembicaraannya?",
+		"Apa yang dikatakan orang bertanda panah?",
+		"Pilih balasan yang paling tepat",
+	],
 };
 
 export const LEVELS: Record<TestLevel, LevelSpec> = {
@@ -22,13 +104,34 @@ export const LEVELS: Record<TestLevel, LevelSpec> = {
 		label: "N5",
 		file: "jlpt-n5.json",
 		minutes: { "moji-goi": 20, "bunpou-dokkai": 40, choukai: 30 },
-		pass: { total: 80, language: 38, listening: 19 },
+		pass: 80,
+		scores: BASIC_SCORES,
+		partTitles: BASIC_TITLES,
 	},
 	n4: {
 		label: "N4",
 		file: "jlpt-n4-2021-12.json",
 		minutes: { "moji-goi": 25, "bunpou-dokkai": 55, choukai: 35 },
-		pass: { total: 90, language: 38, listening: 19 },
+		pass: 90,
+		scores: BASIC_SCORES,
+		partTitles: BASIC_TITLES,
+	},
+	n3: {
+		label: "N3",
+		file: "jlpt-n3-2024-07.json",
+		minutes: { "moji-goi": 30, "bunpou-dokkai": 70, choukai: 40 },
+		pass: 95,
+		scores: [
+			{
+				name: "Kosakata, tata bahasa",
+				max: 60,
+				min: 19,
+				covers: (i) => !isListening(i) && !isN3Reading(i),
+			},
+			{ name: "Bacaan", max: 60, min: 19, covers: isN3Reading },
+			LISTENING,
+		],
+		partTitles: N3_TITLES,
 	},
 };
 
@@ -56,32 +159,8 @@ export const SECTIONS: Record<
 	},
 };
 
-const PART_TITLES: Record<SectionId, string[]> = {
-	"moji-goi": [
-		"Bagaimana cara baca kata bergaris bawah?",
-		"Bagaimana menulis kata bergaris bawah?",
-		"Kata apa yang cocok untuk mengisi kalimat?",
-		"Kalimat mana yang artinya hampir sama?",
-		"Kalimat mana yang memakai kata ini dengan tepat?",
-	],
-	"bunpou-dokkai": [
-		"Apa yang cocok untuk mengisi kalimat?",
-		"Susun kalimatnya",
-		"Isi bagian kosong dalam teks",
-		"Baca teks pendek, lalu jawab",
-		"Baca karangan, lalu jawab",
-		"Cari informasi di selebaran",
-	],
-	choukai: [
-		"Dengarkan, lalu pilih yang harus dilakukan",
-		"Dengarkan, lalu pilih jawaban yang tepat",
-		"Apa yang dikatakan orang bertanda panah?",
-		"Pilih balasan yang paling tepat",
-	],
-};
-
 export const partTitle = (item: Item) =>
-	PART_TITLES[item.section][item.part.number - 1] ?? "";
+	LEVELS[item.level].partTitles[item.section][item.part.number - 1] ?? "";
 
 const loading: Partial<Record<TestLevel, Promise<JlptTest>>> = {};
 
@@ -137,27 +216,16 @@ export function tally(items: Item[], picks: Picks): Tally {
 
 export function estimate(level: TestLevel, items: Item[], picks: Picks) {
 	const { pass } = LEVELS[level];
-	const scaled = (part: Item[], max: number) => {
-		const t = tally(part, picks);
-		return t.total ? Math.round((t.right / t.total) * max) : 0;
-	};
-	const language = scaled(
-		items.filter((i) => i.section !== "choukai"),
-		120,
-	);
-	const listening = scaled(
-		items.filter((i) => i.section === "choukai"),
-		60,
-	);
-	const total = language + listening;
+	const scores = LEVELS[level].scores.map(({ name, max, min, covers }) => {
+		const t = tally(items.filter(covers), picks);
+		const score = t.total ? Math.round((t.right / t.total) * max) : 0;
+		return { name, max, min, score };
+	});
+	const total = scores.reduce((sum, s) => sum + s.score, 0);
 	return {
-		language,
-		listening,
+		scores,
 		total,
-		passed:
-			total >= pass.total &&
-			language >= pass.language &&
-			listening >= pass.listening,
+		passed: total >= pass && scores.every((s) => s.score >= s.min),
 	};
 }
 

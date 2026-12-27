@@ -79,6 +79,7 @@ export const isFinished = (s: Session) =>
 const KEYS: Record<TestLevel, string> = {
 	n5: "kojira.jlpt.session",
 	n4: "kojira.jlpt.session.n4",
+	n3: "kojira.jlpt.session.n3",
 };
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>

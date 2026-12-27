@@ -21,7 +21,7 @@ Dibangun dengan TanStack Start (React), Tailwind CSS v4, paket `kotowaza` untuk 
 - **Kuis menulis**: tulis kanji atau kana dengan tangan, lalu dapat skor bentuk, urutan, dan arah goresan langsung di perangkat. Soal diambil dari riwayat belajarmu, dengan tiga mode: Ingat, Bebas, dan Dipandu.
 - **Kuis mengetik**: ketik bacaan atau kata Jepang dengan huruf Latin, otomatis berubah menjadi hiragana atau katakana (`nn` menjadi ん).
 - **Kuis pilihan ganda**: kanji atau kotoba acak dari tingkat JLPT pilihanmu. Tebak arti, tulisan, atau cara bacanya.
-- **Tes JLPT N5 dan N4**: 67 soal (N5) dan 85 soal (N4) kosakata, tata bahasa, bacaan, dan menyimak. Pilih Latihan (langsung diperiksa, soal yang salah muncul lagi) atau Simulasi (berbatas waktu, dengan perkiraan nilai).
+- **Tes JLPT N5, N4, dan N3**: 67 soal (N5), 85 soal (N4), dan 101 soal (N3) kosakata, tata bahasa, bacaan, dan menyimak. Pilih Latihan (langsung diperiksa, soal yang salah muncul lagi) atau Simulasi (berbatas waktu, dengan perkiraan nilai).
 - **Kotoba JLPT N5 sampai N1**: cara baca, romaji, dan arti bahasa Indonesia, dengan pencarian dan filter baris kana. Halaman kanji juga menampilkan kosakata yang memakai kanji itu.
 - **Kartu hafalan** untuk kanji, kotoba, dan peribahasa, dengan filter tingkat JLPT.
 - **Peribahasa Jepang** lengkap dengan furigana dan arti bahasa Indonesia.
