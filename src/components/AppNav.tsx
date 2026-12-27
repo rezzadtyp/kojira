@@ -41,7 +41,7 @@ export function AppNav() {
             aria-label="Kojira, beranda"
           >
             <img src="/Red.svg" alt="" aria-hidden className="h-9 w-9" />
-            <span className="hidden text-2xl font-black tracking-tight text-display sm:inline font-kojira">
+            <span className="hidden text-3xl font-black tracking-tight text-display sm:inline font-kojira">
               コジラ
             </span>
           </Link>

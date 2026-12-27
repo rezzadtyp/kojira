@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap');
 @import '@fontsource-variable/nunito';
@@ -10,7 +10,7 @@
 @theme {
   --font-sans: 'Nunito Variable', 'LINE Seed JP', ui-sans-serif, system-ui, sans-serif;
   --font-kanji: 'LINE Seed JP', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
-  --font-kojira: 'Mochiy Pop P One', ui-sans-serif, system-ui, sans-serif;
+  --font-kojira: 'Darumadrop One', ui-sans-serif, system-ui, sans-serif;
   --font-kanji-serif: 'Yuji Syuku', sans-serif;
 
   --color-brand: #ff4b4b;
