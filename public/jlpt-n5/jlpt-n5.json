@@ -777,7 +777,7 @@
             ],
             "answer": 3,
             "choicesIn": "image",
-            "image": "images/choukai-1-example.png",
+            "image": "images/choukai-1-example.jpeg",
             "situation": "クラスで先生が話しています。",
             "script": [
               {
@@ -808,7 +808,7 @@
               ],
               "answer": 2,
               "choicesIn": "image",
-              "image": "images/choukai-1-1.png",
+              "image": "images/choukai-1-1.jpeg",
               "audio": "audio/choukai-1-1.mp3",
               "situation": "レストランで女の人と店の人が話しています。",
               "script": [
@@ -956,7 +956,7 @@
               ],
               "answer": 3,
               "choicesIn": "image",
-              "image": "images/choukai-1-5.png",
+              "image": "images/choukai-1-5.jpeg",
               "audio": "audio/choukai-1-5.mp3",
               "situation": "電話で男の人と女の人が話しています。",
               "script": [
@@ -1028,7 +1028,7 @@
               ],
               "answer": 4,
               "choicesIn": "image",
-              "image": "images/choukai-1-7.png",
+              "image": "images/choukai-1-7.jpeg",
               "audio": "audio/choukai-1-7.mp3",
               "situation": "アパートの門で、男の人が今日から住む学生に話しています。",
               "script": [
@@ -1102,7 +1102,7 @@
               ],
               "answer": 1,
               "choicesIn": "image",
-              "image": "images/choukai-2-1.png",
+              "image": "images/choukai-2-1.jpeg",
               "audio": "audio/choukai-2-1.mp3",
               "situation": "男の学生と女の学生が話しています。",
               "script": [
@@ -1136,7 +1136,7 @@
               ],
               "answer": 4,
               "choicesIn": "image",
-              "image": "images/choukai-2-2.png",
+              "image": "images/choukai-2-2.jpeg",
               "audio": "audio/choukai-2-2.mp3",
               "situation": "絵の教室で、女の人と男の人が話しています。",
               "script": [
@@ -1174,7 +1174,7 @@
               ],
               "answer": 4,
               "choicesIn": "image",
-              "image": "images/choukai-2-3.png",
+              "image": "images/choukai-2-3.jpeg",
               "audio": "audio/choukai-2-3.mp3",
               "situation": "男の人と女の人が話しています。",
               "script": [
@@ -1254,7 +1254,7 @@
               ],
               "answer": 2,
               "choicesIn": "image",
-              "image": "images/choukai-2-5.png",
+              "image": "images/choukai-2-5.jpeg",
               "audio": "audio/choukai-2-5.mp3",
               "situation": "女の人と男の人が話しています。",
               "script": [
@@ -1322,7 +1322,7 @@
             ],
             "answer": 3,
             "choicesIn": "audio",
-            "image": "images/choukai-3-example.png",
+            "image": "images/choukai-3-example.jpeg",
             "audio": "audio/choukai-3-example.mp3"
           },
           "questions": [
@@ -1337,7 +1337,7 @@
               ],
               "answer": 1,
               "choicesIn": "audio",
-              "image": "images/choukai-3-1.png",
+              "image": "images/choukai-3-1.jpeg",
               "audio": "audio/choukai-3-1.mp3"
             },
             {
@@ -1351,7 +1351,7 @@
               ],
               "answer": 1,
               "choicesIn": "audio",
-              "image": "images/choukai-3-2.png",
+              "image": "images/choukai-3-2.jpeg",
               "audio": "audio/choukai-3-2.mp3"
             },
             {
@@ -1365,7 +1365,7 @@
               ],
               "answer": 2,
               "choicesIn": "audio",
-              "image": "images/choukai-3-3.png",
+              "image": "images/choukai-3-3.jpeg",
               "audio": "audio/choukai-3-3.mp3"
             },
             {
@@ -1379,7 +1379,7 @@
               ],
               "answer": 3,
               "choicesIn": "audio",
-              "image": "images/choukai-3-4.png",
+              "image": "images/choukai-3-4.jpeg",
               "audio": "audio/choukai-3-4.mp3"
             },
             {
@@ -1393,7 +1393,7 @@
               ],
               "answer": 1,
               "choicesIn": "audio",
-              "image": "images/choukai-3-5.png",
+              "image": "images/choukai-3-5.jpeg",
               "audio": "audio/choukai-3-5.mp3"
             }
           ]
