@@ -13,15 +13,11 @@ import {
 	isRight,
 	LEVELS,
 	partTitle,
+	questionNumber,
 	SECTIONS,
 	tally,
 } from "#/lib/jlpt/test";
-import {
-	type Item,
-	type Pick,
-	SECTION_IDS,
-	type TestLevel,
-} from "#/lib/jlpt/types";
+import type { Item, Pick, TestId } from "#/lib/jlpt/types";
 
 export function Results({
 	level,
@@ -30,7 +26,7 @@ export function Results({
 	onNew,
 	onRetry,
 }: {
-	level: TestLevel;
+	level: TestId;
 	session: Session;
 	items: Item[];
 	onNew: () => void;
@@ -60,7 +56,7 @@ export function Results({
 			)}
 
 			<div className="tile flex flex-col gap-4 p-5">
-				{SECTION_IDS.map((id) => {
+				{LEVELS[level].sections.map((id) => {
 					const t = tally(
 						asked.filter((i) => i.section === id),
 						picks,
@@ -112,40 +108,44 @@ function ExamScore({
 	items,
 	picks,
 }: {
-	level: TestLevel;
+	level: TestId;
 	items: Item[];
 	picks: Session["picks"];
 }) {
-	const { label, pass } = LEVELS[level];
+	const { name, pass, grades } = LEVELS[level];
 	const e = estimate(level, items, picks);
 	return (
 		<div className="tile flex flex-col items-center gap-2 p-6 text-center">
 			<span className="text-[2.5rem] font-black leading-none tabular-nums text-brand">
-				{e.total}/180
+				{e.total}/{e.max}
 			</span>
 			<span className="t-section text-ink">
-				{e.passed
-					? `Perkiraan: lulus ${label}`
-					: `Perkiraan: belum lulus ${label}`}
+				{!grades
+					? `Perkiraan: ${e.passed ? "lulus" : "belum lulus"} ${name}`
+					: `Perkiraan: ${e.grade ? `tingkat ${e.grade}` : "di bawah A1"}${e.passed ? ", lulus" : ", belum lulus A2"}`}
 			</span>
-			<dl
-				className={`grid w-full gap-2 ${e.scores.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}
-			>
-				{e.scores.map((x) => (
-					<div
-						key={x.name}
-						className="flex flex-col justify-between rounded-xl bg-sunken p-3"
-					>
-						<dt className="t-meta">{x.name}</dt>
-						<dd className="font-black tabular-nums text-ink">
-							{x.score}/{x.max}
-							<span className="t-meta block">minimal {x.min}</span>
-						</dd>
-					</div>
-				))}
-			</dl>
+			{e.scores.length > 1 && (
+				<dl
+					className={`grid w-full gap-2 ${e.scores.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}
+				>
+					{e.scores.map((x) => (
+						<div
+							key={x.name}
+							className="flex flex-col justify-between rounded-xl bg-sunken p-3"
+						>
+							<dt className="t-meta">{x.name}</dt>
+							<dd className="font-black tabular-nums text-ink">
+								{x.score}/{x.max}
+								<span className="t-meta block">minimal {x.min}</span>
+							</dd>
+						</div>
+					))}
+				</dl>
+			)}
 			<p className="t-meta">
-				Lulus jika total minimal {pass} dan setiap nilai mencapai batasnya. JLPT
+				{grades
+					? `Lulus A2 jika total minimal ${pass}, tanpa batas nilai per bagian. JFT-Basic`
+					: `Lulus jika total minimal ${pass} dan setiap nilai mencapai batasnya. JLPT`}{" "}
 				asli memakai skala nilai sendiri, jadi angka ini hanya perkiraan.
 			</p>
 		</div>
@@ -176,7 +176,7 @@ function ReviewRow({ item, pick }: { item: Item; pick: Pick }) {
 				<span className="min-w-0 flex-1">
 					<span className="t-meta block">
 						{SECTIONS[item.section].label} · Bagian {item.part.number} · No.{" "}
-						{item.q.number}
+						{questionNumber(item.q)}
 						{pick.length === 0 && " · tidak dijawab"}
 					</span>
 					<span lang="ja" className="block truncate font-kanji text-ink">

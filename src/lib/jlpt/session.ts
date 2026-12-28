@@ -1,6 +1,6 @@
 import { shuffled } from "#/lib/choice-quiz";
-import { isRight, LEVELS, sectionAt } from "#/lib/jlpt/test";
-import type { Item, Pick, Picks, SectionId, TestLevel } from "#/lib/jlpt/types";
+import { clockEnd, isRight, LEVELS, sittingAt } from "#/lib/jlpt/test";
+import type { Item, Pick, Picks, SectionId, TestId } from "#/lib/jlpt/types";
 
 export type Practice = {
 	mode: "latihan";
@@ -60,26 +60,50 @@ export const startExam = (): Exam => ({
 	heard: [],
 });
 
-export function beginSection(level: TestLevel, s: Exam, now: number): Exam {
-	const section = sectionAt(s.step);
-	if (!section) return s;
-	return { ...s, at: 0, endsAt: now + LEVELS[level].minutes[section] * 60_000 };
+export function beginSitting(level: TestId, s: Exam, now: number): Exam {
+	const sitting = sittingAt(level, s.step);
+	if (!sitting || sitting.minutes === null) return s;
+	return { ...s, at: 0, endsAt: now + sitting.minutes * 60_000 };
 }
 
-export const submitSection = (s: Exam): Exam => ({
+export const submitSitting = (level: TestId, s: Exam): Exam => ({
 	...s,
 	step: s.step + 1,
+	at: 0,
+	endsAt: sittingAt(level, s.step + 1)?.minutes === null ? s.endsAt : null,
+});
+
+export const timeUp = (level: TestId, s: Exam): Exam => ({
+	...s,
+	step: clockEnd(level, s.step),
 	at: 0,
 	endsAt: null,
 });
 
-export const isFinished = (s: Session) =>
-	s.mode === "latihan" ? s.queue.length === 0 : sectionAt(s.step) === null;
+export const isFinished = (level: TestId, s: Session) =>
+	s.mode === "latihan"
+		? s.queue.length === 0
+		: sittingAt(level, s.step) === null;
 
-const KEYS: Record<TestLevel, string> = {
+export function playsLeft(s: Exam, item: Item, items: Item[]): number {
+	const sharing = items
+		.filter((i) => i.q.audio === item.q.audio)
+		.map((i) => i.id);
+	const used = s.heard.filter((id) => sharing.includes(id)).length;
+	return Math.max(0, LEVELS[item.level].plays - used);
+}
+
+const KEYS: Record<TestId, string> = {
 	n5: "kojira.jlpt.session",
 	n4: "kojira.jlpt.session.n4",
 	n3: "kojira.jlpt.session.n3",
+	n2: "kojira.jlpt.session.n2",
+	"jft-1": "kojira.jft.session.1",
+	"jft-2": "kojira.jft.session.2",
+	"jft-3": "kojira.jft.session.3",
+	"jft-4": "kojira.jft.session.4",
+	"jft-5": "kojira.jft.session.5",
+	"jft-6": "kojira.jft.session.6",
 };
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -122,7 +146,7 @@ export function parseSession(
 	return null;
 }
 
-export function readSession(level: TestLevel, items: Item[]): Session | null {
+export function readSession(level: TestId, items: Item[]): Session | null {
 	try {
 		return parseSession(localStorage.getItem(KEYS[level]), items);
 	} catch {
@@ -130,7 +154,7 @@ export function readSession(level: TestLevel, items: Item[]): Session | null {
 	}
 }
 
-export function writeSession(level: TestLevel, s: Session | null) {
+export function writeSession(level: TestId, s: Session | null) {
 	try {
 		if (s) localStorage.setItem(KEYS[level], JSON.stringify(s));
 		else localStorage.removeItem(KEYS[level]);

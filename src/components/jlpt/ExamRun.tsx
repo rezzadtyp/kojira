@@ -13,18 +13,27 @@ import {
 	useAnswerKeys,
 } from "#/components/jlpt/QuestionView";
 import { SectionName } from "#/components/jlpt/SectionName";
-import { beginSection, type Exam, submitSection } from "#/lib/jlpt/session";
+import {
+	beginSitting,
+	type Exam,
+	playsLeft,
+	submitSitting,
+	timeUp,
+} from "#/lib/jlpt/session";
 import {
 	assetUrl,
+	clockEnd,
+	isListening,
+	isListeningSection,
 	LEVELS,
 	partTitle,
 	SECTIONS,
-	sectionAt,
+	sittingAt,
 } from "#/lib/jlpt/test";
-import { type Item, SECTION_IDS, type TestLevel } from "#/lib/jlpt/types";
+import type { Item, TestId } from "#/lib/jlpt/types";
 
 type Props = {
-	level: TestLevel;
+	level: TestId;
 	session: Exam;
 	items: Item[];
 	onChange: (s: Exam) => void;
@@ -33,11 +42,17 @@ type Props = {
 
 export function ExamRun({ level, session, items, onChange, onQuit }: Props) {
 	const [timedOut, setTimedOut] = useState(false);
-	const section = sectionAt(session.step);
-	if (!section) return null;
-	const own = items.filter((i) => i.section === section);
+	const sitting = sittingAt(level, session.step);
+	if (!sitting) return null;
+	const own = items.filter((i) => sitting.sections.includes(i.section));
 
-	if (session.endsAt === null)
+	if (session.endsAt === null) {
+		const { sittings, plays } = LEVELS[level];
+		const timed = sittings.filter((s) => s.minutes !== null);
+		const clocked = sittings.slice(session.step, clockEnd(level, session.step));
+		const sections = clocked.flatMap((s) => s.sections);
+		const count = items.filter((i) => sections.includes(i.section)).length;
+		const listening = sections.some(isListeningSection);
 		return (
 			<section className="tile flex flex-col gap-4 p-5 sm:p-6">
 				{timedOut && (
@@ -46,26 +61,54 @@ export function ExamRun({ level, session, items, onChange, onQuit }: Props) {
 					</p>
 				)}
 				<div>
-					<p className="t-meta">
-						Sesi {session.step + 1} dari {SECTION_IDS.length}
-					</p>
-					<h2 className="t-title text-ink">
-						<SectionName id={section} />
+					{timed.length > 1 && (
+						<p className="t-meta">
+							Sesi {timed.indexOf(sitting) + 1} dari {timed.length}
+						</p>
+					)}
+					<h2 className="t-title flex flex-col text-ink">
+						{clocked.length > 1
+							? LEVELS[level].name
+							: sections.map((id) => <SectionName key={id} id={id} />)}
 					</h2>
 				</div>
-				<p className="font-bold text-ink">{SECTIONS[section].note}</p>
+				{clocked.length > 1 ? (
+					<ol className="flex list-decimal flex-col gap-1 pl-5 font-bold text-ink">
+						{sections.map((id) => (
+							<li key={id}>
+								<SectionName id={id} />
+							</li>
+						))}
+					</ol>
+				) : (
+					<p className="font-bold text-ink">
+						{sections.map((id) => SECTIONS[id].note).join(" ")}
+					</p>
+				)}
 				<ul className="t-meta flex list-disc flex-col gap-1 pl-5">
 					<li>
-						{own.length} soal, {LEVELS[level].minutes[section]} menit. Waktu
-						tetap berjalan walau halaman ditutup.
+						{count} soal, {sitting.minutes} menit. Waktu tetap berjalan walau
+						halaman ditutup.
 					</li>
-					{section === "choukai" ? (
+					{clocked.length > 1 ? (
 						<li>
-							Setiap suara diputar satu kali, dan kamu tidak bisa kembali ke
-							soal sebelumnya.
+							Kamu bisa kembali ke soal lain di bagian yang sama. Bagian yang
+							sudah dikumpulkan tidak bisa dibuka lagi.
 						</li>
 					) : (
-						<li>Kamu bisa melewati soal dan kembali selama waktu masih ada.</li>
+						!listening && (
+							<li>
+								Kamu bisa melewati soal dan kembali selama waktu masih ada.
+							</li>
+						)
+					)}
+					{listening && (
+						<li>
+							{clocked.length > 1 && "Di bagian menyimak, setiap "}
+							{clocked.length === 1 && "Setiap "}
+							suara diputar {plays === 1 ? "satu" : `paling banyak ${plays}`}{" "}
+							kali, dan kamu tidak bisa kembali ke soal sebelumnya.
+						</li>
 					)}
 				</ul>
 				<div className="flex flex-wrap gap-2">
@@ -74,7 +117,7 @@ export function ExamRun({ level, session, items, onChange, onQuit }: Props) {
 						className="btn btn-primary press flex-1"
 						onClick={() => {
 							setTimedOut(false);
-							onChange(beginSection(level, session, Date.now()));
+							onChange(beginSitting(level, session, Date.now()));
 						}}
 					>
 						Mulai sesi
@@ -85,10 +128,12 @@ export function ExamRun({ level, session, items, onChange, onQuit }: Props) {
 				</div>
 			</section>
 		);
+	}
 
 	return (
 		<SectionRun
-			key={section}
+			key={session.step}
+			level={level}
 			session={session}
 			items={own}
 			endsAt={session.endsAt}
@@ -96,7 +141,7 @@ export function ExamRun({ level, session, items, onChange, onQuit }: Props) {
 			onQuit={onQuit}
 			onTimeUp={() => {
 				setTimedOut(true);
-				onChange(submitSection(session));
+				onChange(timeUp(level, session));
 				window.scrollTo({ top: 0 });
 			}}
 		/>
@@ -134,13 +179,14 @@ function Clock({ endsAt, onTimeUp }: { endsAt: number; onTimeUp: () => void }) {
 }
 
 function SectionRun({
+	level,
 	session,
 	items,
 	endsAt,
 	onChange,
 	onQuit,
 	onTimeUp,
-}: Omit<Props, "level"> & { endsAt: number; onTimeUp: () => void }) {
+}: Props & { endsAt: number; onTimeUp: () => void }) {
 	const [seen, setSeen] = useState<string[]>([]);
 	const item = items[session.at];
 	const answered = items.filter((i) =>
@@ -151,7 +197,7 @@ function SectionRun({
 		window.scrollTo({ top: 0 });
 	};
 	const submit = () => {
-		onChange(submitSection(session));
+		onChange(submitSitting(level, session));
 		window.scrollTo({ top: 0 });
 	};
 	const partKey = item ? `${item.section}-${item.part.number}` : "";
@@ -179,6 +225,7 @@ function SectionRun({
 				<ExamQuestion
 					key={item.id}
 					item={item}
+					playsLeft={playsLeft(session, item, items)}
 					session={session}
 					last={session.at === items.length - 1}
 					onChange={onChange}
@@ -201,12 +248,14 @@ function PartIntro({ item, onStart }: { item: Item; onStart: () => void }) {
 				</p>
 				<h2 className="t-section text-ink">{partTitle(item)}</h2>
 			</div>
-			<p
-				lang="ja"
-				className="rounded-xl bg-sunken p-4 font-kanji leading-[2] text-ink"
-			>
-				<Marked text={part.instruction} />
-			</p>
+			{part.instruction && (
+				<p
+					lang="ja"
+					className="rounded-xl bg-sunken p-4 font-kanji leading-[2] text-ink"
+				>
+					<Marked text={part.instruction} />
+				</p>
+			)}
 			{example?.audio && (
 				<div className="flex flex-col gap-3">
 					<h3 className="font-extrabold text-ink">Contoh</h3>
@@ -230,6 +279,7 @@ function PartIntro({ item, onStart }: { item: Item; onStart: () => void }) {
 
 function ExamQuestion({
 	item,
+	playsLeft: left,
 	session,
 	last,
 	onChange,
@@ -237,13 +287,14 @@ function ExamQuestion({
 	onSubmit,
 }: {
 	item: Item;
+	playsLeft: number;
 	session: Exam;
 	last: boolean;
 	onChange: (s: Exam) => void;
 	onGo: (at: number) => void;
 	onSubmit: () => void;
 }) {
-	const listening = item.section === "choukai";
+	const listening = isListening(item);
 	const pick = session.picks[item.id] ?? [];
 	const ready = isAnswered(item, pick);
 	const next = () => (listening && last ? onSubmit() : onGo(session.at + 1));
@@ -269,8 +320,9 @@ function ExamQuestion({
 				onPick={setPick}
 				reveal={false}
 				playback={{
-					kind: "sekali",
-					heard: session.heard.includes(item.id),
+					kind: "terbatas",
+					left,
+					total: LEVELS[item.level].plays,
 					onHeard: () =>
 						onChange({ ...session, heard: [...session.heard, item.id] }),
 				}}

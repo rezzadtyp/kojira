@@ -4,13 +4,15 @@ import { join } from "node:path";
 import { BLANK, parseMarkup, plainText, splitSlots } from "#/lib/jlpt/markup";
 import {
 	answerPractice,
-	beginSection,
+	beginSitting,
 	isFinished,
 	parseSession,
+	playsLeft,
 	practiceOf,
 	startExam,
 	startPractice,
-	submitSection,
+	submitSitting,
+	timeUp,
 } from "#/lib/jlpt/session";
 import {
 	chosen,
@@ -18,22 +20,24 @@ import {
 	isRight,
 	itemsOf,
 	LEVELS,
+	parseTest,
 	partTitle,
 	tally,
 } from "#/lib/jlpt/test";
-import type { Item, JlptTest, Picks, TestLevel } from "#/lib/jlpt/types";
+import { type Item, JFT_SETS, type Picks, type TestId } from "#/lib/jlpt/types";
 
-const dirOf = (level: TestLevel) =>
-	join(import.meta.dir, `../public/jlpt-${level}`);
-const load = (level: TestLevel): Item[] => {
-	const test: JlptTest = JSON.parse(
+const dirOf = (level: TestId) =>
+	join(import.meta.dir, `../public/${LEVELS[level].dir}`);
+const load = (level: TestId): Item[] => {
+	const data = JSON.parse(
 		readFileSync(join(dirOf(level), LEVELS[level].file), "utf8"),
 	);
-	return itemsOf(level, test);
+	return itemsOf(level, parseTest(level, data));
 };
 const ITEMS = load("n5");
 const N4 = load("n4");
 const N3 = load("n3");
+const N2 = load("n2");
 const item = (id: string): Item => ITEMS.find((i) => i.id === id)!;
 const rightPick = ({ q }: Item) => q.order ?? [q.answer];
 const allRight = (items: Item[]): Picks =>
@@ -43,6 +47,7 @@ for (const [level, items, counts] of [
 	["n5", ITEMS, [21, 22, 24]],
 	["n4", N4, [28, 29, 28]],
 	["n3", N3, [35, 38, 28]],
+	["n2", N2, [30, 41, 29]],
 ] as const)
 	describe(`jlpt ${level} test data`, () => {
 		test("has every question of the three sections", () => {
@@ -77,7 +82,7 @@ for (const [level, items, counts] of [
 			const texts = items.flatMap((i) => [
 				i.q.text ?? "",
 				...i.q.choices,
-				i.part.instruction,
+				i.part.instruction ?? "",
 				i.part.intro ?? "",
 				i.passage?.title ?? "",
 				i.passage?.text ?? "",
@@ -137,10 +142,10 @@ describe("answers", () => {
 describe("n4 rules", () => {
 	test("the sections take 25, 55 and 35 minutes", () => {
 		const first = startExam();
-		const second = submitSection(first);
-		const third = submitSection(second);
+		const second = submitSitting("n4", first);
+		const third = submitSitting("n4", second);
 		expect(
-			[first, second, third].map((s) => beginSection("n4", s, 0).endsAt),
+			[first, second, third].map((s) => beginSitting("n4", s, 0).endsAt),
 		).toEqual([25 * 60_000, 55 * 60_000, 35 * 60_000]);
 	});
 
@@ -159,10 +164,10 @@ describe("n4 rules", () => {
 describe("n3 rules", () => {
 	test("the sections take 30, 70 and 40 minutes", () => {
 		const first = startExam();
-		const second = submitSection(first);
-		const third = submitSection(second);
+		const second = submitSitting("n3", first);
+		const third = submitSitting("n3", second);
 		expect(
-			[first, second, third].map((s) => beginSection("n3", s, 0).endsAt),
+			[first, second, third].map((s) => beginSitting("n3", s, 0).endsAt),
 		).toEqual([30 * 60_000, 70 * 60_000, 40 * 60_000]);
 	});
 
@@ -188,6 +193,40 @@ describe("n3 rules", () => {
 	});
 });
 
+describe("n2 rules", () => {
+	const byId = (id: string) => N2.find((i) => i.id === id)!;
+
+	test("the test has two sittings of 105 and 50 minutes", () => {
+		const first = startExam();
+		const second = submitSitting("n2", first);
+		expect(
+			[first, second].map((s) => beginSitting("n2", s, 0).endsAt),
+		).toEqual([105 * 60_000, 50 * 60_000]);
+		expect(isFinished("n2", second)).toBe(false);
+		expect(isFinished("n2", submitSitting("n2", second))).toBe(true);
+	});
+
+	test("reading starts at part 10 and is scored on its own", () => {
+		const language = N2.filter(
+			(i) => i.section === "moji-goi" || (i.section === "bunpou-dokkai" && i.q.number <= 51),
+		);
+		expect(estimate("n2", N2, allRight(language)).scores.map((s) => s.score)).toEqual([60, 0, 0]);
+		const full = estimate("n2", N2, allRight(N2));
+		expect([full.total, full.passed]).toEqual([180, true]);
+	});
+
+	test("part numbers that go on from the vocabulary section keep the right title", () => {
+		expect(partTitle(byId("bunpou-dokkai-31"))).toBe("Apa yang cocok untuk mengisi kalimat?");
+		expect(partTitle(byId("bunpou-dokkai-65"))).toBe("Bandingkan teks A dan B, lalu jawab");
+	});
+
+	test("two questions on one clip share its single playback", () => {
+		const s = { ...startExam(), heard: ["choukai-5-2-1"] };
+		expect(playsLeft(s, byId("choukai-5-2-2"), N2)).toBe(0);
+		expect(playsLeft(s, byId("choukai-5-1"), N2)).toBe(1);
+	});
+});
+
 describe("practice", () => {
 	test("takes the asked number of questions from the chosen section, in test order", () => {
 		const s = startPractice(ITEMS, ["choukai"], 10);
@@ -206,21 +245,21 @@ describe("practice", () => {
 		expect(s.queue).toEqual([b.id, a.id]);
 		s = answerPractice(s, b, [4]);
 		s = answerPractice(s, a, [3]);
-		expect(isFinished(s)).toBe(true);
+		expect(isFinished("n5", s)).toBe(true);
 		expect(tally([a, b], s.picks)).toEqual({ right: 1, total: 2 });
 	});
 });
 
 describe("simulation", () => {
 	test("each section gets its own clock and the third one ends the test", () => {
-		let s = beginSection("n5", startExam(), 1000);
+		let s = beginSitting("n5", startExam(), 1000);
 		expect(s.endsAt).toBe(1000 + 20 * 60_000);
-		s = submitSection(s);
+		s = submitSitting("n5", s);
 		expect(s.endsAt).toBeNull();
-		expect(beginSection("n5", s, 0).endsAt).toBe(40 * 60_000);
-		s = submitSection(s);
-		expect(isFinished(s)).toBe(false);
-		expect(isFinished(submitSection(s))).toBe(true);
+		expect(beginSitting("n5", s, 0).endsAt).toBe(40 * 60_000);
+		s = submitSitting("n5", s);
+		expect(isFinished("n5", s)).toBe(false);
+		expect(isFinished("n5", submitSitting("n5", s))).toBe(true);
 	});
 });
 
@@ -232,7 +271,7 @@ describe("saved session", () => {
 			[1],
 		);
 		expect(parseSession(JSON.stringify(p), ITEMS)).toEqual(p);
-		const e = { ...beginSection("n5", startExam(), 5), heard: ["choukai-1-1"] };
+		const e = { ...beginSitting("n5", startExam(), 5), heard: ["choukai-1-1"] };
 		expect(parseSession(JSON.stringify(e), ITEMS)).toEqual(e);
 	});
 
@@ -247,5 +286,80 @@ describe("saved session", () => {
 			'{"mode":"simulasi","step":0,"at":0,"endsAt":null,"picks":{"moji-goi-1":3},"heard":[]}',
 		])
 			expect(parseSession(raw, ITEMS)).toBeNull();
+	});
+});
+
+for (const set of JFT_SETS)
+	describe(`${set} test data`, () => {
+		const items = load(set);
+
+		test("has 15, 15, 10 and 10 questions, each with a title and a valid key", () => {
+			expect(
+				LEVELS[set].sections.map((s) => items.filter((i) => i.section === s).length),
+			).toEqual([15, 15, 10, 10]);
+			expect(items.filter((i) => !partTitle(i))).toEqual([]);
+			for (const { q } of items) {
+				expect([q.id, q.choices.length]).toEqual([q.id, 4]);
+				expect([1, 2, 3, 4]).toContain(q.answer);
+			}
+		});
+
+		test("every file exists and every listening question has audio", () => {
+			for (const { q, section } of items) {
+				if (section === "listening") expect([q.id, !!q.audio]).toEqual([q.id, true]);
+				for (const path of [q.audio, q.image])
+					if (path) expect([path, existsSync(join(dirOf(set), path))]).toEqual([path, true]);
+			}
+		});
+
+		test("a question about a numbered gap has exactly that gap in its passage", () => {
+			for (const { q, passage } of items.filter((i) => /^「[1-9１-９]」/.test(i.q.text ?? "")))
+				expect([q.id, passage?.text.split(BLANK).length]).toEqual([q.id, 2]);
+		});
+	});
+
+describe("jft rules", () => {
+	const J1 = load("jft-1");
+	const byId = (id: string) => J1.find((i) => i.id === id)!;
+
+	test("underscores and word prompts become fillable gaps", () => {
+		expect(byId("jft-1-4").q.text).toBe(`昨日から${BLANK}で、電車が止まりました。`);
+		expect(byId("jft-1-8").q.text).toBe(`海でたくさん魚を釣りました。\n海 ＝ ${BLANK}`);
+		expect(byId("jft-1-28").passage?.text).toContain(`とっても「２」${BLANK}ですよ`);
+		expect(byId("jft-1-28").passage?.text).toContain("もう「１」＿＿＿＿。");
+	});
+
+	test("four sections share one 60 minute clock", () => {
+		let s = beginSitting("jft-1", startExam(), 1000);
+		const end = 1000 + 60 * 60_000;
+		for (const step of [0, 1, 2, 3]) {
+			expect([s.step, s.endsAt]).toEqual([step, end]);
+			s = submitSitting("jft-1", s);
+		}
+		expect(isFinished("jft-1", s)).toBe(true);
+	});
+
+	test("running out of time ends the whole JFT, but only one JLPT section", () => {
+		const jft = submitSitting("jft-1", beginSitting("jft-1", startExam(), 0));
+		expect(isFinished("jft-1", timeUp("jft-1", jft))).toBe(true);
+		expect(timeUp("n5", beginSitting("n5", startExam(), 0)).step).toBe(1);
+	});
+
+	test("audio can be played twice", () => {
+		const q = byId("jft-1-31");
+		const left = (heard: string[]) => playsLeft({ ...startExam(), heard }, q, J1);
+		expect([[], [q.id], [q.id, q.id]].map(left)).toEqual([2, 1, 0]);
+	});
+
+	test("the total alone decides the level", () => {
+		const at = (n: number) => {
+			const e = estimate("jft-1", J1, allRight(J1.slice(0, n)));
+			return [e.total, e.grade, e.passed];
+		};
+		expect(at(50)).toEqual([250, "A2.2", true]);
+		expect(at(40)).toEqual([200, "A2.2", true]);
+		expect(at(35)).toEqual([175, "A2.1", false]);
+		expect(at(29)).toEqual([145, "A1", false]);
+		expect(at(28)).toEqual([140, null, false]);
 	});
 });

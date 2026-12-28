@@ -4,11 +4,11 @@ import { AudioClip } from "#/components/jlpt/AudioClip";
 import { Marked } from "#/components/jlpt/Marked";
 import { BLANK, plainText, splitSlots } from "#/lib/jlpt/markup";
 import { assetUrl, chosen, partTitle, SECTIONS } from "#/lib/jlpt/test";
-import type { Item, Passage, Pick, Question } from "#/lib/jlpt/types";
+import type { Item, Passage, Pick, Question, Table } from "#/lib/jlpt/types";
 
 type Playback =
 	| { kind: "bebas"; autoPlay: boolean }
-	| { kind: "sekali"; heard: boolean; onHeard: () => void };
+	| { kind: "terbatas"; left: number; total: number; onHeard: () => void };
 
 export function togglePick(q: Question, pick: Pick, n: number): Pick {
 	if (!q.order) return [n];
@@ -63,7 +63,7 @@ export function QuestionView({
 	playback: Playback;
 }) {
 	const { q, part, passage } = item;
-	const listening = item.section === "choukai";
+	const spoken = item.section === "choukai";
 	const picked = pick[0] === undefined ? undefined : q.choices[pick[0] - 1];
 	const fill = picked && !q.order ? <Marked text={picked} /> : undefined;
 
@@ -74,32 +74,45 @@ export function QuestionView({
 					{SECTIONS[item.section].label} · Bagian {part.number}
 				</p>
 				<h2 className="t-section text-ink">{partTitle(item)}</h2>
+				{q.subNumber && (
+					<p className="mt-1 font-bold text-ink">
+						Jawab pertanyaan {q.subNumber}. Satu suara ini dipakai untuk{" "}
+						{part.questions.filter((x) => x.number === q.number).length}{" "}
+						pertanyaan.
+					</p>
+				)}
 			</div>
 
 			{passage && (
 				<PassageCard
 					passage={passage}
 					intro={part.intro}
-					blank={q.text === null ? `（${q.number}）` : undefined}
+					blank={q.text === null ? `（${q.number}）` : BLANK}
 					fill={fill}
 				/>
 			)}
 			{q.image && (
-				<img
-					src={assetUrl(item.level, q.image)}
-					alt={
-						q.choicesIn === "image"
-							? "Gambar soal dengan pilihan bernomor 1 sampai 4"
-							: "Gambar situasi soal"
-					}
-					className="max-h-[48dvh] w-full rounded-[var(--radius-tile)] border-2 border-line bg-snow object-contain p-2"
-				/>
+				<div className="overflow-x-auto rounded-[var(--radius-tile)] border-2 border-line bg-snow p-2">
+					<img
+						src={assetUrl(item.level, q.image)}
+						alt={
+							q.choicesIn === "image"
+								? `Gambar soal dengan pilihan ${q.choices.join(", ")}`
+								: "Gambar situasi soal"
+						}
+						className={
+							item.section === "reading"
+								? "w-full min-w-[40rem]"
+								: "max-h-[48dvh] w-full object-contain"
+						}
+					/>
+				</div>
 			)}
 			{q.audio && (
 				<AudioClip
 					src={assetUrl(item.level, q.audio)}
-					autoPlay={playback.kind === "sekali" || playback.autoPlay}
-					once={playback.kind === "sekali" ? playback : undefined}
+					autoPlay={playback.kind === "terbatas" || playback.autoPlay}
+					once={playback.kind === "terbatas" ? playback : undefined}
 					stopped={reveal}
 				/>
 			)}
@@ -108,7 +121,7 @@ export function QuestionView({
 				<WordBank q={q} text={q.text} pick={pick} onPick={onPick} />
 			) : (
 				<>
-					{q.text && !listening && (
+					{q.text && !spoken && (
 						<p
 							lang="ja"
 							className="tile p-5 font-kanji text-[1.375rem] leading-[2] text-ink"
@@ -116,12 +129,12 @@ export function QuestionView({
 							<Marked text={q.text} blank={BLANK} fill={fill} />
 						</p>
 					)}
-					{q.table && <QuestionTable table={q.table} />}
+					{q.table && <DataTable table={q.table} />}
 					<Choices q={q} pick={pick} onPick={onPick} reveal={reveal} />
 				</>
 			)}
 
-			{reveal && listening && <Transcript q={q} />}
+			{reveal && spoken && <Transcript q={q} />}
 		</div>
 	);
 }
@@ -160,6 +173,11 @@ function PassageCard({
 			<p>
 				<Marked text={passage.text} blank={blank} fill={fill} />
 			</p>
+			{passage.table && (
+				<div className="mt-3">
+					<DataTable table={passage.table} />
+				</div>
+			)}
 			{passage.shops && (
 				<ul className="mt-3 grid gap-3 sm:grid-cols-2">
 					{passage.shops.map((s) => (
@@ -194,7 +212,7 @@ function PassageCard({
 	);
 }
 
-function QuestionTable({ table }: { table: NonNullable<Question["table"]> }) {
+function DataTable({ table }: { table: Table }) {
 	const cell = "border-2 border-line p-2 text-left align-top";
 	return (
 		<div className="overflow-x-auto">
@@ -272,7 +290,7 @@ function Choices({
 								: "";
 				return (
 					<button
-						key={c}
+						key={n}
 						type="button"
 						data-choice
 						aria-pressed={on}
@@ -287,6 +305,8 @@ function Choices({
 								<CheckIcon className="h-4 w-4 text-n5-edge" strokeWidth={3.5} />
 							) : wrong ? (
 								<XMarkIcon className="h-4 w-4" strokeWidth={3.5} />
+							) : q.choicesIn === "image" ? (
+								c
 							) : (
 								n
 							)}
@@ -434,10 +454,11 @@ export function AnswerLine({ item }: { item: Item }) {
 	}
 	return (
 		<span lang="ja" className="font-kanji leading-[1.9]">
-			{q.answer}
-			{q.choicesIn !== "image" && (
+			{q.choicesIn === "image" ? (
+				q.choices[q.answer - 1]
+			) : (
 				<>
-					. <Marked text={q.choices[q.answer - 1] ?? ""} />
+					{q.answer}. <Marked text={q.choices[q.answer - 1] ?? ""} />
 				</>
 			)}
 		</span>

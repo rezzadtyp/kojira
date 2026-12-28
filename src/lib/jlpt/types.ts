@@ -1,14 +1,37 @@
 export const SECTION_IDS = ["moji-goi", "bunpou-dokkai", "choukai"] as const;
-export type SectionId = (typeof SECTION_IDS)[number];
+export type JlptSectionId = (typeof SECTION_IDS)[number];
 
-export const TEST_LEVELS = ["n5", "n4", "n3"] as const;
+export const JFT_SECTION_IDS = [
+	"script-vocabulary",
+	"conversation-expression",
+	"listening",
+	"reading",
+] as const;
+export type JftSectionId = (typeof JFT_SECTION_IDS)[number];
+
+export type SectionId = JlptSectionId | JftSectionId;
+
+export const TEST_LEVELS = ["n5", "n4", "n3", "n2"] as const;
 export type TestLevel = (typeof TEST_LEVELS)[number];
+
+export const JFT_SETS = [
+	"jft-1",
+	"jft-2",
+	"jft-3",
+	"jft-4",
+	"jft-5",
+	"jft-6",
+] as const;
+export type JftSet = (typeof JFT_SETS)[number];
+
+export type TestId = TestLevel | JftSet;
 
 export type ScriptLine = { speaker: string | null; text: string };
 
 export type Question = {
 	id: string;
 	number: number;
+	subNumber?: number;
 	text: string | null;
 	choices: string[];
 	answer: number;
@@ -19,8 +42,10 @@ export type Question = {
 	audio?: string;
 	situation?: string;
 	script?: ScriptLine[];
-	table?: { columns: string[]; rows: string[][] };
+	table?: Table;
 };
+
+export type Table = { columns: string[]; rows: string[][] };
 
 export type Shop = {
 	number: number;
@@ -35,11 +60,12 @@ export type Passage = {
 	author?: string;
 	text: string;
 	shops?: Shop[];
+	table?: Table;
 };
 
 export type Part = {
 	number: number;
-	instruction: string;
+	instruction?: string;
 	intro?: string;
 	passages?: Passage[];
 	example?: Question;
@@ -49,16 +75,15 @@ export type Part = {
 export type JlptTest = {
 	id: string;
 	title: string;
-	year: number;
-	month: number;
 	sections: { id: SectionId; title: string; parts: Part[] }[];
 };
 
 export type Item = {
 	id: string;
-	level: TestLevel;
+	level: TestId;
 	section: SectionId;
 	part: Part;
+	partIndex: number;
 	q: Question;
 	passage: Passage | null;
 };

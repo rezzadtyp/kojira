@@ -5,7 +5,7 @@ export function SectionName({ id }: { id: SectionId }) {
 	return (
 		<span className="whitespace-normal text-left">
 			{SECTIONS[id].label}{" "}
-			<span className="whitespace-nowrap">({SECTIONS[id].romaji})</span>
+			<span className="inline-block">({SECTIONS[id].original})</span>
 		</span>
 	);
 }

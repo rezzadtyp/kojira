@@ -6,7 +6,7 @@ const LEVELS = [
 	{ id: "n5", label: "N5", ready: true },
 	{ id: "n4", label: "N4", ready: true },
 	{ id: "n3", label: "N3", ready: true },
-	{ id: "n2", label: "N2", ready: false },
+	{ id: "n2", label: "N2", ready: true },
 	{ id: "n1", label: "N1", ready: false },
 ] as const;
 

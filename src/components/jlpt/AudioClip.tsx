@@ -15,7 +15,7 @@ export function AudioClip({
 }: {
 	src: string;
 	autoPlay?: boolean;
-	once?: { heard: boolean; onHeard: () => void };
+	once?: { left: number; total: number; onHeard: () => void };
 	stopped?: boolean;
 }) {
 	const audio = useRef<HTMLAudioElement>(null);
@@ -23,7 +23,8 @@ export function AudioClip({
 	const [failed, setFailed] = useState(false);
 	const [progress, setProgress] = useState(0);
 	const [slow, setSlow] = useState(false);
-	const spent = once?.heard ?? false;
+	const spent = once?.left === 0;
+	const fresh = !once || once.left === once.total;
 
 	const play = () => {
 		setFailed(false);
@@ -51,7 +52,11 @@ export function AudioClip({
 				? "Sudah diputar"
 				: playing
 					? "Dengarkan baik-baik"
-					: "Hanya diputar satu kali"
+					: once.total === 1
+						? "Hanya diputar satu kali"
+						: fresh
+							? `Bisa diputar ${once.total} kali`
+							: `Bisa diputar ${once.left} kali lagi`
 			: playing
 				? "Sedang diputar"
 				: "Putar suara";
@@ -63,7 +68,7 @@ export function AudioClip({
 				ref={audio}
 				src={src}
 				preload="auto"
-				autoPlay={autoPlay && !spent}
+				autoPlay={autoPlay && fresh}
 				onPlay={() => setPlaying(true)}
 				onPause={() => setPlaying(false)}
 				onError={() => setFailed(true)}
