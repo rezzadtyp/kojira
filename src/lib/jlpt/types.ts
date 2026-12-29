@@ -11,7 +11,7 @@ export type JftSectionId = (typeof JFT_SECTION_IDS)[number];
 
 export type SectionId = JlptSectionId | JftSectionId;
 
-export const TEST_LEVELS = ["n5", "n4", "n3", "n2"] as const;
+export const TEST_LEVELS = ["n5", "n4", "n3", "n2", "n1"] as const;
 export type TestLevel = (typeof TEST_LEVELS)[number];
 
 export const JFT_SETS = [

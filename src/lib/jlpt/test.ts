@@ -157,6 +157,27 @@ const N2_TITLES: PartTitles = {
 	],
 };
 
+const N1_TITLES: PartTitles = {
+	"moji-goi": [
+		"Bagaimana cara baca kata bergaris bawah?",
+		"Kata apa yang cocok untuk mengisi kalimat?",
+		"Kata mana yang artinya paling dekat?",
+		"Kalimat mana yang memakai kata ini dengan tepat?",
+	],
+	"bunpou-dokkai": [
+		"Apa yang cocok untuk mengisi kalimat?",
+		"Susun kalimatnya",
+		"Isi bagian kosong dalam teks",
+		"Baca teks pendek, lalu jawab",
+		"Baca teks sedang, lalu jawab",
+		"Baca teks panjang, lalu jawab",
+		"Bandingkan teks A dan B, lalu jawab",
+		"Pahami pendapat penulis, lalu jawab",
+		"Cari informasi di pengumuman",
+	],
+	choukai: N2_TITLES.choukai,
+};
+
 const JLPT: Record<TestLevel, JlptSpec> = {
 	n5: {
 		file: "jlpt-n5.json",
@@ -201,6 +222,16 @@ const JLPT: Record<TestLevel, JlptSpec> = {
 		scores: SPLIT_SCORES,
 		partTitles: N2_TITLES,
 	},
+	n1: {
+		file: "jlpt-n1-2024-12.json",
+		sittings: [
+			{ sections: ["moji-goi", "bunpou-dokkai"], minutes: 110 },
+			{ sections: ["choukai"], minutes: 55 },
+		],
+		pass: 100,
+		scores: SPLIT_SCORES,
+		partTitles: N1_TITLES,
+	},
 };
 
 const jlpt = (level: TestLevel): LevelSpec => ({
@@ -243,6 +274,7 @@ export const LEVELS: Record<TestId, LevelSpec> = {
 	n4: jlpt("n4"),
 	n3: jlpt("n3"),
 	n2: jlpt("n2"),
+	n1: jlpt("n1"),
 	"jft-1": jft("jft-1"),
 	"jft-2": jft("jft-2"),
 	"jft-3": jft("jft-3"),

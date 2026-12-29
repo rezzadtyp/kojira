@@ -98,6 +98,7 @@ const KEYS: Record<TestId, string> = {
 	n4: "kojira.jlpt.session.n4",
 	n3: "kojira.jlpt.session.n3",
 	n2: "kojira.jlpt.session.n2",
+	n1: "kojira.jlpt.session.n1",
 	"jft-1": "kojira.jft.session.1",
 	"jft-2": "kojira.jft.session.2",
 	"jft-3": "kojira.jft.session.3",

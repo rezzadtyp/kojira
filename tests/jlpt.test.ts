@@ -38,6 +38,7 @@ const ITEMS = load("n5");
 const N4 = load("n4");
 const N3 = load("n3");
 const N2 = load("n2");
+const N1 = load("n1");
 const item = (id: string): Item => ITEMS.find((i) => i.id === id)!;
 const rightPick = ({ q }: Item) => q.order ?? [q.answer];
 const allRight = (items: Item[]): Picks =>
@@ -48,6 +49,7 @@ for (const [level, items, counts] of [
 	["n4", N4, [28, 29, 28]],
 	["n3", N3, [35, 38, 28]],
 	["n2", N2, [30, 41, 29]],
+	["n1", N1, [25, 41, 30]],
 ] as const)
 	describe(`jlpt ${level} test data`, () => {
 		test("has every question of the three sections", () => {
@@ -224,6 +226,40 @@ describe("n2 rules", () => {
 		const s = { ...startExam(), heard: ["choukai-5-2-1"] };
 		expect(playsLeft(s, byId("choukai-5-2-2"), N2)).toBe(0);
 		expect(playsLeft(s, byId("choukai-5-1"), N2)).toBe(1);
+	});
+});
+
+describe("n1 rules", () => {
+	const byId = (id: string) => N1.find((i) => i.id === id)!;
+
+	test("the test has two sittings of 110 and 55 minutes", () => {
+		const first = startExam();
+		const second = submitSitting("n1", first);
+		expect(
+			[first, second].map((s) => beginSitting("n1", s, 0).endsAt),
+		).toEqual([110 * 60_000, 55 * 60_000]);
+		expect(isFinished("n1", submitSitting("n1", second))).toBe(true);
+	});
+
+	test("reading starts at question 45 and is scored on its own", () => {
+		const language = N1.filter((i) => i.section !== "choukai" && i.q.number <= 44);
+		expect(estimate("n1", N1, allRight(language)).scores.map((s) => s.score)).toEqual([60, 0, 0]);
+		const full = estimate("n1", N1, allRight(N1));
+		expect([full.total, full.passed]).toEqual([180, true]);
+	});
+
+	test("90 points pass N2 but not N1", () => {
+		const half = N1.filter((_, i) => i % 2 === 0);
+		const picks = allRight(half);
+		expect(estimate("n1", N1, picks).total).toBe(90);
+		expect(estimate("n1", N1, picks).passed).toBe(false);
+		expect(estimate("n2", N1, picks).passed).toBe(true);
+	});
+
+	test("each part keeps its own title", () => {
+		expect(partTitle(byId("moji-goi-7"))).toBe("Kata apa yang cocok untuk mengisi kalimat?");
+		expect(partTitle(byId("bunpou-dokkai-60"))).toBe("Bandingkan teks A dan B, lalu jawab");
+		expect(partTitle(byId("bunpou-dokkai-65"))).toBe("Cari informasi di pengumuman");
 	});
 });
 
