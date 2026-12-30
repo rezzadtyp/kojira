@@ -114,7 +114,7 @@ function SayaPage() {
 	);
 }
 
-const REPO_URL = "https://github.com/rezzadtyp/kojira";
+const REPO_URL = "https://github.com/rusharz/kojira";
 const DONATE_URL = "https://teer.id/rusharz";
 
 function About() {
