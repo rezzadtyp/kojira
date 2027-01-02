@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	ArrowRightIcon,
 	CheckIcon,
+	SpeakerWaveIcon,
+	SpeakerXMarkIcon,
 	XMarkIcon,
 } from "@heroicons/react/24/outline";
 import {
@@ -32,6 +34,7 @@ import {
 	shuffled,
 } from "#/lib/choice-quiz";
 import {
+	kanaReading,
 	noteFor,
 	SCRIPT_LABEL,
 	SCRIPTS,
@@ -46,6 +49,11 @@ import {
 } from "#/lib/kana-quiz";
 import type { KanaCard } from "#/lib/kana-words";
 import { LEVEL_LABEL } from "#/lib/kanji";
+import {
+	playPreloaded,
+	preloadReadings,
+	stopReading,
+} from "#/lib/pronunciation";
 import { kanaToRomaji } from "#/lib/romaji";
 import { playSfx, preloadSfx } from "#/lib/sfx";
 import { useKanji } from "#/lib/use-kanji";
@@ -61,6 +69,7 @@ export const Route = createFileRoute("/quiz_/pilihan-ganda")({
 	component: ChoicePage,
 });
 
+const CHIME_UNDER_VOICE = 0.2;
 const LENGTHS = [10, 20, 30] as const;
 type Length = (typeof LENGTHS)[number];
 
@@ -133,6 +142,7 @@ type Settings = {
 	material: Material;
 	scripts: Script[];
 	kanaKind: KanaKind | "campur";
+	voice: boolean;
 	levels: LevelKey[];
 	length: Length;
 	kind: Kind;
@@ -142,6 +152,7 @@ const DEFAULT_SETTINGS: Settings = {
 	material: "kanji",
 	scripts: ["hiragana"],
 	kanaKind: "campur",
+	voice: true,
 	levels: ["n5"],
 	length: 10,
 	kind: "campur",
@@ -164,6 +175,7 @@ function readSettings(): Settings {
 			kanaKind: KANA_QUESTION_KINDS.some((k) => k.value === v?.kanaKind)
 				? v.kanaKind
 				: DEFAULT_SETTINGS.kanaKind,
+			voice: v?.voice !== false,
 			levels: levels.length ? levels : DEFAULT_SETTINGS.levels,
 			length: LENGTHS.includes(v?.length) ? v.length : DEFAULT_SETTINGS.length,
 			kind: KINDS.some((k) => k.value === v?.kind)
@@ -282,6 +294,23 @@ function ChoicePage() {
 		return kanji.list ? choicePool(kanji.list, settings.levels) : null;
 	}, [kotoba, vocab.list, kanji.list, settings.levels, settings.kind]);
 
+	// Drawn before the start button is pressed, so even the first recording is ready.
+	const idle = !session;
+	const nextKana = useMemo(
+		() => (kana && idle ? buildKanaQuiz(letters, settings.length) : null),
+		[kana, idle, letters, settings.length],
+	);
+	const questions: Question[] | null = session?.questions ?? nextKana;
+	// With the voice off nothing is loaded, so answers fall back to the chime alone.
+	useEffect(() => {
+		preloadReadings(
+			(settings.voice && questions ? questions : []).flatMap((q) =>
+				isKana(q.k) ? [kanaReading(q.k.c)] : [],
+			),
+		);
+	}, [questions, settings.voice]);
+	useEffect(() => () => preloadReadings([]), []);
+
 	if (error)
 		return (
 			<p className="rounded-[var(--radius-tile)] bg-brand-soft p-4 font-bold text-brand-text">
@@ -292,11 +321,7 @@ function ChoicePage() {
 		return <Loader label="Menyiapkan kuis…" />;
 
 	const startNew = () => {
-		if (kana)
-			setSession({
-				questions: buildKanaQuiz(letters, settings.length),
-				picks: [],
-			});
+		if (nextKana) setSession({ questions: nextKana, picks: [] });
 		else if (pool)
 			setSession({
 				questions: buildQuiz(pool, settings.length, typesOf(settings.kind)),
@@ -321,11 +346,19 @@ function ChoicePage() {
 	return (
 		<div className="mx-auto flex w-full max-w-xl flex-col gap-5">
 			{!session && <QuizTabs current="pilihan" />}
-			<header>
-				<h1 className="t-title text-ink">Kuis pilihan ganda</h1>
-				<p className="t-meta mt-1">
-					{INTRO[settings.material]} Pilih satu dari empat jawaban.
-				</p>
+			<header className="flex items-start justify-between gap-3">
+				<div>
+					<h1 className="t-title text-ink">Kuis pilihan ganda</h1>
+					<p className="t-meta mt-1">
+						{INTRO[settings.material]} Pilih satu dari empat jawaban.
+					</p>
+				</div>
+				{kana && (
+					<VoiceToggle
+						on={settings.voice}
+						onChange={(voice) => changeSettings({ ...settings, voice })}
+					/>
+				)}
 			</header>
 
 			{!session ? (
@@ -507,6 +540,28 @@ function Setup({
 	);
 }
 
+function VoiceToggle({
+	on,
+	onChange,
+}: {
+	on: boolean;
+	onChange: (on: boolean) => void;
+}) {
+	const Icon = on ? SpeakerWaveIcon : SpeakerXMarkIcon;
+	return (
+		<button
+			type="button"
+			aria-pressed={on}
+			aria-label="Suara pelafalan"
+			title={on ? "Matikan suara pelafalan" : "Nyalakan suara pelafalan"}
+			onClick={() => onChange(!on)}
+			className={`btn btn-icon press shrink-0 ${on ? "!border-brand-line !bg-brand-soft !text-brand-text" : "!text-ink-soft"}`}
+		>
+			<Icon className="h-5 w-5" strokeWidth={2.5} aria-hidden />
+		</button>
+	);
+}
+
 function KindPicker<T extends string>({
 	kinds,
 	value,
@@ -564,10 +619,15 @@ function Run({
 	const choose = useCallback(
 		(j: number) => {
 			setPicked(j);
-			void playSfx(j === q.answer ? "correct" : "wrong");
+			const spoken = isKana(q.k) && playPreloaded(kanaReading(q.k.c));
+			void playSfx(
+				j === q.answer ? "correct" : "wrong",
+				spoken ? CHIME_UNDER_VOICE : 1,
+			);
 		},
-		[q.answer],
+		[q],
 	);
+	useEffect(() => stopReading, []);
 	useEffect(() => preloadSfx("correct", "wrong"), []);
 
 	useEffect(() => {
