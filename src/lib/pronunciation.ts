@@ -31,3 +31,40 @@ export function playReading(
 		);
 	return audio;
 }
+
+const preloaded = new Map<string, HTMLAudioElement>();
+
+/** Loads these readings ahead of time and releases any others, as browsers cap live players. */
+export function preloadReadings(readings: string[]) {
+	const wanted = new Set(readings);
+	for (const [reading, audio] of preloaded) {
+		if (wanted.has(reading)) continue;
+		audio.pause();
+		audio.removeAttribute("src");
+		audio.load();
+		preloaded.delete(reading);
+	}
+	for (const reading of wanted) {
+		if (preloaded.has(reading)) continue;
+		const audio = new Audio();
+		audio.preload = "auto";
+		audio.src = readingAudioUrl(reading);
+		audio.load();
+		preloaded.set(reading, audio);
+	}
+}
+
+/** Plays a preloaded reading at once. False when it has no recording. */
+export function playPreloaded(reading: string): boolean {
+	const audio = preloaded.get(reading);
+	if (!audio || audio.error) return false;
+	current?.pause();
+	current = audio;
+	audio.currentTime = 0;
+	audio.play().catch(() => {});
+	return true;
+}
+
+export function stopReading() {
+	current?.pause();
+}

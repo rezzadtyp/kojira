@@ -267,6 +267,11 @@ function katakanaToHira(s: string): string {
 	);
 }
 
+/** The reading whose recording fits this kana: hiragana, with づ read as ず. */
+export function kanaReading(c: string): string {
+	return katakanaToHira(c).replace("づ", "ず");
+}
+
 const LOOKALIKES: [string, string, string][] = [
 	["さ", "ち", "さ menghadap kanan, ち menghadap kiri."],
 	["き", "さ", "き punya dua garis mendatar, さ satu."],

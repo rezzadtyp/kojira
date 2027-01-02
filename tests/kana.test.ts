@@ -6,6 +6,7 @@ import {
 	counterpart,
 	KANA,
 	kanaOf,
+	kanaReading,
 	lookalikes,
 	neighbours,
 	noteFor,
@@ -41,6 +42,13 @@ describe("kana table", () => {
 		expect(toKatakana("きゃ・ん")).toBe("キャ・ン");
 		expect(counterpart("あ")?.c).toBe("ア");
 		expect(counterpart("ヲ")?.c).toBe("を");
+	});
+
+	test("both scripts share one recording, and づ sounds like ず", () => {
+		expect(kanaReading("ネコ")).toBe("ねこ");
+		expect(kanaReading("キャ")).toBe("きゃ");
+		expect(kanaReading("か")).toBe("か");
+		expect(kanaReading("ヅ")).toBe("ず");
 	});
 
 	test("the chart keeps empty cells in the y and w rows", () => {

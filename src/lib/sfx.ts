@@ -28,7 +28,7 @@ export function preloadSfx(...names: Sfx[]) {
 	for (const n of names) void load(n);
 }
 
-export async function playSfx(name: Sfx) {
+export async function playSfx(name: Sfx, volume = 1) {
 	const a = audio();
 	if (!a) return;
 	if (a.state === "suspended") await a.resume().catch(() => {});
@@ -36,6 +36,8 @@ export async function playSfx(name: Sfx) {
 	if (!buf) return;
 	const src = a.createBufferSource();
 	src.buffer = buf;
-	src.connect(a.destination);
+	const gain = a.createGain();
+	gain.gain.value = volume;
+	src.connect(gain).connect(a.destination);
 	src.start();
 }
