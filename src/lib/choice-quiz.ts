@@ -1,3 +1,4 @@
+import type { KanaCard } from "#/lib/kana-words";
 import { idMeaning, type JlptKey, type Kanji, LEVEL_NUM } from "#/lib/kanji";
 import { meaningParts, type Vocab, vocabId, vocabWord } from "#/lib/vocab";
 
@@ -7,11 +8,11 @@ export type LevelKey = Exclude<JlptKey, "other">;
 export const CHOICE_LEVELS: LevelKey[] = ["n5", "n4", "n3", "n2", "n1"];
 
 export type ChoiceItem = Kanji | Vocab;
-export const isVocab = (x: ChoiceItem): x is Vocab => "kana" in x;
-export const itemId = (x: ChoiceItem) =>
+export const isVocab = (x: ChoiceItem | KanaCard): x is Vocab => "kana" in x;
+export const itemId = (x: ChoiceItem | KanaCard) =>
 	isVocab(x) ? `${x.level}${vocabId(x)}` : x.c;
 
-export type ChoiceQuestion<T extends ChoiceItem = Kanji> = {
+export type ChoiceQuestion<T extends ChoiceItem | KanaCard = Kanji> = {
 	k: T;
 	type: ChoiceType;
 	options: T[];

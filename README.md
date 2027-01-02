@@ -20,7 +20,7 @@ Dibangun dengan TanStack Start (React), Tailwind CSS v4, paket `kotowaza` untuk 
 - **Hiragana dan katakana**: tabel huruf, catatan ejaan, huruf yang mirip dan sering tertukar, serta latihan menulis.
 - **Kuis menulis**: tulis kanji atau kana dengan tangan, lalu dapat skor bentuk, urutan, dan arah goresan langsung di perangkat. Soal diambil dari riwayat belajarmu, dengan tiga mode: Ingat, Bebas, dan Dipandu.
 - **Kuis mengetik**: ketik bacaan atau kata Jepang dengan huruf Latin, otomatis berubah menjadi hiragana atau katakana (`nn` menjadi ん).
-- **Kuis pilihan ganda**: kanji atau kotoba acak dari tingkat JLPT pilihanmu. Tebak arti, tulisan, atau cara bacanya.
+- **Kuis pilihan ganda**: kanji atau kotoba acak dari tingkat JLPT pilihanmu. Tebak arti, tulisan, atau cara bacanya. Ada juga soal kana: huruf tunggal (か), gabungan (きゃ), dan kata dua huruf (かり), hiragana maupun katakana.
 - **Tes JLPT N5 sampai N1**: 67 soal (N5), 85 soal (N4), 101 soal (N3), 100 soal (N2), dan 96 soal (N1) kosakata, tata bahasa, bacaan, dan menyimak. Pilih Latihan (langsung diperiksa, soal yang salah muncul lagi) atau Simulasi (berbatas waktu, dengan perkiraan nilai).
 - **Tes JFT-Basic**: 6 paket, masing-masing 50 soal huruf dan kosakata, percakapan, menyimak, dan membaca. Ada Latihan dan Simulasi (60 menit untuk semua bagian, dengan perkiraan tingkat A1, A2.1, atau A2.2).
 - **Kotoba JLPT N5 sampai N1**: cara baca, romaji, dan arti bahasa Indonesia, dengan pencarian dan filter baris kana. Halaman kanji juga menampilkan kosakata yang memakai kanji itu.
